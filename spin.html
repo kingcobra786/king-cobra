@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>King Cobra - Spin & Win</title>
+
+<!-- PWA META TAGS -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6c5ce7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="King Cobra">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+html, body { overscroll-behavior-y: none; }
+body { background: linear-gradient(rgba(230, 233, 239, 0.85), rgba(230, 233, 239, 0.95)), url('https://i.postimg.cc/wjMhFW5P/file-00000000ac7c8208af9529fec9dbbcf8.png') no-repeat center center fixed !important; background-size: cover !important; color: #2d3748; padding: 15px; padding-bottom: 110px; min-height: 100vh; }
+
+/* SIDE MENU */
+.sm-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 998; opacity: 0; pointer-events: none; transition: 0.25s; }
+.sm-overlay.active { opacity: 1; pointer-events: all; }
+.side-menu { position: fixed; top: 0; left: -300px; width: 280px; height: 100%; background: #f0f3f8; border-right: 2px solid #6c5ce7; z-index: 999; transition: left 0.28s; padding: 25px 20px; overflow-y: auto; box-shadow: 6px 0 20px rgba(0,0,0,0.1); }
+.side-menu.active { left: 0; }
+.menu-close { position: absolute; top: 20px; right: 15px; width: 32px; height: 32px; border-radius: 50%; background: rgba(108, 92, 231, 0.1); border: 1px solid #6c5ce7; color: #6c5ce7; display: flex; justify-content: center; align-items: center; cursor: pointer; }
+.menu-header { display: flex; align-items: center; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid rgba(166, 175, 195, 0.3); margin-bottom: 20px; }
+.menu-logo { width: 50px; height: 50px; border-radius: 50%; background: url('https://i.postimg.cc/qRd9z2w2/1789816528795.jpg') center/cover no-repeat; border: 2px solid #6c5ce7; }
+.menu-header-info h4 { font-size: 14px; color: #2d3748; font-weight: 700; }
+.menu-header-info p { font-size: 10px; color: #718096; word-break: break-all; }
+.menu-items { display: flex; flex-direction: column; gap: 5px; }
+.menu-item { display: flex; align-items: center; gap: 14px; padding: 14px 12px; border-radius: 12px; color: #4a5568; font-size: 13px; cursor: pointer; font-weight: 600; }
+.menu-item:active { background: rgba(108, 92, 231, 0.1); color: #6c5ce7; }
+.menu-item i { font-size: 18px; width: 24px; text-align: center; color: #6c5ce7; }
+.menu-item.logout { color: #e74c3c; margin-top: 15px; border-top: 1px solid rgba(166, 175, 195, 0.3); padding-top: 20px; border-radius: 0; }
+.menu-item.logout i { color: #e74c3c; }
+
+/* HEADER */
+.page-header { display: flex; justify-content: space-between; align-items: center; background: #f0f3f8; padding: 15px 20px; border-radius: 20px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); margin-bottom: 20px; }
+.header-left { display: flex; align-items: center; gap: 12px; }
+.back-btn { width: 40px; height: 40px; border-radius: 12px; background: #f0f3f8; display: flex; justify-content: center; align-items: center; color: #6c5ce7; font-size: 18px; cursor: pointer; box-shadow: 3px 3px 6px rgba(166, 175, 195, 0.3), -3px -3px 6px rgba(255, 255, 255, 0.9); text-decoration: none; }
+.back-btn:active { box-shadow: inset 3px 3px 6px rgba(166, 175, 195, 0.3), inset -3px -3px 6px rgba(255, 255, 255, 0.9); }
+.page-title h2 { font-size: 18px; font-weight: 800; color: #2d3748; }
+.page-title p { font-size: 10px; color: #718096; }
+.profile-icon { width: 40px; height: 40px; border-radius: 50%; background: url('https://i.postimg.cc/qRd9z2w2/1789816528795.jpg') center/cover no-repeat; border: 2px solid #6c5ce7; cursor: pointer; }/* TOAST */
+.toast { position: fixed; top: 25px; left: 50%; transform: translateX(-50%) translateY(-150px); background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(15px); color: #2d3748; padding: 16px 20px; border-radius: 20px; display: flex; align-items: center; gap: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.15); font-size: 12px; font-weight: 700; transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 999999; opacity: 0; border: 1px solid rgba(255,255,255,0.8); border-left: 6px solid #2ecc71; max-width: 90%; }
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+.toast i { font-size: 24px; color: #2ecc71; }
+.toast.error { border-left-color: #e74c3c; }
+.toast.error i { color: #e74c3c; }
+
+/* BALANCE CARD */
+.balance-card { background: linear-gradient(135deg, rgba(20,10,30,0.4), rgba(15,5,25,0.6)), url('https://i.postimg.cc/63ngHVJg/1789820854635.jpg') center/cover no-repeat; border: 2px solid #FFA500; border-radius: 24px; padding: 20px; margin-bottom: 20px; box-shadow: 0 10px 25px rgba(255,165,0,0.3); color: #fff; position: relative; overflow: hidden; }
+.balance-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; position: relative; z-index: 2; }
+.balance-label { font-size: 11px; color: #FFA500; letter-spacing: 2px; font-weight: 700; margin-bottom: 5px; }
+.balance-amount { font-size: 32px; font-weight: 800; color: #FFD700; text-shadow: 0 0 20px rgba(255,215,0,0.6); }
+.balance-icon { width: 50px; height: 50px; border-radius: 15px; background: linear-gradient(135deg, #FFA500, #FF6B00); display: flex; justify-content: center; align-items: center; font-size: 24px; color: #000; box-shadow: 0 0 20px rgba(255,165,0,0.6); }
+.balance-status { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; position: relative; z-index: 2; }
+.status-dot { width: 8px; height: 8px; background: #2ecc71; border-radius: 50%; box-shadow: 0 0 10px #2ecc71; }
+
+/* SECTION TITLE */
+.section-title { text-align: center; font-size: 13px; font-weight: 800; color: #6c5ce7; letter-spacing: 2px; margin: 20px 0 15px 0; text-transform: uppercase; text-shadow: 0 1px 2px rgba(255,255,255,0.8); }
+
+/* INFO GRID */
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.info-card { background: #f0f3f8; border-radius: 18px; padding: 15px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); position: relative; overflow: hidden; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; }
+.info-card .ic-icon { width: 45px; height: 45px; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 18px; margin-bottom: 8px; }
+.ic-spins { color: #6c5ce7; background: rgba(108, 92, 231, 0.15); }
+.ic-team { color: #e74c3c; background: rgba(231, 76, 60, 0.15); }
+.ic-bonus { color: #2ecc71; background: rgba(46, 204, 113, 0.15); }
+.ic-streak { color: #FFA500; background: rgba(255, 165, 0, 0.15); }
+.info-card p { font-size: 10px; color: #718096; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; font-weight: 700; }
+.info-card h3 { font-size: 18px; color: #2d3748; font-weight: 800; }
+
+/* WHEEL */
+.wheel-wrapper { display: flex; justify-content: center; align-items: center; margin-bottom: 20px; padding: 10px 0; }
+.wheel-container { position: relative; width: 100%; max-width: 320px; aspect-ratio: 1; }
+.wheel-ring { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#6c5ce7 0deg 45deg, #a29bfe 45deg 90deg, #6c5ce7 90deg 135deg, #a29bfe 135deg 180deg, #6c5ce7 180deg 225deg, #a29bfe 225deg 270deg, #6c5ce7 270deg 315deg, #a29bfe 315deg 360deg); padding: 10px; box-shadow: 0 0 40px rgba(108, 92, 231, 0.5), 0 15px 40px rgba(0,0,0,0.2), inset 0 0 20px rgba(0,0,0,0.2); }
+.wheel-ring::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; background: radial-gradient(circle, transparent 60%, rgba(108,92,231,0.3) 100%); }
+.wheel-bg { position: absolute; inset: 10px; border-radius: 50%; background: #fff; padding: 5px; }
+.wheel { position: absolute; inset: 5px; border-radius: 50%; overflow: hidden; box-shadow: inset 0 0 30px rgba(0,0,0,0.4); transition: transform 5s cubic-bezier(0.17, 0.67, 0.12, 1); background: #1a1a2e; }
+.wheel-svg { width: 100%; height: 100%; display: block; }
+.wheel-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 65px; height: 65px; border-radius: 50%; background: linear-gradient(135deg, #f0f3f8, #e2e8f0); border: 4px solid #6c5ce7; display: flex; justify-content: center; align-items: center; color: #6c5ce7; font-size: 24px; font-weight: 900; z-index: 10; box-shadow: 0 0 25px rgba(108, 92, 231, 0.7), inset 2px 2px 6px rgba(255,255,255,0.9); }
+.wheel-pointer { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 18px solid transparent; border-right: 18px solid transparent; border-top: 30px solid #e74c3c; z-index: 20; filter: drop-shadow(0 4px 10px rgba(231, 76, 60, 0.8)); }
+.wheel-pointer::after { content: ''; position: absolute; top: -30px; left: -14px; width: 28px; height: 28px; background: radial-gradient(circle at 30% 30%, #ff6b6b, #e74c3c); border-radius: 50%; box-shadow: 0 0 15px rgba(231,76,60,0.9); }
+
+/* SPIN BUTTON */
+.spin-btn-wrapper { text-align: center; margin-bottom: 20px; }
+.spin-btn { background: linear-gradient(135deg, #a0aec0, #718096); border: none; padding: 16px 50px; border-radius: 15px; color: #fff; font-weight: 800; font-size: 15px; letter-spacing: 2px; cursor: pointer; text-transform: uppercase; box-shadow: 0 8px 20px rgba(113, 128, 150, 0.4); transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px; }
+.spin-btn:active { transform: scale(0.96); }
+.spin-btn:disabled { cursor: not-allowed; }
+.spin-btn.spin-available { background: linear-gradient(135deg, #FFA500, #FF6B00); box-shadow: 0 8px 20px rgba(255, 165, 0, 0.5); animation: spinPulse 1.8s infinite; }
+@keyframes spinPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+/* UNLOCK CARD */
+.unlock-card { background: #f0f3f8; border-radius: 20px; padding: 20px; margin-bottom: 20px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); border: 2px solid transparent; }
+.unlock-card.unlocked { border-color: #2ecc71; }
+.unlock-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.unlock-icon { width: 50px; height: 50px; border-radius: 14px; background: linear-gradient(135deg, #e74c3c, #c0392b); display: flex; justify-content: center; align-items: center; font-size: 22px; color: #fff; flex-shrink: 0; box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4); }
+.unlock-card.unlocked .unlock-icon { background: linear-gradient(135deg, #2ecc71, #27ae60); box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4); }
+.unlock-info { flex: 1; min-width: 0; }
+.unlock-info h4 { font-size: 14px; color: #e74c3c; font-weight: 800; margin-bottom: 4px; letter-spacing: 1px; }
+.unlock-card.unlocked .unlock-info h4 { color: #2ecc71; }
+.unlock-info p { font-size: 11px; color: #718096; line-height: 1.5; }
+.progress-bar { width: 100%; height: 12px; background: rgba(166, 175, 195, 0.3); border-radius: 10px; overflow: hidden; margin-bottom: 8px; box-shadow: inset 2px 2px 4px rgba(166, 175, 195, 0.4); }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #e74c3c, #FFA500, #2ecc71); border-radius: 10px; transition: width 0.8s ease; width: 0%; }
+.progress-text { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #718096; }
+.progress-text span:first-child { color: #6c5ce7; }
+.next-steps { margin-top: 16px; padding-top: 16px; border-top: 1px dashed rgba(166, 175, 195, 0.5); display: flex; flex-direction: column; gap: 10px; }
+.next-step-item { display: flex; gap: 12px; align-items: center; padding: 11px 12px; background: rgba(255,255,255,0.5); border: 1.5px solid rgba(166, 175, 195, 0.4); border-radius: 12px; }
+.next-step-num { width: 32px; height: 32px; min-width: 32px; border-radius: 50%; background: linear-gradient(135deg, #a29bfe, #6c5ce7); color: #fff; display: flex; justify-content: center; align-items: center; font-size: 14px; font-weight: 900; }
+.next-step-info { flex: 1; }
+.next-step-info h5 { font-size: 11.5px; color: #2d3748; font-weight: 800; margin-bottom: 2px; }
+.next-step-info p { font-size: 10px; color: #718096; line-height: 1.4; }
+.next-step-item.active-step { border-color: #2ecc71; background: rgba(46, 204, 113, 0.08); }
+.next-step-item.active-step .next-step-num { background: linear-gradient(135deg, #2ecc71, #27ae60); animation: pulseStep 1.5s infinite; }
+@keyframes pulseStep { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+.unlock-card.unlocked .next-steps { display: none; }
+.unlock-complete-msg { display: none; text-align: center; color: #2ecc71; font-size: 12px; font-weight: 800; margin-top: 14px; padding: 12px; background: rgba(46, 204, 113, 0.1); border: 1.5px dashed rgba(46, 204, 113, 0.5); border-radius: 12px; }
+.unlock-card.unlocked .unlock-complete-msg { display: block; }
+
+/* SPIN HISTORY */
+.history-item { background: #f0f3f8; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; display: flex; gap: 12px; align-items: center; box-shadow: 4px 4px 8px rgba(166, 175, 195, 0.3), -4px -4px 8px rgba(255, 255, 255, 0.9); }
+.history-avatar { width: 40px; height: 40px; border-radius: 50%; background: rgba(108, 92, 231, 0.1); display: flex; justify-content: center; align-items: center; color: #6c5ce7; font-size: 18px; flex-shrink: 0; }
+.history-content { flex: 1; min-width: 0; }
+.history-content h4 { font-size: 13px; color: #2d3748; font-weight: 800; margin-bottom: 3px; }
+.history-content p { font-size: 10px; color: #718096; }
+.history-amount { text-align: right; flex-shrink: 0; }
+.history-amount h5 { font-size: 16px; color: #2ecc71; font-weight: 900; }
+.history-amount small { font-size: 8px; color: #718096; }
+.empty-history { text-align: center; padding: 20px 15px; background: #f0f3f8; border-radius: 18px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); }
+.empty-history i { font-size: 40px; color: rgba(108, 92, 231, 0.4); display: block; margin-bottom: 10px; }
+.empty-history p { font-size: 11px; color: #718096; line-height: 1.5; }
+
+/* WIN MODAL */
+.win-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 999999; display: none; justify-content: center; align-items: center; padding: 20px; }
+.win-modal.show { display: flex; animation: fadeIn 0.3s; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.win-box { background: #f0f3f8; border: 3px solid #FFD700; border-radius: 24px; padding: 30px 25px; max-width: 380px; width: 100%; text-align: center; box-shadow: 0 0 60px rgba(255,215,0,0.6), 8px 8px 20px rgba(0,0,0,0.2); animation: popWin 0.5s cubic-bezier(0.68,-0.55,0.27,1.55); }
+@keyframes popWin { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.win-icon { width: 90px; height: 90px; border-radius: 50%; background: linear-gradient(135deg, #FFD700, #FFA500); display: flex; justify-content: center; align-items: center; font-size: 45px; color: #fff; margin: 0 auto 18px; box-shadow: 0 0 30px rgba(255,215,0,0.7); animation: bounceWin 1.2s infinite; }
+@keyframes bounceWin { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+.win-box h2 { font-size: 18px; color: #2d3748; font-weight: 900; letter-spacing: 2px; margin-bottom: 8px; }
+.win-box p { font-size: 12px; color: #718096; }
+.win-amount { font-size: 42px; color: #2ecc71; font-weight: 900; margin: 18px 0; text-shadow: 0 2px 10px rgba(46, 204, 113, 0.4); }
+.win-box button { background: linear-gradient(135deg, #FFD700, #FFA500); border: none; padding: 14px 40px; border-radius: 15px; color: #fff; font-weight: 900; font-size: 14px; cursor: pointer; letter-spacing: 2px; margin-top: 10px; box-shadow: 0 6px 20px rgba(255,215,0,0.5); }
+
+/* BOTTOM NAV */
+.bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #f0f3f8; border-top-left-radius: 25px; border-top-right-radius: 25px; display: flex; justify-content: space-around; align-items: center; padding: 12px 8px 14px 8px; z-index: 99999; box-shadow: 0 -5px 20px rgba(166, 175, 195, 0.3); }
+.nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; color: #a0aec0; font-size: 9px; font-weight: 600; cursor: pointer; gap: 4px; flex: 1; min-height: 50px; }
+.nav-item i { font-size: 20px; line-height: 1; }
+.nav-item p { font-size: 9px; }
+.nav-item.active { color: #6c5ce7; }
+.nav-center { position: relative; top: -28px; width: 68px; height: 68px; min-width: 68px; border-radius: 50%; background: url('https://i.postimg.cc/qRd9z2w2/1789816528795.jpg') center/cover no-repeat; border: 4px solid #f0f3f8; cursor: pointer; z-index: 101; flex: 0 0 auto; box-shadow: 0 8px 15px rgba(108, 92, 231, 0.4); }
+
+.confetti { position: fixed; width: 10px; height: 10px; z-index: 9999998; pointer-events: none; animation: confettiFall 3s linear forwards; }
+@keyframes confettiFall { 0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+</style>
+</head><body>
+
+<div id="toast" class="toast"><i class="fas fa-check-circle"></i> <span>Message</span></div>
+
+<!-- SIDE MENU -->
+<div class="sm-overlay" id="sideMenuOverlay" onclick="closeSideMenu()"></div>
+<div class="side-menu" id="sideMenu">
+<div class="menu-close" onclick="closeSideMenu()"><i class="fas fa-times"></i></div>
+<div class="menu-header">
+<div class="menu-logo"></div>
+<div class="menu-header-info">
+<h4 id="menuUserName">Loading...</h4>
+<p id="menuUserEmail">Loading...</p>
+</div>
+</div>
+<div class="menu-items">
+<div class="menu-item" onclick="goTo('dashboard.html')"><i class="fas fa-home"></i> Home</div>
+<div class="menu-item" onclick="goTo('invest.html')"><i class="fas fa-chart-line"></i> Invest</div>
+<div class="menu-item" onclick="goTo('deposit.html')"><i class="fas fa-wallet"></i> Deposit</div>
+<div class="menu-item" onclick="goTo('withdraw.html')"><i class="fas fa-money-bill-transfer"></i> Withdraw</div>
+<div class="menu-item" onclick="goTo('team.html')"><i class="fas fa-users"></i> Team</div>
+<div class="menu-item" onclick="goTo('profile.html')"><i class="fas fa-user"></i> Profile</div>
+<div class="menu-item" onclick="goTo('support.html')"><i class="fas fa-headset"></i> Support</div>
+<div class="menu-item logout" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> Logout</div>
+</div>
+</div>
+
+<!-- HEADER -->
+<div class="page-header">
+<div class="header-left">
+<div class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i></div>
+<div class="page-title">
+<h2>SPIN & WIN</h2>
+<p>Lucky Spin Wheel</p>
+</div>
+</div>
+<div class="profile-icon" onclick="goTo('profile.html')"></div>
+</div>
+
+<!-- BALANCE CARD -->
+<div class="balance-card">
+<div class="balance-top">
+<div>
+<p class="balance-label">YOUR BALANCE</p>
+<h2 class="balance-amount" id="userBalance">Rs. 0.00</h2>
+</div>
+<div class="balance-icon"><i class="fas fa-wallet"></i></div>
+</div>
+<div class="balance-status"><span class="status-dot"></span> Account Active</div>
+</div>
+
+<!-- INFO CARDS -->
+<div class="info-grid">
+<div class="info-card">
+<div class="ic-icon ic-spins"><i class="fas fa-dharmachakra"></i></div>
+<p>SPINS LEFT</p>
+<h3 id="spinsLeft">0</h3>
+</div>
+<div class="info-card">
+<div class="ic-icon ic-team"><i class="fas fa-user-plus"></i></div>
+<p>DEPOSITED TEAM</p>
+<h3 id="depositedTeam">0</h3>
+</div>
+<div class="info-card">
+<div class="ic-icon ic-bonus"><i class="fas fa-coins"></i></div>
+<p>TOTAL WON</p>
+<h3 id="totalWon">Rs.0</h3>
+</div>
+<div class="info-card">
+<div class="ic-icon ic-streak"><i class="fas fa-fire"></i></div>
+<p>TODAY SPINS</p>
+<h3 id="todaySpins">0</h3>
+</div>
+</div>
+
+<!-- SPIN WHEEL -->
+<div class="wheel-wrapper">
+<div class="wheel-container">
+<div class="wheel-ring">
+<div class="wheel-bg">
+<div class="wheel" id="spinWheel">
+<!-- Yahan SVG aayega jisme numbers hide honge -->
+<svg class="wheel-svg" id="wheelSvg" viewBox="0 0 200 200"></svg>
+<div class="wheel-center"><i class="fas fa-star"></i></div>
+</div>
+</div>
+</div>
+<div class="wheel-pointer"></div>
+</div>
+</div>
+
+<!-- SPIN BUTTON -->
+<div class="spin-btn-wrapper">
+<button class="spin-btn" id="spinBtn" onclick="doSpin()" disabled>
+<i class="fas fa-lock"></i> LOCKED
+</button>
+</div><!-- UNLOCK REQUIREMENTS -->
+<div class="section-title">Unlock Requirements</div>
+<div class="unlock-card" id="unlockCard">
+<div class="unlock-header">
+<div class="unlock-icon" id="unlockIcon"><i class="fas fa-lock"></i></div>
+<div class="unlock-info">
+<h4 id="unlockTitle">SPIN LOCKED</h4>
+<p id="unlockText">Invite 1 friend who deposits to unlock your spin</p>
+</div>
+</div>
+
+<div class="progress-bar">
+<div class="progress-fill" id="unlockProgress"></div>
+</div>
+<div class="progress-text">
+<span id="unlockProgressLabel">Waiting for invite</span>
+<span id="unlockProgressText">0 / 1</span>
+</div>
+
+<div class="next-steps" id="nextSteps">
+<div class="next-step-item active-step">
+<div class="next-step-num">1</div>
+<div class="next-step-info">
+<h5>SHARE YOUR LINK</h5>
+<p>Invite friends using referral link</p>
+</div>
+</div>
+<div class="next-step-item">
+<div class="next-step-num">2</div>
+<div class="next-step-info">
+<h5>FRIEND DEPOSITS</h5>
+<p>When your friend deposits any amount</p>
+</div>
+</div>
+<div class="next-step-item">
+<div class="next-step-num">3</div>
+<div class="next-step-info">
+<h5>SPIN UNLOCKS</h5>
+<p>Spin button will unlock instantly! 🎉</p>
+</div>
+</div>
+</div>
+
+<div class="unlock-complete-msg">
+<i class="fas fa-check-circle"></i> SPIN UNLOCKED! Har naya user deposit kare → <b>+1 Spin</b> milega
+</div>
+</div>
+
+<!-- SPIN HISTORY -->
+<div class="section-title">My Spin History</div>
+<div class="bonus-history" id="spinHistory">
+<div class="empty-history">
+<i class="fas fa-history"></i>
+<p>Abhi tak koi spin nahi kiya.<br>Spin karein aur apni history dekhein!</p>
+</div>
+</div>
+
+<!-- WIN MODAL -->
+<div class="win-modal" id="winModal">
+<div class="win-box">
+<div class="win-icon"><i class="fas fa-trophy"></i></div>
+<h2>CONGRATULATIONS!</h2>
+<p>You won</p>
+<div class="win-amount" id="winAmount">Rs. 0</div>
+<p style="color:#718096;font-size:11px;">Balance added successfully</p>
+<button onclick="closeWinModal()"><i class="fas fa-check"></i> GREAT!</button>
+</div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+<div class="nav-item" onclick="goTo('dashboard.html')"><i class="fas fa-home"></i><p>Home</p></div>
+<div class="nav-item" onclick="goTo('invest.html')"><i class="fas fa-chart-line"></i><p>Invest</p></div>
+<div class="nav-center" onclick="goTo('dashboard.html')"></div>
+<div class="nav-item" onclick="goTo('team.html')"><i class="fas fa-users"></i><p>Team</p></div>
+<div class="nav-item" onclick="goTo('profile.html')"><i class="fas fa-user"></i><p>Profile</p></div>
+</div>
+
+<!-- FIREBASE & JAVASCRIPT START -->
+<script type="module">
+import { 
+  db, doc, collection, query, where, onSnapshot, getDocs, getDoc, updateDoc, addDoc 
+} from './firebase-config.js';
+
+var currentUser = null;
+var userDocId = null;
+var userData = null;
+var spinsAvailable = 0;
+var isSpinning = false;
+var canSpinNow = false;
+
+var BASE_URL = 'stately-mochi-f23f54.netlify.app';
+// 8 se 20 ke darmiyan random rewards (Total 8 segments)
+var WHEEL_REWARDS = [8, 10, 11, 13, 14, 16, 17, 19]; 
+var WHEEL_COLORS = ['#6c5ce7','#fd79a8','#fdcb6e','#00b894','#0984e3','#e17055','#a29bfe','#e84393'];
+
+/* ==================== NAVIGATION ==================== */
+window.goBack = function(){
+  if(history.length > 1){ history.back(); }
+  else { window.location.href = 'dashboard.html'; }
+};
+
+window.goTo = function(url){
+  window.location.href = url;
+};
+
+window.logoutUser = function(){
+  localStorage.removeItem('kingcobra_current');
+  sessionStorage.clear();
+  if(window.showToast) showToast('Logging out...');
+  setTimeout(function(){ window.location.href = 'index.html'; }, 700);
+};
+
+window.openSideMenu = function(){
+  document.getElementById('sideMenu').classList.add('active');
+  document.getElementById('sideMenuOverlay').classList.add('active');
+};
+window.closeSideMenu = function(){
+  document.getElementById('sideMenu').classList.remove('active');
+  document.getElementById('sideMenuOverlay').classList.remove('active');
+};
+
+/* ==================== TOAST ==================== */
+function showToast(msg, type){
+  var t = document.getElementById('toast');
+  if(!t){ alert(msg); return; }
+  t.className = 'toast show';
+  if(type === 'error'){
+    t.innerHTML = '<i class="fas fa-circle-exclamation" style="color:#e74c3c;"></i> <span>' + msg + '</span>';
+    t.style.borderLeftColor = '#e74c3c';
+  } else {
+    t.innerHTML = '<i class="fas fa-check-circle" style="color:#2ecc71;"></i> <span>' + msg + '</span>';
+    t.style.borderLeftColor = '#2ecc71';
+  }
+  if(window.tt) clearTimeout(window.tt);
+  window.tt = setTimeout(function(){ t.classList.remove('show'); }, 3000);
+}
+window.showToast = showToast;/* ==================== WHEEL RENDER (SVG WITHOUT NUMBERS) ==================== */
+function renderWheel(){
+  var svg = document.getElementById('wheelSvg');
+  if(!svg) return;
+  svg.innerHTML = '';
+
+  var segmentAngle = 360 / WHEEL_REWARDS.length;
+  var cx = 100, cy = 100, r = 100;
+
+  WHEEL_REWARDS.forEach(function(amount, i){
+    var startAngle = (i * segmentAngle) - 90 - (segmentAngle / 2);
+    var endAngle = startAngle + segmentAngle;
+    var startRad = startAngle * Math.PI / 180;
+    var endRad = endAngle * Math.PI / 180;
+
+    var x1 = cx + r * Math.cos(startRad);
+    var y1 = cy + r * Math.sin(startRad);
+    var x2 = cx + r * Math.cos(endRad);
+    var y2 = cy + r * Math.sin(endRad);
+
+    // Sirf colors draw honge, text (numbers) hide kar diya gaya hai
+    var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    var d = 'M ' + cx + ' ' + cy + ' L ' + x1 + ' ' + y1 + ' A ' + r + ' ' + r + ' 0 0 1 ' + x2 + ' ' + y2 + ' Z';
+    path.setAttribute('d', d);
+    path.setAttribute('fill', WHEEL_COLORS[i]);
+    path.setAttribute('stroke', 'rgba(255,255,255,0.3)');
+    path.setAttribute('stroke-width', '0.5');
+    svg.appendChild(path);
+  });
+}
+
+/* ==================== UI UPDATE ==================== */
+function updateSpinUI(){
+  document.getElementById('spinsLeft').innerText = spinsAvailable;
+  var btn = document.getElementById('spinBtn');
+  if(isSpinning){
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> SPINNING...';
+    btn.classList.remove('spin-available');
+  } else if(canSpinNow){
+    btn.disabled = false;
+    btn.classList.add('spin-available');
+    btn.innerHTML = '<i class="fas fa-star"></i> SPIN NOW';
+  } else {
+    btn.disabled = true;
+    btn.classList.remove('spin-available');
+    btn.innerHTML = '<i class="fas fa-lock"></i> LOCKED';
+  }
+}
+
+function updateUnlockUI(hasUnlock){
+  var card = document.getElementById('unlockCard');
+  var icon = document.getElementById('unlockIcon');
+  var title = document.getElementById('unlockTitle');
+  var text = document.getElementById('unlockText');
+  var progress = document.getElementById('unlockProgress');
+  var progressText = document.getElementById('unlockProgressText');
+  var progressLabel = document.getElementById('unlockProgressLabel');
+
+  progress.style.width = (hasUnlock ? 100 : 0) + '%';
+  progressText.innerText = hasUnlock ? '1 / 1' : '0 / 1';
+
+  if(hasUnlock){
+    card.classList.add('unlocked');
+    icon.innerHTML = '<i class="fas fa-unlock"></i>';
+    title.innerText = 'SPIN UNLOCKED!';
+    text.innerText = spinsAvailable + ' spin(s) available. Spin karein aur jeetein!';
+    progressLabel.innerText = 'Ready to spin!';
+  } else {
+    card.classList.remove('unlocked');
+    icon.innerHTML = '<i class="fas fa-lock"></i>';
+    title.innerText = 'SPIN LOCKED';
+    text.innerText = 'Invite 1 friend who deposits to unlock your spin';
+    progressLabel.innerText = 'Waiting for invite';
+  }
+}
+
+/* ==================== SPIN HISTORY ==================== */
+function getTimeAgo(iso){
+  if(!iso) return 'Just now';
+  try{
+    var diff = Math.floor((new Date() - new Date(iso)) / 1000);
+    if(diff < 60) return 'Just now';
+    if(diff < 3600) return Math.floor(diff / 60) + ' min ago';
+    if(diff < 86400) return Math.floor(diff / 3600) + ' hr ago';
+    if(diff < 172800) return 'Yesterday';
+    return Math.floor(diff / 86400) + ' days ago';
+  }catch(e){ return 'Just now'; }
+}
+
+function loadSpinHistory(){
+  var el = document.getElementById('spinHistory');
+  if(!el) return;
+  
+  var q = query(collection(db, 'spinHistory'), where('userEmail', '==', currentUser.email));
+  
+  onSnapshot(q, function(snap){
+    var history = [];
+    snap.forEach(function(d){
+      var h = d.data();
+      h.id = d.id;
+      history.push(h);
+    });
+
+    if(history.length === 0){
+      el.innerHTML = '<div class="empty-history"><i class="fas fa-history"></i><p>Abhi tak koi spin nahi kiya.<br>Spin karein aur apni history dekhein!</p></div>';
+      return;
+    }
+
+    history.sort(function(a,b){ return new Date(b.createdAt || 0) - new Date(a.createdAt || 0); });
+    var recent = history.slice(0, 10);
+    var html = '';
+    var total = 0;
+
+    history.forEach(function(h){ total += Number(h.amount) || 0; });
+    document.getElementById('totalWon').innerText = 'Rs.' + total;
+
+    recent.forEach(function(h){
+      html += '<div class="history-item">';
+      html += '<div class="history-avatar"><i class="fas fa-star"></i></div>';
+      html += '<div class="history-content">';
+      html += '<h4>Lucky Spin Reward</h4>';
+      html += '<p>' + getTimeAgo(h.createdAt) + '</p>';
+      html += '</div>';
+      html += '<div class="history-amount">';
+      html += '<h5>+Rs.' + h.amount + '</h5>';
+      html += '<small>WIN</small>';
+      html += '</div>';
+      html += '</div>';
+    });
+    el.innerHTML = html;
+  });
+}
+
+/* ==================== CONFETTI ==================== */
+function showConfetti(){
+  var colors = ['#FFD700','#e74c3c','#6c5ce7','#2ecc71','#0984e3','#FFA500','#fd79a8'];
+  for(var i = 0; i < 60; i++){
+    var c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + '%';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDelay = Math.random() * 0.8 + 's';
+    c.style.animationDuration = (2 + Math.random() * 1.5) + 's';
+    document.body.appendChild(c);
+    setTimeout((function(el){ return function(){ el.remove(); }; })(c), 4500);
+  }
+}
+
+/* ==================== DO SPIN ==================== */
+window.doSpin = async function(){
+  if(isSpinning) return;
+  if(!canSpinNow){ showToast('❌ Spin locked! Invite a friend to unlock.', 'error'); return; }
+  if(!userData || !userDocId){ showToast('❌ User data not loaded', 'error'); return; }
+
+  isSpinning = true;
+  updateSpinUI();
+
+  try{
+    var randomIndex = Math.floor(Math.random() * WHEEL_REWARDS.length);
+    var reward = WHEEL_REWARDS[randomIndex];
+
+    var wheel = document.getElementById('spinWheel');
+    var segmentAngle = 360 / WHEEL_REWARDS.length;
+    var targetAngle = (randomIndex * segmentAngle) + (segmentAngle / 2);
+    var fullRotation = 360 * 5;
+    var finalAngle = fullRotation + (360 - targetAngle);
+
+    wheel.style.transition = 'none';
+    wheel.style.transform = 'rotate(0deg)';
+    void wheel.offsetWidth;
+    wheel.style.transition = 'transform 5s cubic-bezier(0.17,0.67,0.12,1)';
+    wheel.style.transform = 'rotate(' + finalAngle + 'deg)';
+
+    setTimeout(async function(){
+      try{
+        var newBalance = (Number(userData.balance) || 0) + reward;
+        var newSpins = Math.max(0, spinsAvailable - 1);
+        var usedSpins = (Number(userData.usedSpins) || 0) + 1;
+
+        await updateDoc(doc(db, 'users', userDocId), {
+          balance: newBalance,
+          spinsAvailable: newSpins,
+          usedSpins: usedSpins,
+          lastSpinAt: new Date().toISOString()
+        });
+
+        await addDoc(collection(db, 'spinHistory'), {
+          userEmail: userData.email,
+          userDocId: userDocId,
+          amount: reward,
+          createdAt: new Date().toISOString()
+        });
+
+        userData.balance = newBalance;
+        spinsAvailable = newSpins;
+        userData.usedSpins = usedSpins;
+
+        if(currentUser){
+          currentUser.balance = newBalance;
+          localStorage.setItem('kingcobra_current', JSON.stringify(currentUser));
+        }
+
+        document.getElementById('userBalance').innerText = 'Rs. ' + newBalance.toFixed(2);
+        document.getElementById('todaySpins').innerText = usedSpins;
+        document.getElementById('winAmount').innerText = 'Rs. ' + reward;
+        document.getElementById('winModal').classList.add('show');
+        showConfetti();
+
+        isSpinning = false;
+        if(newSpins <= 0) canSpinNow = false;
+        updateUnlockUI(newSpins > 0);
+        updateSpinUI();
+
+      }catch(err){
+        console.error('Reward error:', err);
+        showToast('❌ ' + err.message, 'error');
+        isSpinning = false;
+        updateSpinUI();
+      }
+    }, 5200);
+
+  }catch(err){
+    console.error('Spin error:', err);
+    showToast('❌ Spin failed', 'error');
+    isSpinning = false;
+    updateSpinUI();
+  }
+};
+
+window.closeWinModal = function(){
+  document.getElementById('winModal').classList.remove('show');
+};
+
+/* ==================== TEAM INVESTMENTS & BONUS ==================== */
+var bonusProcessed = {};
+
+function loadTeamInvestments(){
+  var allUsers = {};
+
+  onSnapshot(collection(db, 'users'), function(usersSnap){
+    allUsers = {};
+    usersSnap.forEach(function(d){
+      var u = d.data();
+      u._docId = d.id;
+      if(u.email) allUsers[u.email.toLowerCase().trim()] = u;
+    });
+
+    onSnapshot(collection(db, 'investments'), function(investSnap){
+      var myEmail = (currentUser.email || '').toLowerCase().trim();
+      var level1Emails = {};
+
+      Object.values(allUsers).forEach(function(u){
+        var refBy = (u.referral || '').toLowerCase().trim();
+        if(refBy === myEmail) level1Emails[u.email.toLowerCase().trim()] = u;
+      });
+
+      var depositedUsers = {};
+      var depositedCount = 0;
+
+      investSnap.forEach(function(invDoc){
+        var inv = invDoc.data();
+        var invEmail = (inv.userEmail || '').toLowerCase().trim();
+
+        if(inv.status !== 'active' && inv.status !== 'completed' && inv.status) return;
+
+        if(level1Emails[invEmail]){
+          if(!depositedUsers[invEmail]){
+            depositedUsers[invEmail] = true;
+            depositedCount++;
+          }
+          checkAndGiveBonus(invEmail, inv, 1, 'L1_' + invDoc.id);
+        }
+      });
+
+      var usedSpins = Number(userData.usedSpins) || 0;
+      var availableSpins = Math.max(0, depositedCount - usedSpins);
+
+      document.getElementById('depositedTeam').innerText = depositedCount;
+      spinsAvailable = availableSpins;
+      canSpinNow = availableSpins > 0;
+
+      updateUnlockUI(availableSpins > 0);
+      updateSpinUI();
+
+    }, function(err){ console.log('Investments error:', err); });
+  }, function(err){ console.log('Users error:', err); });
+}
+
+async function checkAndGiveBonus(fromEmail, inv, level, bonusKey){
+  if(bonusProcessed[bonusKey]) return;
+  bonusProcessed[bonusKey] = true;
+
+  try{
+    var existing = await getDocs(query(
+      collection(db, 'referralBonuses'),
+      where('bonusKey', '==', bonusKey),
+      where('toUserEmail', '==', currentUser.email)
+    ));
+    if(!existing.empty) return;
+
+    // 5 se 15 ke darmiyan random bonus logic
+    var bonusAmount = Math.floor(Math.random() * 11) + 5; 
+
+    var fromDoc = await getDoc(doc(db, 'users', fromEmail));
+    var fromName = fromDoc.exists() ? (fromDoc.data().name || 'Team Member') : 'Team Member';
+
+    var newBal = (Number(userData.balance) || 0) + bonusAmount;
+
+    await updateDoc(doc(db, 'users', userDocId), { balance: newBal });
+
+    await addDoc(collection(db, 'referralBonuses'), {
+      toUserEmail: currentUser.email,
+      fromUserEmail: fromEmail,
+      fromUserName: fromName,
+      planName: inv.planName || 'Plan',
+      amount: bonusAmount,
+      level: level,
+      bonusKey: bonusKey,
+      createdAt: new Date().toISOString()
+    });
+
+    userData.balance = newBal;
+    if(currentUser){
+      currentUser.balance = newBal;
+      localStorage.setItem('kingcobra_current', JSON.stringify(currentUser));
+    }
+
+    document.getElementById('userBalance').innerText = 'Rs. ' + newBal.toFixed(2);
+    showToast('🎉 Rs.' + bonusAmount + ' referral bonus!');
+
+  }catch(err){
+    console.error('Bonus error:', err);
+    delete bonusProcessed[bonusKey];
+  }
+}
+
+/* ==================== FIND USER ==================== */
+async function findUserDocument(email){
+  var cleanEmail = (email || '').toLowerCase().trim();
+  if(!cleanEmail) throw new Error('Email empty');
+
+  try{
+    var snap = await getDocs(query(collection(db, 'users'), where('email', '==', cleanEmail)));
+    if(!snap.empty){
+      var d1 = snap.docs[0];
+      return { id: d1.id, data: d1.data() };
+    }
+  }catch(e){}
+
+  try{
+    var allSnap = await getDocs(collection(db, 'users'));
+    var found = null;
+    allSnap.forEach(function(d){
+      var u = d.data();
+      if(u.email && u.email.toLowerCase().trim() === cleanEmail) found = { id: d.id, data: u };
+    });
+    if(found) return found;
+  }catch(e){}
+
+  throw new Error('User data nahi mila!');
+}
+
+/* ==================== INIT ==================== */
+window.addEventListener('load', async function(){
+  var cur = localStorage.getItem('kingcobra_current');
+  if(!cur){ window.location.href = 'index.html'; return; }
+  try{ currentUser = JSON.parse(cur); }catch(e){ window.location.href = 'index.html'; return; }
+  if(!currentUser.email){ window.location.href = 'index.html'; return; }
+
+  if(document.getElementById('menuUserName')) document.getElementById('menuUserName').innerText = currentUser.name || 'User';
+  if(document.getElementById('menuUserEmail')) document.getElementById('menuUserEmail').innerText = currentUser.email || '';
+
+  renderWheel();
+  updateSpinUI();
+  updateUnlockUI(false);
+
+  try{
+    var result = await findUserDocument(currentUser.email);
+    userDocId = result.id;
+    userData = result.data;
+
+    onSnapshot(doc(db, 'users', userDocId), function(snap){
+      if(!snap.exists()) return;
+      var u = snap.data();
+      userData = u;
+
+      if(u.blocked === true){
+        document.body.innerHTML = '<div style="position:fixed;top:0;left:0;width:100%;height:100%;background:#f0f3f8;display:flex;justify-content:center;align-items:center;color:#e74c3c;font-size:22px;font-weight:800;text-align:center;padding:20px;z-index:999999;">YOUR ACCOUNT IS BLOCKED</div>';
+        return;
+      }
+
+      var bal = Number(u.balance) || 0;
+      document.getElementById('userBalance').innerText = 'Rs. ' + bal.toFixed(2);
+
+      if(currentUser){
+        currentUser.balance = bal;
+        localStorage.setItem('kingcobra_current', JSON.stringify(currentUser));
+      }
+    });
+
+    document.getElementById('userBalance').innerText = 'Rs. ' + (Number(userData.balance) || 0).toFixed(2);
+
+    loadSpinHistory(); 
+    loadTeamInvestments(); 
+
+  }catch(err){
+    console.error('Init error:', err);
+    showToast('Error: ' + err.message, 'error');
+  }
+});
+
+console.log('Spin Page Loaded Successfully');
+</script>
+
+<!-- PWA SCRIPT -->
+<script src="install-pwa.js"></script>
+
+</body>
+</html>

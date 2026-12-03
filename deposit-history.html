@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Deposit History - King Cobra</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+html, body { overscroll-behavior-y: none; }
+body { background: linear-gradient(rgba(230, 233, 239, 0.85), rgba(230, 233, 239, 0.95)), url('https://i.postimg.cc/wjMhFW5P/file-00000000ac7c8208af9529fec9dbbcf8.png') no-repeat center center fixed !important; background-size: cover !important; color: #2d3748; padding: 15px; padding-bottom: 100px; min-height: 100vh; }
+
+/* HEADER */
+.page-header { display: flex; align-items: center; gap: 15px; background: #f0f3f8; padding: 15px 20px; border-radius: 20px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); margin-bottom: 20px; }
+.back-btn { width: 40px; height: 40px; border-radius: 12px; background: #f0f3f8; display: flex; justify-content: center; align-items: center; color: #6c5ce7; font-size: 18px; cursor: pointer; box-shadow: 3px 3px 6px rgba(166, 175, 195, 0.3), -3px -3px 6px rgba(255, 255, 255, 0.9); text-decoration: none; }
+.page-title h2 { font-size: 16px; font-weight: 800; color: #2d3748; text-transform: uppercase; letter-spacing: 1px; }
+
+/* STATS ROW */
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+.stat-box { background: #f0f3f8; border-radius: 16px; padding: 15px 10px; text-align: center; box-shadow: 4px 4px 8px rgba(166, 175, 195, 0.3), -4px -4px 8px rgba(255, 255, 255, 0.9); }
+.stat-box i { font-size: 20px; margin-bottom: 8px; display: block; }
+.stat-box h4 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+.stat-box p { font-size: 10px; color: #718096; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.stat-box.pending i, .stat-box.pending h4 { color: #f39c12; }
+.stat-box.approved i, .stat-box.approved h4 { color: #2ecc71; }
+.stat-box.rejected i, .stat-box.rejected h4 { color: #e74c3c; }
+
+/* FILTER TABS */
+.filter-tabs { display: flex; gap: 10px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 5px; }
+.filter-tabs::-webkit-scrollbar { display: none; }
+.filter-tab { flex: 1; min-width: 80px; background: #f0f3f8; padding: 10px 12px; border-radius: 12px; font-size: 11px; font-weight: 700; color: #718096; text-align: center; cursor: pointer; box-shadow: 4px 4px 8px rgba(166, 175, 195, 0.3), -4px -4px 8px rgba(255, 255, 255, 0.9); transition: 0.2s; }
+.filter-tab.active { background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: #fff; box-shadow: inset 4px 4px 8px rgba(0,0,0,0.1), 0 4px 10px rgba(108, 92, 231, 0.4); }
+
+/* HISTORY CARD */
+.history-card { background: #f0f3f8; border-radius: 20px; padding: 18px; margin-bottom: 15px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); border-left: 5px solid; position: relative; }
+.history-card.pending { border-left-color: #f39c12; }
+.history-card.approved { border-left-color: #2ecc71; }
+.history-card.rejected { border-left-color: #e74c3c; }
+
+.hc-top { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+.hc-icon { width: 45px; height: 45px; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 20px; color: #fff; flex-shrink: 0; }
+.history-card.pending .hc-icon { background: #f39c12; }
+.history-card.approved .hc-icon { background: #2ecc71; }
+.history-card.rejected .hc-icon { background: #e74c3c; }
+
+.hc-title-wrap { flex: 1; }
+.hc-title { font-size: 10px; color: #718096; font-weight: 700; letter-spacing: 1px; margin-bottom: 2px; }
+.hc-amount { font-size: 20px; font-weight: 800; color: #2d3748; }
+.hc-status { padding: 5px 10px; border-radius: 8px; font-size: 9px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+.hs-pending { background: rgba(243, 156, 18, 0.15); color: #f39c12; }
+.hs-approved { background: rgba(46, 204, 113, 0.15); color: #2ecc71; }
+.hs-rejected { background: rgba(231, 76, 60, 0.15); color: #e74c3c; }
+
+.hc-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.hc-info-box { background: #fff; border-radius: 12px; padding: 10px 12px; box-shadow: inset 2px 2px 5px rgba(166, 175, 195, 0.1); }
+.hc-info-box .lbl { font-size: 9px; color: #718096; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 5px; }
+.hc-info-box .lbl i { color: #6c5ce7; }
+.hc-info-box .val { font-size: 12px; color: #2d3748; font-weight: 700; word-break: break-all; }
+
+.hc-timeline { background: #fff; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; box-shadow: inset 2px 2px 5px rgba(166, 175, 195, 0.1); }
+.hc-timeline .tl-row { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #718096; }
+.hc-timeline .tl-row i { color: #6c5ce7; }
+.hc-timeline .tl-row b { color: #2d3748; }
+
+.hc-screenshot { margin-top: 10px; }
+.hc-screenshot .ss-label { font-size: 10px; color: #718096; margin-bottom: 6px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.hc-screenshot img { width: 100%; max-height: 180px; object-fit: contain; border-radius: 10px; border: 2px solid #e2e8f0; background: #fff; cursor: pointer; }
+
+/* EMPTY STATE & LOADING */
+.empty { text-align: center; padding: 50px 20px; background: #f0f3f8; border-radius: 20px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); }
+.empty-icon { width: 80px; height: 80px; margin: 0 auto 15px; border-radius: 50%; background: #e2e8f0; display: flex; justify-content: center; align-items: center; font-size: 35px; color: #a0aec0; }
+.empty h4 { font-size: 16px; color: #2d3748; font-weight: 800; margin-bottom: 5px; }
+.empty p { font-size: 12px; color: #718096; margin-bottom: 20px; }
+.go-btn { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: #fff; padding: 12px 24px; border-radius: 12px; font-weight: 700; font-size: 13px; text-decoration: none; box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4); }
+.loading { text-align: center; padding: 50px; color: #6c5ce7; }
+.loading i { font-size: 40px; display: block; margin-bottom: 15px; animation: spin 1s linear infinite; }
+@keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+/* IMAGE MODAL */
+.img-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 99999; display: none; justify-content: center; align-items: center; padding: 20px; }
+.img-modal.show { display: flex; }
+.img-modal img { max-width: 100%; max-height: 90vh; border-radius: 12px; }
+.modal-close { position: absolute; top: 20px; right: 20px; width: 40px; height: 40px; border-radius: 50%; background: #e74c3c; color: #fff; border: none; font-size: 18px; cursor: pointer; display: flex; justify-content: center; align-items: center; }
+
+/* BOTTOM NAV (WITH SNAKE) */
+.bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #f0f3f8; border-top-left-radius: 25px; border-top-right-radius: 25px; display: flex; justify-content: space-around; align-items: center; padding: 12px 8px 14px 8px; z-index: 99999; box-shadow: 0 -5px 20px rgba(166, 175, 195, 0.3); }
+.nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; color: #a0aec0; font-size: 9px; font-weight: 600; cursor: pointer; gap: 4px; flex: 1; min-height: 50px; position: relative; z-index: 2; transition: 0.3s; }
+.nav-item i { font-size: 20px; line-height: 1; color: inherit; display: block; margin-bottom: 2px; }
+.nav-item p { font-size: 9px; color: inherit; display: block; }
+.nav-item.active { color: #6c5ce7; }
+.nav-item.active i { color: #6c5ce7; }
+.nav-center { position: relative; top: -28px; width: 68px; height: 68px; min-width: 68px; border-radius: 50%; background: url('https://i.postimg.cc/qRd9z2w2/1789816528795.jpg') center/cover no-repeat; border: 4px solid #f0f3f8; cursor: pointer; z-index: 101; flex: 0 0 auto; box-shadow: 0 8px 15px rgba(108, 92, 231, 0.4); }
+</style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <a href="dashboard.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+        <div class="page-title"><h2>Deposit History</h2></div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+        <div class="stat-box pending">
+            <i class="fas fa-clock"></i>
+            <h4 id="statPending">0</h4>
+            <p>Pending</p>
+        </div>
+        <div class="stat-box approved">
+            <i class="fas fa-check-circle"></i>
+            <h4 id="statApproved">0</h4>
+            <p>Approved</p>
+        </div>
+        <div class="stat-box rejected">
+            <i class="fas fa-times-circle"></i>
+            <h4 id="statRejected">0</h4>
+            <p>Rejected</p>
+        </div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filter-tabs">
+        <div class="filter-tab active" onclick="filterHistory('all', this)">All</div>
+        <div class="filter-tab" onclick="filterHistory('pending', this)">Pending</div>
+        <div class="filter-tab" onclick="filterHistory('approved', this)">Approved</div>
+        <div class="filter-tab" onclick="filterHistory('rejected', this)">Rejected</div>
+    </div>
+
+    <!-- HISTORY LIST -->
+    <div id="historyList">
+        <div class="loading"><i class="fas fa-spinner"></i><p>Loading...</p></div>
+    </div>
+
+    <!-- IMAGE MODAL -->
+    <div class="img-modal" id="imgModal" onclick="closeImg()">
+        <button class="modal-close" onclick="closeImg()"><i class="fas fa-times"></i></button>
+        <img src="" id="modalImg" onclick="event.stopPropagation()">
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="window.location.href='dashboard.html'"><i class="fas fa-home"></i><p>Home</p></div>
+        <div class="nav-item" onclick="window.location.href='invest.html'"><i class="fas fa-chart-line"></i><p>Invest</p></div>
+        <div class="nav-center" onclick="window.location.href='dashboard.html'"></div>
+        <div class="nav-item" onclick="window.location.href='team.html'"><i class="fas fa-users"></i><p>Team</p></div>
+        <div class="nav-item" onclick="window.location.href='profile.html'"><i class="fas fa-user"></i><p>Profile</p></div>
+    </div>
+
+    <!-- FIREBASE LOGIC -->
+    <script type="module">
+        import { db, doc, collection, query, where, onSnapshot } from './firebase-config.js';
+
+        var allDeposits = [];
+        var currentFilter = 'all';
+        var currentEmail = '';
+
+        window.openImg = function(src) { 
+            document.getElementById('modalImg').src = src; 
+            document.getElementById('imgModal').classList.add('show'); 
+        };
+        window.closeImg = function() { 
+            document.getElementById('imgModal').classList.remove('show'); 
+        };
+
+        window.filterHistory = function(filter, el) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-tab').forEach(function(t){ t.classList.remove('active'); });
+            el.classList.add('active');
+            renderHistory();
+        };
+
+        function renderHistory() {
+            var wrap = document.getElementById('historyList');
+
+            if(allDeposits.length === 0) {
+                wrap.innerHTML = '<div class="empty"><div class="empty-icon"><i class="fas fa-inbox"></i></div><h4>No Deposits Yet</h4><p>Aap ne abhi tak koi deposit nahi kiya</p><a href="deposit.html" class="go-btn"><i class="fas fa-plus-circle"></i> Deposit Now</a></div>';
+                return;
+            }
+
+            var list = currentFilter === 'all' ? allDeposits : allDeposits.filter(function(r){ return r.status === currentFilter; });
+
+            if(list.length === 0) {
+                wrap.innerHTML = '<div class="empty"><div class="empty-icon"><i class="fas fa-filter"></i></div><h4>No ' + currentFilter + ' deposits</h4><p>Is category mein koi record nahi mila</p></div>';
+                return;
+            }
+
+            var html = '';
+            list.forEach(function(r) {
+                var isPending = r.status === 'pending';
+                var isApproved = r.status === 'approved';
+                var isRejected = r.status === 'rejected';
+                var iconClass = isPending ? 'fa-clock' : (isApproved ? 'fa-check-circle' : 'fa-times-circle');
+
+                html += '<div class="history-card ' + r.status + '">';
+                html += '<div class="hc-top">';
+                html += '<div class="hc-icon"><i class="fas ' + iconClass + '"></i></div>';
+                html += '<div class="hc-title-wrap"><div class="hc-title">DEPOSIT AMOUNT</div><div class="hc-amount">Rs. ' + (r.amount || 0) + '</div></div>';
+                html += '<div class="hc-status hs-' + r.status + '">' + r.status + '</div>';
+                html += '</div>';
+
+                html += '<div class="hc-info-grid">';
+                html += '<div class="hc-info-box"><div class="lbl"><i class="fas fa-hashtag"></i> TXN ID</div><div class="val">' + (r.tid || 'N/A') + '</div></div>';
+                html += '<div class="hc-info-box"><div class="lbl"><i class="fas fa-credit-card"></i> Method</div><div class="val">' + (r.method || 'JazzCash') + '</div></div>';
+                html += '</div>';
+
+                html += '<div class="hc-timeline">';
+                html += '<div class="tl-row"><i class="fas fa-calendar-alt"></i> <span>Date:</span> <b>' + (r.date || 'N/A') + '</b></div>';
+                html += '</div>';
+
+                if(r.screenshot) {
+                    html += '<div class="hc-screenshot"><div class="ss-label"><i class="fas fa-image"></i> Screenshot</div><img src="' + r.screenshot + '" onclick="openImg(this.src)"></div>';
+                }
+                html += '</div>';
+            });
+
+            wrap.innerHTML = html;
+        }
+
+        function updateStats() {
+            var p = allDeposits.filter(function(r){ return r.status === 'pending'; }).length;
+            var a = allDeposits.filter(function(r){ return r.status === 'approved'; }).length;
+            var rj = allDeposits.filter(function(r){ return r.status === 'rejected'; }).length;
+            document.getElementById('statPending').innerText = p;
+            document.getElementById('statApproved').innerText = a;
+            document.getElementById('statRejected').innerText = rj;
+        }
+
+        window.addEventListener('load', function() {
+            var cur = localStorage.getItem('kingcobra_current');
+            if(!cur) { window.location.href = 'index.html'; return; }
+
+            var userData;
+            try { userData = JSON.parse(cur); } catch(e) { window.location.href = 'index.html'; return; }
+            if(!userData.email) { window.location.href = 'index.html'; return; }
+
+            currentEmail = userData.email;
+
+            // Block Check
+            onSnapshot(doc(db, 'users', currentEmail), function(snap) {
+                if(!snap.exists()) return;
+                if(snap.data().status === 'blocked') {
+                    document.body.innerHTML = '<div style="position:fixed;top:0;left:0;width:100%;height:100%;background:#f0f3f8;display:flex;justify-content:center;align-items:center;color:#e74c3c;font-size:24px;font-weight:800;text-align:center;padding:20px;z-index:999999;">YOUR ACCOUNT IS BLOCKED</div>';
+                }
+            });
+
+            // Fetch Deposits
+            var q = query(collection(db, 'deposits'), where('userEmail', '==', currentEmail));
+            
+            onSnapshot(q, function(snap) {
+                allDeposits = [];
+                snap.forEach(function(d) {
+                    allDeposits.push(d.data());
+                });
+                
+                // Sort by latest
+                allDeposits.sort(function(a,b) { 
+                    return new Date(b.date || 0) - new Date(a.date || 0); 
+                });
+                
+                updateStats();
+                renderHistory();
+            }, function(err) {
+                document.getElementById('historyList').innerHTML = '<div class="empty"><div class="empty-icon"><i class="fas fa-exclamation-triangle"></i></div><h4>Error</h4><p>' + err.message + '</p></div>';
+            });
+        });
+    </script>
+</body>
+</html>

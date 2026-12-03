@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>King Cobra - Profile</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+html, body { overscroll-behavior-y: none; }
+body { background: linear-gradient(rgba(230, 233, 239, 0.85), rgba(230, 233, 239, 0.95)), url('https://i.postimg.cc/wjMhFW5P/file-00000000ac7c8208af9529fec9dbbcf8.png') no-repeat center center fixed !important; background-size: cover !important; color: #2d3748; padding: 15px; padding-bottom: 100px; min-height: 100vh; }
+
+/* HEADER */
+.header { display: flex; justify-content: space-between; align-items: center; background: #f0f3f8; padding: 15px 20px; border-radius: 20px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); margin-bottom: 20px; }
+.header-left { display: flex; align-items: center; gap: 15px; }
+.back-icon { width: 40px; height: 40px; border-radius: 12px; background: #f0f3f8; display: flex; justify-content: center; align-items: center; color: #6c5ce7; font-size: 18px; cursor: pointer; box-shadow: 3px 3px 6px rgba(166, 175, 195, 0.3), -3px -3px 6px rgba(255, 255, 255, 0.9); text-decoration: none; }
+.page-title h3 { font-size: 16px; font-weight: 800; color: #2d3748; text-transform: uppercase; letter-spacing: 1px; }
+
+/* EDIT BUTTON IN HEADER */
+.edit-btn-header { background: #6c5ce7; color: #fff; border: none; padding: 10px 15px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 5px; box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3); transition: 0.2s; }
+.edit-btn-header:active { transform: scale(0.95); }
+
+/* PROFILE CARD */
+.profile-card { background: #f0f3f8; border-radius: 24px; padding: 30px 20px; text-align: center; box-shadow: 6px 6px 15px rgba(166, 175, 195, 0.4), -6px -6px 15px rgba(255, 255, 255, 0.9); margin-bottom: 20px; position: relative; }
+.profile-img-container { width: 100px; height: 100px; margin: 0 auto 15px; border-radius: 50%; padding: 4px; background: #f0f3f8; box-shadow: inset 3px 3px 6px rgba(166, 175, 195, 0.4), inset -3px -3px 6px rgba(255, 255, 255, 0.9); }
+.profile-img { width: 100%; height: 100%; border-radius: 50%; background: url('https://i.postimg.cc/qRd9z2w2/1789816528795.jpg') center/cover no-repeat; border: 2px solid #fff; }
+.profile-name { font-size: 20px; font-weight: 800; color: #2d3748; margin-bottom: 5px; }
+.profile-email { font-size: 12px; color: #718096; margin-bottom: 15px; }
+.member-badge { display: inline-block; background: rgba(108, 92, 231, 0.15); color: #6c5ce7; font-size: 11px; font-weight: 700; padding: 6px 15px; border-radius: 20px; }
+
+/* INFO CARD */
+.info-card { background: #f0f3f8; border-radius: 20px; padding: 20px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); margin-bottom: 20px; }
+.info-title { font-size: 14px; font-weight: 800; color: #2d3748; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(166, 175, 195, 0.3); padding-bottom: 10px; }
+.info-title i { color: #6c5ce7; }
+.info-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px dashed rgba(166, 175, 195, 0.3); }
+.info-row:last-child { border-bottom: none; padding-bottom: 0; }
+.info-label { font-size: 13px; color: #718096; font-weight: 600; }
+.info-value { font-size: 13px; color: #2d3748; font-weight: 800; }
+.info-value.green { color: #2ecc71; }
+.info-value.orange { color: #f39c12; }
+
+/* LOGOUT BUTTON (RED) */
+.btn-logout { width: 100%; padding: 15px; border: none; border-radius: 14px; background: linear-gradient(135deg, #e74c3c, #c0392b); color: #fff; font-size: 14px; font-weight: 800; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4); transition: 0.3s; }
+.btn-logout:active { transform: scale(0.97); }
+
+/* EDIT PROFILE MODAL */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 99999; display: none; justify-content: center; align-items: center; padding: 20px; }
+.modal-overlay.show { display: flex; }
+.modal-box { background: #f0f3f8; border-radius: 22px; padding: 24px 20px; max-width: 400px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.modal-header h3 { font-size: 18px; color: #2d3748; font-weight: 800; }
+.modal-close { background: none; border: none; font-size: 20px; color: #e74c3c; cursor: pointer; }
+
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-size: 12px; color: #718096; font-weight: 600; margin-bottom: 5px; }
+.form-control { width: 100%; padding: 12px; border: 1px solid transparent; border-radius: 10px; font-size: 14px; outline: none; background: #fff; box-shadow: inset 2px 2px 5px rgba(166, 175, 195, 0.2); color: #2d3748; }
+.form-control:focus { border-color: #6c5ce7; box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2); }
+
+/* DP UPLOAD */
+.dp-upload-box { text-align: center; margin-bottom: 20px; }
+.dp-preview { width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 10px; background-size: cover; background-position: center; border: 3px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.upload-btn-wrapper { position: relative; overflow: hidden; display: inline-block; }
+.upload-btn-wrapper input[type=file] { font-size: 100px; position: absolute; left: 0; top: 0; opacity: 0; cursor: pointer; }
+.upload-btn { border: 1px dashed #6c5ce7; color: #6c5ce7; background-color: rgba(108, 92, 231, 0.1); padding: 8px 15px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+
+.save-btn { width: 100%; padding: 14px; background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: #fff; border: none; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; margin-top: 10px; }
+
+/* TOAST */
+.toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(150px); background: linear-gradient(135deg, #2ecc71, #27ae60); color: #fff; padding: 14px 26px; border-radius: 50px; font-weight: 700; font-size: 13px; z-index: 999999; transition: all 0.35s; opacity: 0; pointer-events: none; max-width: 90%; text-align: center; box-shadow: 0 10px 20px rgba(46, 204, 113, 0.3); display: flex; align-items: center; gap: 8px; }
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+.toast.error { background: linear-gradient(135deg, #e74c3c, #c0392b); box-shadow: 0 10px 20px rgba(231, 76, 60, 0.3); }
+
+/* BOTTOM NAV */
+.bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #f0f3f8; border-top-left-radius: 25px; border-top-right-radius: 25px; display: flex; justify-content: space-around; align-items: center; padding: 12px 8px 14px 8px; z-index: 99999; box-shadow: 0 -5px 20px rgba(166, 175, 195, 0.3); }
+.nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; color: #a0aec0; font-size: 9px; font-weight: 600; cursor: pointer; gap: 4px; flex: 1; min-height: 50px; transition: 0.3s; }
+.nav-item i { font-size: 20px; margin-bottom: 2px; }
+.nav-item.active { color: #6c5ce7; }
+.nav-center { position: relative; top: -28px; width: 68px; height: 68px; min-width: 68px; border-radius: 50%; background: url('https://i.postimg.cc/qRd9z2w2/1789816528795.jpg') center/cover no-repeat; border: 4px solid #f0f3f8; cursor: pointer; z-index: 101; box-shadow: 0 8px 15px rgba(108, 92, 231, 0.4); }
+</style>
+</head>
+<body>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast"><i class="fas fa-check-circle"></i> <span>Message</span></div>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-left">
+            <a href="dashboard.html" class="back-icon"><i class="fas fa-arrow-left"></i></a>
+            <div class="page-title"><h3>Profile</h3></div>
+        </div>
+        <!-- EDIT BUTTON (Sabse Upar) -->
+        <button class="edit-btn-header" onclick="openEditModal()"><i class="fas fa-edit"></i> Edit</button>
+    </div>
+
+    <!-- PROFILE CARD -->
+    <div class="profile-card">
+        <div class="profile-img-container">
+            <div class="profile-img" id="mainProfileImage"></div>
+        </div>
+        <div class="profile-name" id="pName">Loading...</div>
+        <div class="profile-email" id="pEmail">Loading...</div>
+        <div class="member-badge"><i class="fas fa-crown"></i> KING COBRA MEMBER</div>
+    </div>
+
+    <!-- INFO CARD -->
+    <div class="info-card">
+        <div class="info-title"><i class="fas fa-user-circle"></i> Account Details</div>
+        <div class="info-row">
+            <span class="info-label">Full Name</span>
+            <span class="info-value" id="infoName">N/A</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Email Address</span>
+            <span class="info-value" id="infoEmail">N/A</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Referral Code</span>
+            <span class="info-value" id="infoReferral">N/A</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Current Balance</span>
+            <span class="info-value orange" id="infoBalance">Rs. 0.00</span>
+        </div>
+    </div>
+
+    <!-- LOGOUT BUTTON (RED) -->
+    <button class="btn-logout" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+
+    <!-- EDIT PROFILE MODAL -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Edit Profile</h3>
+                <button class="modal-close" onclick="closeEditModal()"><i class="fas fa-times"></i></button>
+            </div>
+
+            <!-- DP UPLOAD -->
+            <div class="dp-upload-box">
+                <div class="dp-preview" id="dpPreview" style="background-image: url('https://i.postimg.cc/qRd9z2w2/1789816528795.jpg');"></div>
+                <div class="upload-btn-wrapper">
+                    <button class="upload-btn"><i class="fas fa-camera"></i> Change Photo</button>
+                    <input type="file" id="dpInput" accept="image/*" onchange="previewDP(event)">
+                </div>
+            </div>
+
+            <form id="editForm" onsubmit="event.preventDefault(); saveProfile();">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="editName" class="form-control" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>New Password (Leave blank to keep current)</label>
+                    <input type="password" id="editPassword" class="form-control" placeholder="Enter new password">
+                </div>
+                <button type="submit" class="save-btn" id="saveBtn">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="window.location.href='dashboard.html'"><i class="fas fa-home"></i><p>Home</p></div>
+        <div class="nav-item" onclick="window.location.href='invest.html'"><i class="fas fa-chart-line"></i><p>Invest</p></div>
+        <div class="nav-center" onclick="window.location.href='dashboard.html'"></div>
+        <div class="nav-item" onclick="window.location.href='team.html'"><i class="fas fa-users"></i><p>Team</p></div>
+        <div class="nav-item active" onclick="window.location.href='profile.html'"><i class="fas fa-user"></i><p>Profile</p></div>
+    </div>
+
+    <!-- FIREBASE LOGIC -->
+    <script type="module">
+        import { db, doc, getDoc, updateDoc, collection, query, where, getDocs, onSnapshot, auth } from './firebase-config.js';
+        import { updatePassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        let currentUserLocal = null;
+        let userDocId = null;
+        let selectedDPBase64 = null;
+
+        // --- TOAST FUNCTION ---
+        function showToast(msg, type = 'success') {
+            let t = document.getElementById('toast');
+            t.className = 'toast ' + type;
+            let icon = type === 'error' ? 'fa-circle-exclamation' : 'fa-check-circle';
+            t.innerHTML = `<i class="fas ${icon}"></i> <span>${msg}</span>`;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        // --- LOGOUT ---
+        window.logoutUser = function() {
+            localStorage.removeItem('kingcobra_current');
+            sessionStorage.clear();
+            window.location.href = 'index.html';
+        };
+
+        // --- OPEN/CLOSE MODAL ---
+        window.openEditModal = function() {
+            // Show a cute toast when opening
+            showToast("You can now edit your profile!", "success");
+            
+            document.getElementById('editModal').classList.add('show');
+            
+            // Fill current data in form
+            document.getElementById('editName').value = currentUserLocal.name || '';
+            document.getElementById('editPassword').value = '';
+        };
+
+        window.closeEditModal = function() {
+            document.getElementById('editModal').classList.remove('show');
+        };
+
+        // --- DP PREVIEW ---
+        window.previewDP = function(event) {
+            const file = event.target.files[0];
+            if(file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    selectedDPBase64 = e.target.result;
+                    document.getElementById('dpPreview').style.backgroundImage = `url(${selectedDPBase64})`;
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+
+        // --- SAVE PROFILE ---
+        window.saveProfile = async function() {
+            const newName = document.getElementById('editName').value.trim();
+            const newPassword = document.getElementById('editPassword').value.trim();
+            const btn = document.getElementById('saveBtn');
+
+            if(!newName) { showToast("Name cannot be empty", "error"); return; }
+
+            btn.textContent = "Saving...";
+            btn.disabled = true;
+
+            try {
+                let updates = { fullName: newName };
+                
+                // Add DP to database if changed
+                if(selectedDPBase64) {
+                    updates.profilePic = selectedDPBase64;
+                }
+
+                // Update Firestore Database
+                await updateDoc(doc(db, "users", userDocId), updates);
+
+                // Update LocalStorage
+                currentUserLocal.name = newName;
+                if(selectedDPBase64) currentUserLocal.dp = selectedDPBase64;
+                localStorage.setItem('kingcobra_current', JSON.stringify(currentUserLocal));
+
+                // Update UI
+                document.getElementById('pName').innerText = newName;
+                document.getElementById('infoName').innerText = newName;
+                if(selectedDPBase64) {
+                    document.getElementById('mainProfileImage').style.backgroundImage = `url(${selectedDPBase64})`;
+                }
+
+                // Change Password (Firebase Auth) if provided
+                if(newPassword) {
+                    if(newPassword.length < 6) {
+                        showToast("Password must be at least 6 chars", "error");
+                        btn.textContent = "Save Changes";
+                        btn.disabled = false;
+                        return;
+                    }
+                    // Note: Auth user must be logged in to change password
+                    if(auth.currentUser) {
+                        await updatePassword(auth.currentUser, newPassword);
+                    }
+                }
+
+                showToast("Profile updated successfully!", "success");
+                closeEditModal();
+
+            } catch (error) {
+                console.error(error);
+                showToast(error.message, "error");
+            } finally {
+                btn.textContent = "Save Changes";
+                btn.disabled = false;
+            }
+        };
+
+        // --- INITIAL LOAD ---
+        window.addEventListener('load', async function() {
+            var cur = localStorage.getItem('kingcobra_current');
+            if (!cur) { window.location.href = 'index.html'; return; }
+            
+            currentUserLocal = JSON.parse(cur);
+            if (!currentUserLocal.email) { window.location.href = 'index.html'; return; }
+
+            // Set basic data
+            document.getElementById('pName').innerText = currentUserLocal.name || 'User';
+            document.getElementById('pEmail').innerText = currentUserLocal.email;
+            document.getElementById('infoName').innerText = currentUserLocal.name || 'User';
+            document.getElementById('infoEmail').innerText = currentUserLocal.email;
+            document.getElementById('infoReferral').innerText = currentUserLocal.referral || 'None';
+
+            // If DP is in local storage, show it
+            if(currentUserLocal.dp) {
+                document.getElementById('mainProfileImage').style.backgroundImage = `url(${currentUserLocal.dp})`;
+                document.getElementById('dpPreview').style.backgroundImage = `url(${currentUserLocal.dp})`;
+            }
+
+            // Fetch latest data (Balance & DP) from Firestore
+            try {
+                const q = query(collection(db, "users"), where("email", "==", currentUserLocal.email.toLowerCase().trim()));
+                const snap = await getDocs(q);
+                
+                if(!snap.empty) {
+                    userDocId = snap.docs[0].id;
+                    
+                    onSnapshot(doc(db, "users", userDocId), (docSnap) => {
+                        if(docSnap.exists()) {
+                            const data = docSnap.data();
+                            
+                            // Update Balance
+                            document.getElementById('infoBalance').innerText = 'Rs. ' + (Number(data.balance) || 0).toFixed(2);
+                            
+                            // Update DP from DB if available
+                            if(data.profilePic) {
+                                document.getElementById('mainProfileImage').style.backgroundImage = `url(${data.profilePic})`;
+                                document.getElementById('dpPreview').style.backgroundImage = `url(${data.profilePic})`;
+                            }
+                        }
+                    });
+                }
+            } catch(e) {
+                console.log("Error:", e);
+            }
+        });
+    </script>
+</body>
+</html>

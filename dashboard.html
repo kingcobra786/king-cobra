@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>King Cobra - Dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<!-- CSS Yahan Step 2, 3, 4 Mein Aayega -->
+</head>
+<body>
+
+    <div id="debugErrorBox"></div>
+    <div id="toast" class="toast">Action!</div>
+    
+    <div id="adminNoticeBar" style="display:none; background:linear-gradient(135deg, #ff4757, #ff6b81); color:#fff; padding:12px; border-radius:15px; font-size:12px; font-weight:600; text-align:center; margin-bottom:15px; box-shadow:0 5px 15px rgba(255,71,87,0.3);"></div>
+
+    <!-- SIDE MENU -->
+    <div class="sm-overlay" id="sideMenuOverlay" onclick="closeSideMenu()"></div>
+    <div class="side-menu" id="sideMenu">
+        <div class="menu-close" onclick="closeSideMenu()"><i class="fas fa-times"></i></div>
+        <div class="menu-header">
+            <div class="menu-logo"></div>
+            <div class="menu-header-info">
+                <h4 id="menuUserName">Loading...</h4>
+                <p id="menuUserEmail">Loading...</p>
+            </div>
+        </div>
+        <div class="menu-items">
+            <div class="menu-item" onclick="window.location.href='dashboard.html'"><i class="fas fa-home"></i> Home</div>
+            <div class="menu-item" onclick="window.location.href='invest.html'"><i class="fas fa-chart-line"></i> Invest</div>
+            <div class="menu-item" id="menuDepositBtn" onclick="window.location.href='deposit.html'"><i class="fas fa-wallet"></i> Deposit</div>
+            <div class="menu-item" id="menuWithdrawBtn" onclick="window.location.href='withdraw.html'"><i class="fas fa-money-bill-transfer"></i> Withdraw</div>
+            <div class="menu-item" onclick="window.location.href='team.html'"><i class="fas fa-users"></i> Team</div>
+            <div class="menu-item" onclick="window.location.href='profile.html'"><i class="fas fa-user"></i> Profile</div>
+            <div class="menu-item" onclick="window.location.href='support.html'"><i class="fas fa-headset"></i> Support</div>
+            <div class="menu-item logout" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> Logout</div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-left">
+            <div class="menu-icon" onclick="openSideMenu()"><i class="fas fa-bars"></i></div>
+            <div class="user-info">
+                <h4>Welcome Back,</h4>
+                <h3 id="userName">Loading...</h3>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="bell-icon" onclick="openBellList()">
+                <i class="fas fa-bell"></i>
+                <span class="bell-dot" id="bellCount" style="display:none;">0</span>
+            </div>
+            <div class="profile-icon" onclick="window.location.href='profile.html'"></div>
+        </div>
+    </div><!-- BALANCE CARD -->
+<div class="balance-card">
+    <div class="balance-header">
+        <div class="brand-logo"></div>
+        <div>
+            <div class="brand-name">KING COBRA</div>
+            <div class="brand-sub">INVESTMENT</div>
+        </div>
+    </div>
+    <p class="balance-label">TOTAL BALANCE</p>
+    <h1 class="balance-amount" id="balance">RS. 0.00</h1>
+    <div class="balance-status">
+        <span class="status-dot"></span>
+        Account Status: <span class="active-text" id="accStatus">Active</span>
+    </div>
+    <div class="refer-by"><i class="fas fa-user-friends"></i> Refer by: <span id="refBy">N/A</span></div>
+</div>
+
+<!-- REFERRAL BOX -->
+<div class="referral-box">
+    <div class="ref-text">
+        <p>YOUR PERSONAL REFERRAL LINK</p>
+        <small id="refLink">Loading...</small>
+    </div>
+    <button class="copy-btn" onclick="copyRefLink()"><i class="fas fa-copy"></i> Copy</button>
+</div>
+
+<!-- QUICK LINKS -->
+<div class="section-title">QUICK LINKS</div>
+<div class="grid">
+    <div class="grid-item" id="quickDepositBtn" onclick="window.location.href='deposit.html'"><div class="gi-icon gi-deposit"><i class="fas fa-wallet"></i></div><p>Deposit</p></div>
+    <div class="grid-item" id="quickWithdrawBtn" onclick="window.location.href='withdraw.html'"><div class="gi-icon gi-withdraw"><i class="fas fa-money-bill-transfer"></i></div><p>Withdraw</p></div>
+    <div class="grid-item" onclick="window.location.href='deposit-history.html'"><div class="gi-icon gi-dh"><i class="fas fa-file-invoice"></i></div><p>Dep. History</p></div>
+    <div class="grid-item" onclick="window.location.href='withdraw-history.html'"><div class="gi-icon gi-wh"><i class="fas fa-clock-rotate-left"></i></div><p>Wit. History</p></div>
+    <div class="grid-item" onclick="window.location.href='all-logs.html'"><div class="gi-icon gi-logs"><i class="fas fa-list-check"></i></div><p>Leaderboard</p></div>
+    <div class="grid-item" onclick="window.location.href='team.html'"><div class="gi-icon gi-team"><i class="fas fa-users"></i></div><p>Team</p></div>
+    <div class="grid-item" onclick="window.location.href='target.html'"><div class="gi-icon gi-target"><i class="fas fa-bullseye"></i></div><p>Target</p></div>
+    <div class="grid-item" onclick="window.location.href='app-download.html'"><div class="gi-icon gi-app"><i class="fas fa-mobile-screen"></i></div><p>App Download</p></div>
+    <div class="grid-item" onclick="window.location.href='support.html'"><div class="gi-icon gi-support"><i class="fas fa-headset"></i></div><p>Support</p></div>
+</div>
+
+<!-- BANNER -->
+<div class="banner">
+    <div class="banner-content">
+        <h3>GROW YOUR WEALTH</h3>
+        <p>WITH KING COBRA</p>
+        <small>Trusted Platform | Secure | Profitable</small>
+    </div>
+</div>
+
+<!-- ACCOUNT OVERVIEW -->
+<div class="section-title">ACCOUNT OVERVIEW</div>
+<div class="overview-grid">
+    <div class="overview-card" onclick="window.location.href='deposit-history.html'">
+        <div class="ov-icon ov-yellow"><i class="fas fa-wallet"></i></div>
+        <div><p>TOTAL DEPOSITS</p><h4 id="ovDeposits">Rs. 0</h4></div>
+    </div>
+    <div class="overview-card" onclick="window.location.href='withdraw-history.html'">
+        <div class="ov-icon ov-pink"><i class="fas fa-money-bill-wave"></i></div>
+        <div><p>TOTAL WITHDRAW</p><h4 id="ovWithdraws">Rs. 0</h4></div>
+    </div>
+    <div class="overview-card" onclick="window.location.href='invest.html'">
+        <div class="ov-icon ov-orange"><i class="fas fa-chart-line"></i></div>
+        <div><p>TOTAL INVESTMENT</p><h4 id="ovInvest">Rs. 0</h4></div>
+    </div>
+    <div class="overview-card" onclick="window.location.href='team.html'">
+        <div class="ov-icon ov-green"><i class="fas fa-users"></i></div>
+        <div><p>TOTAL TEAM</p><h4 id="ovTeam">0</h4></div>
+    </div>
+</div>
+
+<!-- TEAM COMMISSION -->
+<div class="commission-card" onclick="window.location.href='team.html'">
+    <div class="commission-left">
+        <div class="commission-icon"><i class="fas fa-coins"></i></div>
+        <p>TEAM COMMISSION</p>
+    </div>
+    <h4 id="teamCommission">Rs. 0</h4>
+</div><!-- LATEST APPROVED RECORDS (Height Kam Ki Hai) -->
+<div class="section-title">LATEST APPROVED RECORDS</div>
+<div class="users-list-box" id="allUsersList">
+    <div style="text-align:center; padding: 20px; color: #a0aec0; font-size: 12px;">Loading records...</div>
+</div>
+
+<!-- REWARDS (Spin, Bonus) -->
+<div class="section-title">EARN MORE REWARDS</div>
+<div class="reward-grid">
+    <div class="reward-card reward-spinner" onclick="window.location.href='spin.html'">
+        <button class="reward-btn" onclick="event.stopPropagation();window.location.href='spin.html'">
+            SPIN NOW <i class="fas fa-arrow-right"></i>
+        </button>
+    </div>
+    <div class="reward-card reward-team" onclick="window.location.href='bonus.html'">
+        <button class="reward-btn" onclick="event.stopPropagation();window.location.href='bonus.html'">
+            VIEW BONUS <i class="fas fa-arrow-right"></i>
+        </button>
+    </div>
+</div>
+
+<!-- SCRATCH CARD -->
+<div class="scratch-card" onclick="window.location.href='scratch.html'">
+    <button class="scratch-btn" onclick="event.stopPropagation();window.location.href='scratch.html'">
+        SCRATCH NOW <i class="fas fa-arrow-right"></i>
+    </button>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+    <div class="nav-item active" onclick="window.location.href='dashboard.html'"><i class="fas fa-home"></i><p>Home</p></div>
+    <div class="nav-item" onclick="window.location.href='invest.html'"><i class="fas fa-chart-line"></i><p>Invest</p></div>
+    <div class="nav-center" onclick="window.location.href='dashboard.html'"></div>
+    <div class="nav-item" onclick="window.location.href='team.html'"><i class="fas fa-users"></i><p>Team</p></div>
+    <div class="nav-item" onclick="window.location.href='profile.html'"><i class="fas fa-user"></i><p>Profile</p></div>
+</div>
+
+<!-- BELL MODAL -->
+<div class="msg-overlay" id="bellListOverlay">
+    <div class="bell-list-box">
+        <h3>YOUR NOTIFICATIONS</h3>
+        <div id="bellMsgList"></div>
+        <button class="bell-close-btn" onclick="closeBellList()"><i class="fas fa-times"></i> CLOSE</button>
+    </div>
+</div>
+
+<!-- ADMIN POPUP -->
+<div class="admin-popup-overlay" id="adminPopupOverlay">
+    <div class="admin-popup-box">
+        <button class="admin-popup-close-x" onclick="closeAdminPopup()"><i class="fas fa-times"></i></button>
+        <div class="admin-popup-icon"><i class="fas fa-bullhorn"></i></div>
+        <h3>Message from Admin</h3>
+        <p id="adminPopupMessage">Loading...</p>
+        <button class="admin-popup-close" onclick="closeAdminPopup()">Got It, Thanks!</button>
+    </div>
+</div><style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+html, body { overscroll-behavior-y: none; }
+body { background: linear-gradient(rgba(230, 233, 239, 0.85), rgba(230, 233, 239, 0.95)), url('https://i.postimg.cc/wjMhFW5P/file-00000000ac7c8208af9529fec9dbbcf8.png') no-repeat center center fixed !important; background-size: cover !important; color: #2d3748; padding: 15px; padding-bottom: 100px; min-height: 100vh; }
+
+#debugErrorBox { display: none; position: fixed; top: 0; left: 0; width: 100%; background: #e74c3c; color: #fff; padding: 20px; z-index: 9999999; font-size: 14px; font-weight: 700; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+
+.toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(150px); background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: #fff; padding: 14px 26px; border-radius: 50px; font-weight: 700; font-size: 13px; z-index: 999999; transition: all 0.35s; opacity: 0; pointer-events: none; max-width: 90%; text-align: center; box-shadow: 0 10px 20px rgba(108, 92, 231, 0.3); }
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* SIDE MENU */
+.sm-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 998; opacity: 0; pointer-events: none; transition: 0.3s; }
+.sm-overlay.active { opacity: 1; pointer-events: all; }
+.side-menu { position: fixed; top: 0; left: -300px; width: 280px; height: 100%; background: #f0f3f8; z-index: 999; transition: left 0.3s; padding: 25px 20px; overflow-y: auto; box-shadow: 5px 0 20px rgba(166, 175, 195, 0.4); }
+.side-menu.active { left: 0; }
+.menu-close { position: absolute; top: 20px; right: 15px; width: 32px; height: 32px; border-radius: 50%; background: #f0f3f8; border: none; color: #6c5ce7; display: flex; justify-content: center; align-items: center; cursor: pointer; box-shadow: 3px 3px 6px rgba(166, 175, 195, 0.4), -3px -3px 6px rgba(255, 255, 255, 0.9); }
+.menu-header { display: flex; align-items: center; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid rgba(166, 175, 195, 0.3); margin-bottom: 20px; }
+.menu-logo { width: 50px; height: 50px; border-radius: 50%; background: url('https://i.postimg.cc/qRd9z2w2/1789816528795.jpg') center/cover no-repeat; border: 2px solid #fff; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+.menu-header-info h4 { font-size: 14px; color: #2d3748; font-weight: 700; }
+.menu-header-info p { font-size: 10px; color: #718096; word-break: break-all; }
+.menu-items { display: flex; flex-direction: column; gap: 8px; }
+.menu-item { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; color: #4a5568; font-size: 13px; font-weight: 500; cursor: pointer; background: #f0f3f8; box-shadow: 3px 3px 6px rgba(166, 175, 195, 0.2), -3px -3px 6px rgba(255, 255, 255, 0.9); transition: 0.2s; }
+.menu-item:active { box-shadow: inset 3px 3px 6px rgba(166, 175, 195, 0.3), inset -3px -3px 6px rgba(255, 255, 255, 0.8); color: #6c5ce7; }
+.menu-item i { font-size: 18px; width: 24px; text-align: center; color: #6c5ce7; }
+.menu-item.logout { color: #e74c3c; margin-top: 15px; }
+.menu-item.logout i { color: #e74c3c; }
+
+/* HEADER */
+.header { display: flex; justify-content: space-between; align-items: center; background: #f0f3f8; padding: 12px 16px; border-radius: 20px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); margin-bottom: 20px; }
+.header-left { display: flex; align-items: center; gap: 12px; }
+.menu-icon { width: 42px; height: 42px; background: #f0f3f8; border-radius: 12px; display: flex; justify-content: center; align-items: center; color: #6c5ce7; font-size: 18px; cursor: pointer; box-shadow: 3px 3px 6px rgba(166, 175, 195, 0.3), -3px -3px 6px rgba(255, 255, 255, 0.9); }
+.user-info h4 { font-size: 11px; color: #718096; margin-bottom: 2px; }
+.user-info h3 { font-size: 15px; font-weight: 700; color: #2d3748; }
+.header-right { display: flex; align-items: center; gap: 12px; }
+.bell-icon { width: 42px; height: 42px; background: #f0f3f8; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #6c5ce7; font-size: 16px; position: relative; cursor: pointer; box-shadow: 3px 3px 6px rgba(166, 175, 195, 0.3), -3px -3px 6px rgba(255, 255, 255, 0.9); }
+.bell-dot { position: absolute; top: 2px; right: 2px; min-width: 18px; height: 18px; background: #e74c3c; border-radius: 50%; font-size: 9px; display: flex; justify-content: center; align-items: center; font-weight: 700; color: #fff; border: 2px solid #f0f3f8; padding: 0 4px; }
+.profile-icon { width: 42px; height: 42px; border-radius: 50%; background: url('https://i.postimg.cc/qRd9z2w2/1789816528795.jpg') center/cover no-repeat; border: 2px solid #fff; box-shadow: 0 4px 8px rgba(0,0,0,0.1); cursor: pointer; }
+
+/* BALANCE CARD */
+.balance-card { background: url('https://i.postimg.cc/LsD1XYcS/1789841059750.jpg') center/cover no-repeat; border: 2px solid #fff; border-radius: 24px; padding: 20px; margin-bottom: 20px; box-shadow: 6px 6px 15px rgba(166, 175, 195, 0.4), -6px -6px 15px rgba(255, 255, 255, 0.9); color: #fff; position: relative; overflow: hidden; }
+.balance-header { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; position: relative; z-index: 2; }
+.brand-logo { width: 40px; height: 40px; border-radius: 50%; background: url('https://i.postimg.cc/qRd9z2w2/1789816528795.jpg') center/cover no-repeat; border: 2px solid #fff; }
+.brand-name { font-size: 14px; font-weight: 800; letter-spacing: 2px; color: #FFD700; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
+.brand-sub { font-size: 9px; color: #ddd; letter-spacing: 1px; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+.balance-label { font-size: 11px; color: #fff; letter-spacing: 1.5px; margin-bottom: 5px; font-weight: 600; text-shadow: 0 1px 3px rgba(0,0,0,0.8); position: relative; z-index: 2; }
+.balance-amount { font-size: 36px; font-weight: 800; color: #FFFFFF; text-shadow: 0 0 20px rgba(255,255,255,0.4), 0 2px 8px rgba(0,0,0,0.8); margin-bottom: 10px; position: relative; z-index: 2; }
+.balance-status { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #fff; margin-bottom: 4px; text-shadow: 0 1px 3px rgba(0,0,0,0.8); position: relative; z-index: 2; }
+.status-dot { width: 8px; height: 8px; background: #2ecc71; border-radius: 50%; box-shadow: 0 0 10px #2ecc71; }
+.active-text { color: #2ecc71; font-weight: 700; }
+.refer-by { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.8); position: relative; z-index: 2; }
+.refer-by i { color: #FFD700; }
+
+/* REFERRAL BOX */
+.referral-box { background: #f0f3f8; border-radius: 18px; padding: 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; box-shadow: inset 3px 3px 6px rgba(166, 175, 195, 0.4), inset -3px -3px 6px rgba(255, 255, 255, 0.9); }
+.ref-text { flex: 1; min-width: 0; }
+.ref-text p { font-size: 10px; color: #718096; font-weight: 600; margin-bottom: 3px; }
+.ref-text small { font-size: 10px; color: #6c5ce7; font-weight: 700; word-break: break-all; display: block; line-height: 1.4; }
+.copy-btn { background: #f0f3f8; border: none; padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 11px; color: #6c5ce7; cursor: pointer; flex-shrink: 0; box-shadow: 3px 3px 6px rgba(166, 175, 195, 0.3), -3px -3px 6px rgba(255, 255, 255, 0.9); transition: 0.2s; }
+.copy-btn:active { box-shadow: inset 3px 3px 6px rgba(166, 175, 195, 0.3), inset -3px -3px 6px rgba(255, 255, 255, 0.9); }
+
+/* SECTION TITLE */
+.section-title { text-align: center; font-size: 13px; font-weight: 800; color: #6c5ce7; letter-spacing: 2px; margin: 20px 0 15px 0; text-transform: uppercase; text-shadow: 0 1px 2px rgba(255,255,255,0.8); }
+
+/* QUICK LINKS GRID */
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 15px; }
+.grid-item { background: #f0f3f8; border-radius: 18px; padding: 12px 4px 10px 4px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px; box-shadow: 4px 4px 8px rgba(166, 175, 195, 0.3), -4px -4px 8px rgba(255, 255, 255, 0.9); transition: 0.2s; }
+.grid-item:active { box-shadow: inset 4px 4px 8px rgba(166, 175, 195, 0.3), inset -4px -4px 8px rgba(255, 255, 255, 0.9); transform: scale(0.95); }
+.gi-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 18px; }
+.gi-deposit { color: #2ecc71; background: rgba(46, 204, 113, 0.15); }
+.gi-withdraw { color: #f39c12; background: rgba(243, 156, 18, 0.15); }
+.gi-dh { color: #3498db; background: rgba(52, 152, 219, 0.15); }
+.gi-wh { color: #e84393; background: rgba(232, 67, 147, 0.15); }
+.gi-logs { color: #f1c40f; background: rgba(241, 196, 15, 0.15); }
+.gi-team { color: #00cec9; background: rgba(0, 206, 201, 0.15); }
+.gi-target { color: #e67e22; background: rgba(230, 126, 34, 0.15); }
+.gi-app { color: #9b59b6; background: rgba(155, 89, 182, 0.15); }
+.gi-support { color: #fd79a8; background: rgba(253, 121, 168, 0.15); }
+.grid-item p { font-size: 9.5px; color: #4a5568; font-weight: 600; }
+
+/* BANNER */
+.banner { background: linear-gradient(135deg, rgba(42,26,0,0.05), rgba(26,13,0,0.15)), url('https://i.postimg.cc/gkS5WC6q/1789821267359.jpg') center/cover no-repeat; border: 2px solid #fff; border-radius: 20px; padding: 20px; margin-bottom: 20px; min-height: 110px; display: flex; align-items: center; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); }
+.banner-content h3 { font-size: 16px; color: #fff; margin-bottom: 3px; font-weight: 800; text-shadow: 0 2px 4px rgba(0,0,0,0.9); }
+.banner-content p { font-size: 11px; color: #FFD700; margin-bottom: 3px; font-weight: 700; text-shadow: 0 1px 3px rgba(0,0,0,0.9); }
+.banner-content small { font-size: 9px; color: #eee; text-shadow: 0 1px 3px rgba(0,0,0,0.9); }
+</style><style>
+/* ========== ACCOUNT OVERVIEW ========== */
+.overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 15px; }
+.overview-card { background: #f0f3f8; border-radius: 16px; padding: 12px; display: flex; align-items: center; gap: 10px; cursor: pointer; box-shadow: 4px 4px 8px rgba(166, 175, 195, 0.3), -4px -4px 8px rgba(255, 255, 255, 0.9); transition: 0.2s; }
+.overview-card:active { box-shadow: inset 4px 4px 8px rgba(166, 175, 195, 0.3), inset -4px -4px 8px rgba(255, 255, 255, 0.9); }
+.ov-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 16px; flex-shrink: 0; }
+.ov-yellow { color: #f1c40f; background: rgba(241, 196, 15, 0.15); }
+.ov-pink { color: #e84393; background: rgba(232, 67, 147, 0.15); }
+.ov-orange { color: #e67e22; background: rgba(230, 126, 34, 0.15); }
+.ov-green { color: #2ecc71; background: rgba(46, 204, 113, 0.15); }
+.overview-card div p { font-size: 9px; color: #718096; font-weight: 600; }
+.overview-card div h4 { font-size: 14px; color: #2d3748; font-weight: 800; margin-top: 2px; }
+
+/* ========== TEAM COMMISSION ========== */
+.commission-card { background: #f0f3f8; border-radius: 18px; padding: 15px 18px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; cursor: pointer; box-shadow: 4px 4px 8px rgba(166, 175, 195, 0.3), -4px -4px 8px rgba(255, 255, 255, 0.9); }
+.commission-left { display: flex; align-items: center; gap: 12px; }
+.commission-icon { width: 42px; height: 42px; background: rgba(108, 92, 231, 0.15); color: #6c5ce7; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 18px; }
+.commission-left p { font-size: 11px; color: #4a5568; font-weight: 700; letter-spacing: 1px; }
+.commission-card h4 { font-size: 18px; color: #6c5ce7; font-weight: 800; }
+
+/* ========== DARK RECORDS BOX (Height Kam Ki Hai) ========== */
+.users-list-box { background: #1e1e2d; border-radius: 20px; padding: 12px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); max-height: 250px; overflow-y: auto; border: 1px solid rgba(108, 92, 231, 0.3); }
+.users-list-box::-webkit-scrollbar { width: 5px; }
+.users-list-box::-webkit-scrollbar-track { background: transparent; }
+.users-list-box::-webkit-scrollbar-thumb { background: #6c5ce7; border-radius: 10px; }
+.user-list-item { background: #2a2a3d; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #6c5ce7; color: #fff; }
+.user-list-item.deposit { border-left-color: #2ecc71; }
+.user-list-item.withdraw { border-left-color: #2ecc71; }
+.user-list-item .u-name { font-size: 12px; font-weight: 600; color: #fff; margin-bottom: 2px; }
+.user-list-item .u-type { font-size: 9px; color: #a0aec0; font-weight: 500; text-transform: uppercase; }
+.user-list-item .u-amount { font-size: 13px; font-weight: 800; }
+.user-list-item.deposit .u-amount { color: #2ecc71; }
+.user-list-item.withdraw .u-amount { color: #2ecc71; }
+
+/* ========== REWARDS & SCRATCH ========== */
+.reward-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+.reward-card { border-radius: 20px; padding: 16px; position: relative; overflow: hidden; min-height: 150px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; border: 2px solid #fff; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); transition: transform 0.2s; }
+.reward-card:active { transform: scale(0.97); }
+.reward-spinner { background: url('https://i.postimg.cc/vZC3nFFM/file-00000000de44821191ec93514d282e25.png') center/cover no-repeat; }
+.reward-team { background: url('https://i.postimg.cc/xT4RrD1W/file-0000000061ec8211bc7f5aed022bcdea.png') center/cover no-repeat; }
+.reward-btn { border: none; padding: 10px 18px; border-radius: 10px; font-size: 11px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; position: relative; z-index: 2; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+.reward-spinner .reward-btn { background: linear-gradient(135deg, #FFD700, #FFA500); color: #000; }
+.reward-team .reward-btn { background: linear-gradient(135deg, #8A2BE2, #B026FF); color: #fff; }
+.scratch-card { background: url('https://i.postimg.cc/tCg96rsX/file-000000008424820789bee99e9518b62a.png') center/cover no-repeat; border: 2px solid #fff; border-radius: 20px; padding: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; position: relative; overflow: hidden; cursor: pointer; min-height: 120px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); transition: transform 0.2s; }
+.scratch-card:active { transform: scale(0.98); }
+.scratch-btn { background: linear-gradient(135deg, #FFD700, #FFA500); border: none; padding: 12px 24px; border-radius: 12px; color: #000; font-weight: 800; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; position: relative; z-index: 2; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+
+/* ========== BOTTOM NAV ========== */
+.bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #f0f3f8; border-top-left-radius: 25px; border-top-right-radius: 25px; display: flex; justify-content: space-around; align-items: center; padding: 12px 8px 14px 8px; z-index: 99999; box-shadow: 0 -5px 20px rgba(166, 175, 195, 0.3); }
+.nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; color: #a0aec0; font-size: 9px; font-weight: 600; cursor: pointer; gap: 4px; flex: 1; min-height: 50px; position: relative; z-index: 2; transition: 0.3s; }
+.nav-item i { font-size: 20px; line-height: 1; color: inherit; display: block; margin-bottom: 2px; }
+.nav-item p { font-size: 9px; color: inherit; display: block; }
+.nav-item.active { color: #6c5ce7; }
+.nav-item.active i { color: #6c5ce7; }
+.nav-center { position: relative; top: -28px; width: 68px; height: 68px; min-width: 68px; border-radius: 50%; background: url('https://i.postimg.cc/qRd9z2w2/1789816528795.jpg') center/cover no-repeat; border: 4px solid #f0f3f8; cursor: pointer; z-index: 101; flex: 0 0 auto; box-shadow: 0 8px 15px rgba(108, 92, 231, 0.4); }
+
+/* ========== NOTIFICATION BELL ========== */
+.msg-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); z-index: 999999; display: none; justify-content: center; align-items: center; padding: 20px; }
+.msg-overlay.show { display: flex; animation: fadeIn 0.3s; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.bell-list-box { background: #f0f3f8; border-radius: 24px; padding: 22px 18px; max-width: 420px; width: 100%; max-height: 85vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.3); position: relative; }
+.bell-list-box h3 { font-size: 16px; color: #2d3748; font-weight: 900; letter-spacing: 1px; text-align: center; margin-bottom: 16px; padding: 8px 0 12px; }
+.bell-msg-item { background: #fff; border-radius: 16px; padding: 14px; margin-bottom: 12px; position: relative; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); display: flex; gap: 12px; align-items: flex-start; }
+.bell-msg-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 16px; flex-shrink: 0; }
+.bell-msg-icon.deposit { background: rgba(46, 204, 113, 0.15); color: #2ecc71; }
+.bell-msg-icon.withdraw { background: rgba(46, 204, 113, 0.15); color: #2ecc71; }
+.bell-msg-icon.invest { background: rgba(52, 152, 219, 0.15); color: #3498db; }
+.bell-msg-icon.plan { background: rgba(241, 196, 15, 0.15); color: #f1c40f; }
+.bell-msg-icon.video { background: rgba(155, 89, 182, 0.15); color: #9b59b6; }
+.bell-msg-icon.system { background: rgba(108, 92, 231, 0.15); color: #6c5ce7; }
+.bell-msg-content { flex: 1; }
+.bell-msg-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.bell-msg-title { font-size: 13px; font-weight: 800; color: #2d3748; }
+.bell-msg-time { font-size: 9px; color: #a0aec0; }
+.bell-msg-text { font-size: 12px; color: #4a5568; line-height: 1.5; word-break: break-word; }
+.bell-close-btn { width: 100%; background: #f0f3f8; border: none; padding: 15px; border-radius: 12px; color: #e74c3c; font-weight: 800; font-size: 13px; cursor: pointer; letter-spacing: 1px; margin-top: 10px; display: flex; justify-content: center; align-items: center; gap: 8px; box-shadow: 4px 4px 8px rgba(166, 175, 195, 0.3), -4px -4px 8px rgba(255, 255, 255, 0.9); }
+.bell-empty { text-align: center; padding: 40px 20px; color: #a0aec0; font-size: 13px; }
+.bell-empty i { font-size: 50px; display: block; margin-bottom: 14px; opacity: 0.5; color: #6c5ce7; }
+
+/* ========== ADMIN POPUP ========== */
+.admin-popup-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 9999999; display: none; justify-content: center; align-items: center; padding: 20px; }
+.admin-popup-overlay.show { display: flex; animation: fadeIn 0.3s ease; }
+.admin-popup-box { background: linear-gradient(145deg, #ffffff, #f0f3f8); width: 100%; max-width: 340px; border-radius: 28px; padding: 30px 20px; text-align: center; position: relative; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), inset 0 0 0 2px rgba(255,255,255,1); animation: popUpBounce 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+@keyframes popUpBounce { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.admin-popup-close-x { position: absolute; top: 15px; right: 15px; background: #fde8e8; border: none; width: 34px; height: 34px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 16px; color: #e74c3c; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: 0.2s; }
+.admin-popup-close-x:active { transform: scale(0.9); }
+.admin-popup-icon { width: 75px; height: 75px; background: linear-gradient(135deg, #6c5ce7, #a29bfe); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 34px; color: #fff; margin: 0 auto 15px; box-shadow: 0 10px 25px rgba(108, 92, 231, 0.5), inset -3px -3px 10px rgba(0,0,0,0.2); border: 3px solid #fff; animation: pulseIcon 2s infinite; }
+@keyframes pulseIcon { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.admin-popup-box h3 { font-size: 20px; color: #2d3748; font-weight: 800; margin-bottom: 12px; letter-spacing: 0.5px; }
+.admin-popup-box p { font-size: 14px; color: #4a5568; line-height: 1.6; margin-bottom: 25px; background: #f0f3f8; padding: 15px; border-radius: 15px; box-shadow: inset 2px 2px 5px rgba(166, 175, 195, 0.2), inset -2px -2px 5px rgba(255, 255, 255, 1); font-weight: 500; }
+.admin-popup-close { background: linear-gradient(135deg, #6c5ce7, #8e7dff); color: #fff; border: none; width: 100%; padding: 15px; border-radius: 15px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(108, 92, 231, 0.4); transition: 0.2s; letter-spacing: 0.5px; }
+.admin-popup-close:active { transform: scale(0.95); box-shadow: inset 0 4px 10px rgba(0,0,0,0.2); }
+</style>
+</head><!-- SCRIPT PART 1 (UI LOGIC) -->
+<script type="module">
+    import { db, doc, collection, query, where, onSnapshot, getDocs, getDoc, updateDoc } from './firebase-config.js';
+
+    window.currentUser = null;
+    window.allNotifications = [];
+
+    // 1. Error Box System
+    window.showErrorOnScreen = function(msg) {
+        var errBox = document.getElementById('debugErrorBox');
+        if(errBox) { errBox.style.display = 'block'; errBox.innerText = "ERROR: " + msg; }
+    };
+
+    // 2. Toast Notification
+    window.showToast = function(msg){
+        var t = document.getElementById('toast');
+        if(!t){ alert(msg); return; }
+        t.innerText = msg;
+        t.classList.add('show');
+        if(window.tt) clearTimeout(window.tt);
+        window.tt = setTimeout(function(){ t.classList.remove('show'); }, 2500);
+    };
+
+    // 3. Side Menu
+    window.openSideMenu = function(){
+        document.getElementById('sideMenu').classList.add('active');
+        document.getElementById('sideMenuOverlay').classList.add('active');
+    };
+    window.closeSideMenu = function(){
+        document.getElementById('sideMenu').classList.remove('active');
+        document.getElementById('sideMenuOverlay').classList.remove('active');
+    };
+
+    // 4. Logout
+    window.logoutUser = function(){
+        localStorage.removeItem('kingcobra_current');
+        sessionStorage.clear();
+        showToast('Logging out...');
+        setTimeout(function(){ window.location.href = 'index.html'; }, 700);
+    };
+
+    // 5. Copy Referral
+    window.copyRefLink = function(){
+        var l = document.getElementById('refLink').innerText;
+        if(navigator.clipboard){ navigator.clipboard.writeText(l); }
+        showToast('Referral Link Copied!');
+    };
+
+    // 6. Admin Popup
+    window.showAdminPopup = function(message, id){
+        document.getElementById('adminPopupMessage').innerText = message;
+        document.getElementById('adminPopupOverlay').classList.add('show');
+        if(id) { updateDoc(doc(db, "notifications", id), { read: true }).catch(e => console.log(e)); }
+    };
+    window.closeAdminPopup = function(){
+        document.getElementById('adminPopupOverlay').classList.remove('show');
+    };
+
+    // 7. Bell Badge Update
+    window.updateBellBadge = function(){
+        var badge = document.getElementById('bellCount');
+        if(!badge) return;
+        var unreadCount = allNotifications.filter(function(n){ return n.read !== true; }).length;
+        if(unreadCount > 0){ badge.innerText = unreadCount > 99 ? '99+' : unreadCount; badge.style.display = 'flex'; } 
+        else { badge.style.display = 'none'; }
+    }
+
+    // 8. Open Bell List
+    window.openBellList = function(){
+        var el = document.getElementById('bellMsgList');
+        if(allNotifications.length === 0){
+            el.innerHTML = '<div class="bell-empty"><i class="fas fa-inbox"></i><p>No notifications yet.</p></div>';
+        } else {
+            var html = '';
+            allNotifications.sort((a,b) => new Date(b.date || 0) - new Date(a.date || 0));
+            allNotifications.forEach(function(m){
+                let iconClass = 'fa-bell'; let iconBg = 'system'; let title = 'Notification';
+                if(m.type === 'admin' || m.type === 'admin_message') { iconClass = 'fa-bullhorn'; iconBg = 'system'; title = 'Admin Message'; }
+                else if(m.type === 'deposit') { iconClass = 'fa-arrow-down'; iconBg = 'deposit'; title = 'Deposit Approved'; }
+                else if(m.type === 'withdraw') { iconClass = 'fa-arrow-up'; iconBg = 'withdraw'; title = 'Withdraw Approved'; }
+                else if(m.type === 'invest') { iconClass = 'fa-chart-line'; iconBg = 'invest'; title = 'Investment Update'; }
+                else if(m.type === 'plan') { iconClass = 'fa-crown'; iconBg = 'plan'; title = 'Plan Activated'; }
+                else if(m.type === 'video') { iconClass = 'fa-play-circle'; iconBg = 'video'; title = 'Video Reward'; }
+                html += `<div class="bell-msg-item">
+                    <div class="bell-msg-icon ${iconBg}"><i class="fas ${iconClass}"></i></div>
+                    <div class="bell-msg-content">
+                        <div class="bell-msg-head"><span class="bell-msg-title">${title}</span><span class="bell-msg-time">${m.date || 'Just now'}</span></div>
+                        <div class="bell-msg-text">${m.message || ''}</div>
+                    </div>
+                </div>`;
+            });
+            el.innerHTML = html;
+        }
+        document.getElementById('bellListOverlay').classList.add('show');
+    };
+    window.closeBellList = function(){ document.getElementById('bellListOverlay').classList.remove('show'); };
+</script><!-- SCRIPT PART 2 (MAIN DATA LOADING) -->
+<script type="module">
+    import { db, doc, collection, query, where, onSnapshot, getDocs, getDoc, updateDoc, setDoc } from './firebase-config.js';
+
+    // 1. Admin Settings Check
+    async function checkAdminSettings(){
+        try {
+            const docSnap = await getDoc(doc(db, "settings", "appConfig"));
+            if(docSnap.exists()) {
+                const data = docSnap.data();
+                
+                if(data.notice && data.notice.trim() !== "") {
+                    if(!sessionStorage.getItem('notice_shown')) {
+                        sessionStorage.setItem('notice_shown', 'true');
+                        setTimeout(function() { window.showAdminPopup(data.notice, null); }, 1500);
+                    }
+                }
+
+                if(data.depositStatus === 'off') {
+                    var dBtn1 = document.getElementById('quickDepositBtn');
+                    var dBtn2 = document.getElementById('menuDepositBtn');
+                    if(dBtn1) dBtn1.style.display = 'none';
+                    if(dBtn2) dBtn2.style.display = 'none';
+                }
+
+                if(data.withdrawStatus === 'off') {
+                    var wBtn1 = document.getElementById('quickWithdrawBtn');
+                    var wBtn2 = document.getElementById('menuWithdrawBtn');
+                    if(wBtn1) wBtn1.style.display = 'none';
+                    if(wBtn2) wBtn2.style.display = 'none';
+                }
+            }
+        } catch (error) { console.log("Settings Error:", error); }
+    }
+
+    // 2. Notifications Listener
+    function listenNotifications(email){
+        var notifQuery = query(collection(db, 'notifications'), where('userEmail', '==', email));
+        onSnapshot(notifQuery, function(snap){
+            snap.docChanges().forEach(function(change) {
+                if (change.type === "added") {
+                    var n = change.doc.data();
+                    n.id = change.doc.id;
+                    
+                    if(!window.allNotifications.find(x => x.id === n.id)){
+                        window.allNotifications.push(n);
+                    }
+
+                    if (n.read !== true && (n.type === 'admin' || n.type === 'admin_message')) {
+                        setTimeout(function(){ window.showAdminPopup(n.message, n.id); }, 1000);
+                    }
+                }
+            });
+            window.updateBellBadge();
+        });
+    }
+
+    // 3. Main Load Function
+    window.addEventListener('load', async function(){
+        setTimeout(async () => {
+            try {
+                var cur = localStorage.getItem('kingcobra_current');
+                if(!cur){ window.showErrorOnScreen("No user data found. Please Login again."); return; }
+
+                var parsedData = null;
+                try { parsedData = JSON.parse(cur); } 
+                catch(e){ localStorage.removeItem('kingcobra_current'); window.showErrorOnScreen("Data corrupted. Please login again."); return; }
+
+                if(!parsedData || !parsedData.email){ window.showErrorOnScreen("User email missing. Please login again."); return; }
+
+                window.currentUser = parsedData;
+                
+                // Email ko lowercase mein convert karein taake matching mein error na ho
+                var cleanEmail = window.currentUser.email.toLowerCase().trim();
+
+                // UI setup
+                if(document.getElementById('userName')) document.getElementById('userName').innerText = window.currentUser.name || 'User';
+                if(document.getElementById('menuUserName')) document.getElementById('menuUserName').innerText = window.currentUser.name || 'User';
+                if(document.getElementById('menuUserEmail')) document.getElementById('menuUserEmail').innerText = cleanEmail;
+                if(document.getElementById('refBy')) document.getElementById('refBy').innerText = window.currentUser.referral || 'N/A';
+                if(document.getElementById('refLink')) document.getElementById('refLink').innerText = window.location.origin + '/index.html?ref=' + encodeURIComponent(cleanEmail);
+
+                // Check Settings & Notifications
+                checkAdminSettings();
+                listenNotifications(cleanEmail);
+
+                // Fetch User Data from Firestore
+                const q = query(collection(db, "users"), where("email", "==", cleanEmail));
+                const querySnapshot = await getDocs(q);
+                
+                var userDocId = null;
+
+                if(querySnapshot.empty) {
+                    // AUTO-RECOVERY: Agar user database mein nahi mila
+                    console.log("User record missing, creating auto-recovery...");
+                    const newUserRef = doc(collection(db, "users"));
+                    await setDoc(newUserRef, {
+                        fullName: window.currentUser.name || "User",
+                        name: window.currentUser.name || "User",
+                        email: cleanEmail,
+                        referral: window.currentUser.referral || "None",
+                        referralCode: window.currentUser.referral || "None",
+                        status: "active",
+                        blocked: false,
+                        balance: 0,
+                        totalDeposit: 0,
+                        totalWithdraw: 0,
+                        totalInvest: 0,
+                        teamCommission: 0,
+                        totalReferrals: 0,
+                        createdAt: new Date().toISOString()
+                    });
+                    userDocId = newUserRef.id;
+                    window.location.reload(); 
+                    return;
+                } else {
+                    userDocId = querySnapshot.docs[0].id;
+                }
+                
+                // Live User Listener
+                onSnapshot(doc(db, "users", userDocId), function(snap) {
+                    if(!snap.exists()) return;
+                    var u = snap.data();
+                    
+                    if(u.status === 'blocked' || u.blocked === true) {
+                        document.body.innerHTML = '<div style="position:fixed;top:0;left:0;width:100%;height:100%;background:#f0f3f8;display:flex;justify-content:center;align-items:center;color:#e74c3c;font-size:24px;font-weight:800;text-align:center;padding:20px;z-index:999999;">YOUR ACCOUNT IS BLOCKED</div>';
+                        return;
+                    }
+
+                    // Update UI
+                    if(document.getElementById('balance')) document.getElementById('balance').innerText = 'RS. ' + (Number(u.balance) || 0).toFixed(2);
+                    if(document.getElementById('ovDeposits')) document.getElementById('ovDeposits').innerText = 'Rs. ' + (u.totalDeposit || 0);
+                    if(document.getElementById('ovWithdraws')) document.getElementById('ovWithdraws').innerText = 'Rs. ' + (u.totalWithdraw || 0);
+                    if(document.getElementById('ovInvest')) document.getElementById('ovInvest').innerText = 'Rs. ' + (u.totalInvest || 0);
+                    if(document.getElementById('ovTeam')) document.getElementById('ovTeam').innerText = u.totalReferrals || 0;
+                    if(document.getElementById('teamCommission')) document.getElementById('teamCommission').innerText = 'Rs. ' + (u.teamCommission || 0);
+                });
+
+            } catch (error) {
+                console.error(error);
+                window.showErrorOnScreen(error.message);
+            }
+        }, 500); 
+    });
+</script>    <!-- SCRIPT PART 3 (ALL RECORDS) -->
+    <script type="module">
+        import { db, collection, getDocs, query, where } from './firebase-config.js';
+
+        async function loadAllRecords() {
+            const listBox = document.getElementById('allUsersList');
+            if(!listBox) return;
+
+            try {
+                let allRecordsHtml = "";
+                let hasRecords = false;
+
+                // 1. Fetch Approved Deposits
+                const qDep = query(collection(db, "deposits"), where("status", "==", "approved"));
+                const depSnap = await getDocs(qDep);
+                depSnap.forEach((doc) => {
+                    const d = doc.data();
+                    hasRecords = true;
+                    allRecordsHtml += `
+                        <div class="user-list-item deposit">
+                            <div>
+                                <div class="u-name">${d.userName || 'User'}</div>
+                                <div class="u-type"><i class="fas fa-check-circle"></i> Deposit Approved</div>
+                            </div>
+                            <div class="u-amount">+ Rs. ${d.amount}</div>
+                        </div>
+                    `;
+                });
+
+                // 2. Fetch Approved Withdrawals (Green Color)
+                const qWit = query(collection(db, "withdrawals"), where("status", "==", "approved"));
+                const witSnap = await getDocs(qWit);
+                witSnap.forEach((doc) => {
+                    const w = doc.data();
+                    hasRecords = true;
+                    allRecordsHtml += `
+                        <div class="user-list-item withdraw">
+                            <div>
+                                <div class="u-name">${w.userName || 'User'}</div>
+                                <div class="u-type"><i class="fas fa-check-circle"></i> Withdraw Approved</div>
+                            </div>
+                            <div class="u-amount">- Rs. ${w.amount}</div>
+                        </div>
+                    `;
+                });
+
+                // 3. Fetch Fake Records
+                const fakeSnap = await getDocs(collection(db, "fake_records"));
+                fakeSnap.forEach((doc) => {
+                    const f = doc.data();
+                    hasRecords = true;
+                    const typeClass = f.type === 'deposit' ? 'deposit' : 'withdraw';
+                    const sign = f.type === 'deposit' ? '+' : '-';
+                    allRecordsHtml += `
+                        <div class="user-list-item ${typeClass}">
+                            <div>
+                                <div class="u-name">${f.userName || 'User'}</div>
+                                <div class="u-type"><i class="fas fa-check-circle"></i> ${f.type === 'deposit' ? 'Deposit' : 'Withdraw'}</div>
+                            </div>
+                            <div class="u-amount">${sign} Rs. ${f.amount}</div>
+                        </div>
+                    `;
+                });
+
+                // Show Data
+                if(hasRecords) {
+                    listBox.innerHTML = allRecordsHtml;
+                } else {
+                    listBox.innerHTML = '<div style="text-align:center; padding: 20px; color: #a0aec0; font-size: 12px;">No approved records yet.</div>';
+                }
+
+            } catch (error) {
+                console.log("Error loading records:", error);
+                listBox.innerHTML = '<div style="text-align:center; padding: 20px; color: #e74c3c; font-size: 12px;">Failed to load records.</div>';
+            }
+        }
+
+        // Page load hote hi records load karo
+        window.addEventListener('load', function(){
+            setTimeout(loadAllRecords, 1500); 
+        });
+    </script>
+
+</body>
+</html>

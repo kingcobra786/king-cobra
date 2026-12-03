@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>King Cobra - Support</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6c5ce7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+html, body { overscroll-behavior-y: none; }
+body { background: linear-gradient(rgba(230, 233, 239, 0.85), rgba(230, 233, 239, 0.95)), url('https://i.postimg.cc/wjMhFW5P/file-00000000ac7c8208af9529fec9dbbcf8.png') no-repeat center center fixed !important; background-size: cover !important; color: #2d3748; padding: 15px; padding-bottom: 110px; min-height: 100vh; }
+
+/* SIDE MENU */
+.sm-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 998; opacity: 0; pointer-events: none; transition: 0.25s; }
+.sm-overlay.active { opacity: 1; pointer-events: all; }
+.side-menu { position: fixed; top: 0; left: -300px; width: 280px; height: 100%; background: #f0f3f8; border-right: 2px solid #6c5ce7; z-index: 999; transition: left 0.28s; padding: 25px 20px; overflow-y: auto; box-shadow: 6px 0 20px rgba(0,0,0,0.1); }
+.side-menu.active { left: 0; }
+.menu-close { position: absolute; top: 20px; right: 15px; width: 32px; height: 32px; border-radius: 50%; background: rgba(108, 92, 231, 0.1); border: 1px solid #6c5ce7; color: #6c5ce7; display: flex; justify-content: center; align-items: center; cursor: pointer; }
+.menu-header { display: flex; align-items: center; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid rgba(166, 175, 195, 0.3); margin-bottom: 20px; }
+.menu-logo { width: 50px; height: 50px; border-radius: 50%; background: url('https://i.postimg.cc/qRd9z2w2/1789816528795.jpg') center/cover no-repeat; border: 2px solid #6c5ce7; }
+.menu-header-info h4 { font-size: 14px; color: #2d3748; font-weight: 700; }
+.menu-header-info p { font-size: 10px; color: #718096; word-break: break-all; }
+.menu-items { display: flex; flex-direction: column; gap: 5px; }
+.menu-item { display: flex; align-items: center; gap: 14px; padding: 14px 12px; border-radius: 12px; color: #4a5568; font-size: 13px; cursor: pointer; font-weight: 600; }
+.menu-item:active { background: rgba(108, 92, 231, 0.1); color: #6c5ce7; }
+.menu-item i { font-size: 18px; width: 24px; text-align: center; color: #6c5ce7; }
+.menu-item.logout { color: #e74c3c; margin-top: 15px; border-top: 1px solid rgba(166, 175, 195, 0.3); padding-top: 20px; border-radius: 0; }
+.menu-item.logout i { color: #e74c3c; }
+
+/* HEADER */
+.page-header { display: flex; justify-content: space-between; align-items: center; background: #f0f3f8; padding: 15px 20px; border-radius: 20px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); margin-bottom: 20px; }
+.header-left { display: flex; align-items: center; gap: 12px; }
+.back-btn { width: 40px; height: 40px; border-radius: 12px; background: #f0f3f8; display: flex; justify-content: center; align-items: center; color: #6c5ce7; font-size: 18px; cursor: pointer; box-shadow: 3px 3px 6px rgba(166, 175, 195, 0.3), -3px -3px 6px rgba(255, 255, 255, 0.9); text-decoration: none; }
+.back-btn:active { box-shadow: inset 3px 3px 6px rgba(166, 175, 195, 0.3), inset -3px -3px 6px rgba(255, 255, 255, 0.9); }
+.page-title h2 { font-size: 18px; font-weight: 800; color: #2d3748; }
+.page-title p { font-size: 10px; color: #718096; }
+.profile-icon { width: 40px; height: 40px; border-radius: 50%; background: url('https://i.postimg.cc/qRd9z2w2/1789816528795.jpg') center/cover no-repeat; border: 2px solid #6c5ce7; cursor: pointer; }
+
+/* TOAST */
+.toast { position: fixed; top: 25px; left: 50%; transform: translateX(-50%) translateY(-150px); background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(15px); color: #2d3748; padding: 16px 20px; border-radius: 20px; display: flex; align-items: center; gap: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.15); font-size: 12px; font-weight: 700; transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 999999; opacity: 0; border: 1px solid rgba(255,255,255,0.8); border-left: 6px solid #2ecc71; max-width: 90%; }
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+.toast i { font-size: 24px; color: #2ecc71; }
+.toast.error { border-left-color: #e74c3c; }
+.toast.error i { color: #e74c3c; }
+
+/* HERO SECTION */
+.support-hero { text-align: center; padding: 20px 10px; margin-bottom: 20px; }
+.support-hero-icon { width: 90px; height: 90px; margin: 0 auto 15px; border-radius: 50%; background: linear-gradient(135deg, #6c5ce7, #a29bfe); display: flex; justify-content: center; align-items: center; font-size: 40px; color: #fff; box-shadow: 0 10px 25px rgba(108, 92, 231, 0.4); animation: floatIcon 3s ease-in-out infinite; }
+@keyframes floatIcon { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.support-hero h1 { font-size: 22px; color: #2d3748; font-weight: 800; margin-bottom: 6px; }
+.support-hero p { font-size: 12px; color: #718096; line-height: 1.5; }
+
+/* WHATSAPP CARD */
+.wa-card { background: #f0f3f8; border-radius: 24px; padding: 22px; box-shadow: 8px 8px 16px rgba(166, 175, 195, 0.4), -8px -8px 16px rgba(255, 255, 255, 0.9); margin-bottom: 20px; border: 2px solid rgba(37, 211, 102, 0.3); position: relative; overflow: hidden; }
+.wa-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(37, 211, 102, 0.15), transparent 70%); border-radius: 50%; }
+.wa-header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; position: relative; z-index: 2; }
+.wa-logo { width: 55px; height: 55px; border-radius: 16px; background: linear-gradient(135deg, #25D366, #128C7E); display: flex; justify-content: center; align-items: center; font-size: 28px; color: #fff; box-shadow: 0 6px 15px rgba(37, 211, 102, 0.5); }
+.wa-header-info h3 { font-size: 15px; color: #2d3748; font-weight: 800; margin-bottom: 2px; }
+.wa-header-info p { font-size: 11px; color: #718096; }
+
+/* MASKED NUMBER */
+.number-box { background: rgba(255,255,255,0.7); border-radius: 15px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; box-shadow: inset 3px 3px 6px rgba(166, 175, 195, 0.3), inset -3px -3px 6px rgba(255, 255, 255, 0.9); margin-bottom: 16px; cursor: pointer; transition: 0.3s; border: 1px solid transparent; }
+.number-box:active { background: rgba(37, 211, 102, 0.1); border-color: rgba(37, 211, 102, 0.4); }
+.number-box-left { display: flex; align-items: center; gap: 10px; }
+.number-box-left i { color: #25D366; font-size: 20px; }
+.number-box-left span { font-size: 16px; color: #2d3748; font-weight: 800; letter-spacing: 2px; font-family: 'Courier New', monospace; }
+.number-box-hint { font-size: 9px; color: #718096; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; }
+
+/* WA BUTTON */
+.wa-btn { width: 100%; padding: 16px; border-radius: 15px; border: none; background: linear-gradient(135deg, #25D366, #128C7E); color: #fff; font-size: 14px; font-weight: 800; letter-spacing: 1px; cursor: pointer; box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4); display: flex; justify-content: center; align-items: center; gap: 10px; position: relative; z-index: 2; }
+.wa-btn:active { transform: scale(0.96); }
+.wa-btn i { font-size: 20px; }
+
+/* INFO CARD */
+.info-note { background: linear-gradient(135deg, rgba(108, 92, 231, 0.08), rgba(162, 155, 254, 0.08)); border: 1.5px dashed rgba(108, 92, 231, 0.4); border-radius: 18px; padding: 18px; margin-bottom: 20px; display: flex; gap: 14px; align-items: flex-start; }
+.info-note-icon { width: 42px; height: 42px; min-width: 42px; border-radius: 12px; background: rgba(108, 92, 231, 0.15); color: #6c5ce7; display: flex; justify-content: center; align-items: center; font-size: 20px; }
+.info-note-text h4 { font-size: 13px; color: #6c5ce7; font-weight: 800; margin-bottom: 4px; }
+.info-note-text p { font-size: 11.5px; color: #4a5568; line-height: 1.6; }
+
+/* TIMINGS CARD */
+.timing-card { background: #f0f3f8; border-radius: 20px; padding: 20px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); margin-bottom: 20px; }
+.timing-header { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; padding-bottom: 12px; border-bottom: 1px solid rgba(166, 175, 195, 0.3); }
+.timing-header i { color: #FFA500; font-size: 22px; }
+.timing-header h4 { font-size: 14px; color: #2d3748; font-weight: 800; }
+.timing-list { display: flex; flex-direction: column; gap: 10px; }
+.timing-item { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+.timing-item span:first-child { color: #4a5568; font-weight: 600; }
+.timing-item span:last-child { color: #2ecc71; font-weight: 800; background: rgba(46, 204, 113, 0.1); padding: 3px 10px; border-radius: 8px; }
+
+/* BOTTOM NAV */
+.bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #f0f3f8; border-top-left-radius: 25px; border-top-right-radius: 25px; display: flex; justify-content: space-around; align-items: center; padding: 12px 8px 14px 8px; z-index: 99999; box-shadow: 0 -5px 20px rgba(166, 175, 195, 0.3); }
+.nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; color: #a0aec0; font-size: 9px; font-weight: 600; cursor: pointer; gap: 4px; flex: 1; min-height: 50px; }
+.nav-item i { font-size: 20px; line-height: 1; }
+.nav-item p { font-size: 9px; }
+.nav-item.active { color: #6c5ce7; }
+.nav-center { position: relative; top: -28px; width: 68px; height: 68px; min-width: 68px; border-radius: 50%; background: url('https://i.postimg.cc/qRd9z2w2/1789816528795.jpg') center/cover no-repeat; border: 4px solid #f0f3f8; cursor: pointer; z-index: 101; flex: 0 0 auto; box-shadow: 0 8px 15px rgba(108, 92, 231, 0.4); }
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast"><i class="fas fa-check-circle"></i> <span>Message</span></div>
+
+<!-- SIDE MENU -->
+<div class="sm-overlay" id="sideMenuOverlay" onclick="closeSideMenu()"></div>
+<div class="side-menu" id="sideMenu">
+<div class="menu-close" onclick="closeSideMenu()"><i class="fas fa-times"></i></div>
+<div class="menu-header">
+<div class="menu-logo"></div>
+<div class="menu-header-info">
+<h4 id="menuUserName">Loading...</h4>
+<p id="menuUserEmail">Loading...</p>
+</div>
+</div>
+<div class="menu-items">
+<div class="menu-item" onclick="goTo('dashboard.html')"><i class="fas fa-home"></i> Home</div>
+<div class="menu-item" onclick="goTo('invest.html')"><i class="fas fa-chart-line"></i> Invest</div>
+<div class="menu-item" onclick="goTo('deposit.html')"><i class="fas fa-wallet"></i> Deposit</div>
+<div class="menu-item" onclick="goTo('withdraw.html')"><i class="fas fa-money-bill-transfer"></i> Withdraw</div>
+<div class="menu-item" onclick="goTo('team.html')"><i class="fas fa-users"></i> Team</div>
+<div class="menu-item" onclick="goTo('profile.html')"><i class="fas fa-user"></i> Profile</div>
+<div class="menu-item" onclick="goTo('support.html')"><i class="fas fa-headset"></i> Support</div>
+<div class="menu-item logout" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> Logout</div>
+</div>
+</div>
+
+<!-- HEADER -->
+<div class="page-header">
+<div class="header-left">
+<div class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i></div>
+<div class="page-title">
+<h2>SUPPORT</h2>
+<p>Help & Contact</p>
+</div>
+</div>
+<div class="profile-icon" onclick="goTo('profile.html')"></div>
+</div>
+
+<!-- HERO -->
+<div class="support-hero">
+<div class="support-hero-icon"><i class="fas fa-headset"></i></div>
+<h1>Need Help?</h1>
+<p>Hum aapki madad ke liye hamesha hazir hain.<br>Kisi bhi masle ke liye neechay WhatsApp par message karein.</p>
+</div>
+
+<!-- WHATSAPP CARD -->
+<div class="wa-card">
+<div class="wa-header">
+<div class="wa-logo"><i class="fab fa-whatsapp"></i></div>
+<div class="wa-header-info">
+<h3>WhatsApp Support</h3>
+<p>Fastest Response ⚡</p>
+</div>
+</div>
+
+<!-- MASKED NUMBER -->
+<div class="number-box" onclick="openWhatsApp()">
+<div class="number-box-left">
+<i class="fas fa-lock"></i>
+<span>•••• ••• 2843</span>
+</div>
+<div class="number-box-hint">Tap to Chat</div>
+</div>
+
+<button class="wa-btn" onclick="openWhatsApp()">
+<i class="fab fa-whatsapp"></i> Message on WhatsApp
+</button>
+</div>
+
+<!-- INFO NOTE -->
+<div class="info-note">
+<div class="info-note-icon"><i class="fas fa-info-circle"></i></div>
+<div class="info-note-text">
+<h4>Koi Bhi Masla Ho?</h4>
+<p>Agar aapko deposit, withdraw ya account se mutaliq koi bhi masla ho, to be-jhijak humein WhatsApp par message karein. Hum foran aapki madad karenge!</p>
+</div>
+</div>
+
+<!-- TIMING CARD -->
+<div class="timing-card">
+<div class="timing-header">
+<i class="fas fa-clock"></i>
+<h4>Support Timings</h4>
+</div>
+<div class="timing-list">
+<div class="timing-item">
+<span><i class="fas fa-circle" style="color:#2ecc71;font-size:8px;margin-right:6px;"></i> Monday - Saturday</span>
+<span>10 AM - 10 PM</span>
+</div>
+<div class="timing-item">
+<span><i class="fas fa-circle" style="color:#FFA500;font-size:8px;margin-right:6px;"></i> Sunday</span>
+<span>2 PM - 8 PM</span>
+</div>
+<div class="timing-item">
+<span><i class="fas fa-bolt" style="color:#6c5ce7;font-size:10px;margin-right:4px;"></i> Emergency</span>
+<span>24/7 Available</span>
+</div>
+</div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+<div class="nav-item" onclick="goTo('dashboard.html')"><i class="fas fa-home"></i><p>Home</p></div>
+<div class="nav-item" onclick="goTo('invest.html')"><i class="fas fa-chart-line"></i><p>Invest</p></div>
+<div class="nav-center" onclick="goTo('dashboard.html')"></div>
+<div class="nav-item" onclick="goTo('team.html')"><i class="fas fa-users"></i><p>Team</p></div>
+<div class="nav-item" onclick="goTo('profile.html')"><i class="fas fa-user"></i><p>Profile</p></div>
+</div>
+
+<!-- SCRIPT -->
+<script>
+var WHATSAPP_NUMBER = '923157262843'; // Country code ke sath (92 Pakistan)
+var currentUserName = 'User';
+var currentUserEmail = 'Not Provided';
+
+function showToast(msg, isError){
+  var t = document.getElementById('toast');
+  t.className = 'toast show';
+  if(isError){
+    t.innerHTML = '<i class="fas fa-circle-exclamation" style="color:#e74c3c;"></i> <span>' + msg + '</span>';
+    t.style.borderLeftColor = '#e74c3c';
+  } else {
+    t.innerHTML = '<i class="fas fa-check-circle" style="color:#2ecc71;"></i> <span>' + msg + '</span>';
+    t.style.borderLeftColor = '#2ecc71';
+  }
+  if(window.tt) clearTimeout(window.tt);
+  window.tt = setTimeout(function(){ t.classList.remove('show'); }, 3000);
+}
+
+function openWhatsApp(){
+  // Professional message format jisme User ka Naam & Email automatic aayega
+  var msg = "Assalam o Alaikum Admin,\n\n";
+  msg += "Mujhe King Cobra App mein Support ki zaroorat hai.\n\n";
+  msg += "👤 *User Name:* " + currentUserName + "\n";
+  msg += "📧 *User Email:* " + currentUserEmail + "\n\n";
+  msg += "📝 *My Issue:* \n[Yahan apna masla likhein]\n\n";
+  msg += "Please help me. Thank you!";
+
+  var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
+  window.open(url, '_blank');
+  showToast('Opening WhatsApp...');
+}
+
+function goBack(){
+  if(history.length > 1){ history.back(); }
+  else { window.location.href = 'dashboard.html'; }
+}
+
+function goTo(url){ window.location.href = url; }
+
+function logoutUser(){
+  localStorage.removeItem('kingcobra_current');
+  sessionStorage.clear();
+  setTimeout(function(){ window.location.href = 'index.html'; }, 500);
+}
+
+function openSideMenu(){
+  document.getElementById('sideMenu').classList.add('active');
+  document.getElementById('sideMenuOverlay').classList.add('active');
+}
+function closeSideMenu(){
+  document.getElementById('sideMenu').classList.remove('active');
+  document.getElementById('sideMenuOverlay').classList.remove('active');
+}
+
+// Load hony par user ka data nikalna
+window.addEventListener('load', function(){
+  var cur = localStorage.getItem('kingcobra_current');
+  if(!cur){ window.location.href = 'index.html'; return; }
+  
+  try{
+    var u = JSON.parse(cur);
+    
+    // Data variable mein save karna
+    if(u.name) currentUserName = u.name;
+    if(u.email) currentUserEmail = u.email;
+    
+    // Menu mein user ka naam aur email dikhana
+    document.getElementById('menuUserName').innerText = u.name || 'User';
+    document.getElementById('menuUserEmail').innerText = u.email || '';
+  }catch(e){}
+});
+</script>
+
+<script src="install-pwa.js"></script>
+</body>
+</html>

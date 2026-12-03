@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Leaderboard - King Cobra</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+html, body { overscroll-behavior-y: none; }
+body { background: linear-gradient(rgba(230, 233, 239, 0.85), rgba(230, 233, 239, 0.95)), url('https://i.postimg.cc/wjMhFW5P/file-00000000ac7c8208af9529fec9dbbcf8.png') no-repeat center center fixed !important; background-size: cover !important; color: #2d3748; padding: 15px; padding-bottom: 100px; min-height: 100vh; }
+
+/* HEADER */
+.page-header { display: flex; align-items: center; gap: 15px; background: #f0f3f8; padding: 16px 20px; border-radius: 22px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); margin-bottom: 22px; }
+.back-btn { width: 44px; height: 44px; border-radius: 14px; background: #f0f3f8; display: flex; justify-content: center; align-items: center; color: #6c5ce7; font-size: 18px; cursor: pointer; box-shadow: 3px 3px 6px rgba(166, 175, 195, 0.3), -3px -3px 6px rgba(255, 255, 255, 0.9); text-decoration: none; }
+.page-title h2 { font-size: 16px; font-weight: 800; color: #2d3748; text-transform: uppercase; letter-spacing: 1px; }
+
+/* TROPHY BANNER */
+.trophy-banner { text-align: center; margin-bottom: 20px; }
+.trophy-crown { font-size: 45px; display: block; margin-bottom: 5px; }
+.trophy-title { font-size: 20px; font-weight: 900; color: #f39c12; letter-spacing: 3px; margin-bottom: 4px; text-shadow: 0 2px 10px rgba(243, 156, 18, 0.3); }
+.trophy-sub { font-size: 10px; color: #718096; letter-spacing: 2px; font-weight: 800; text-transform: uppercase; }
+
+/* ==========================================
+   PREMIUM PODIUM (Top 3) - Light Theme
+   ========================================== */
+.podium { display: flex; justify-content: center; align-items: flex-end; gap: 10px; margin-bottom: 30px; padding: 20px 10px 0; }
+.podium-item { flex: 1; text-align: center; position: relative; display: flex; flex-direction: column; align-items: center; animation: slideUp 0.5s ease forwards; opacity: 0; }
+.podium-2 { animation-delay: 0.1s; }
+.podium-1 { animation-delay: 0.2s; }
+.podium-3 { animation-delay: 0.3s; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Avatars */
+.podium-avatar-wrap { position: relative; margin-bottom: 10px; }
+.podium-avatar { width: 65px; height: 65px; border-radius: 50%; background: #f0f3f8; display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 24px; color: #6c5ce7; position: relative; border: 3px solid #fff; box-shadow: 4px 4px 8px rgba(166, 175, 195, 0.3), -4px -4px 8px rgba(255, 255, 255, 0.9); z-index: 2; }
+.podium-1 .podium-avatar { width: 85px; height: 85px; font-size: 32px; border-color: #FFD700; color: #f39c12; box-shadow: 0 0 20px rgba(255, 215, 0, 0.4); }
+.podium-2 .podium-avatar { border-color: #bdc3c7; color: #7f8c8d; }
+.podium-3 .podium-avatar { border-color: #d35400; color: #e67e22; }
+
+/* Medals/Badges */
+.podium-medal { position: absolute; top: -10px; right: -10px; font-size: 28px; z-index: 5; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
+.podium-1 .podium-medal { font-size: 38px; top: -15px; right: -15px; }
+
+/* Text Details */
+.podium-name { font-size: 11px; color: #2d3748; font-weight: 800; margin-bottom: 2px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; width: 100%; padding: 0 5px; }
+.podium-1 .podium-name { font-size: 14px; color: #f39c12; }
+.podium-plan { font-size: 9px; color: #718096; font-weight: 700; margin-bottom: 4px; text-transform: uppercase; }
+.podium-amount { font-size: 13px; font-weight: 900; color: #2ecc71; margin-bottom: 8px; }
+.podium-1 .podium-amount { font-size: 16px; }
+
+/* Stands (Pillars) */
+.podium-stand { width: 100%; border-radius: 12px 12px 0 0; position: relative; overflow: hidden; box-shadow: inset 0 3px 5px rgba(255,255,255,0.5), 0 -5px 10px rgba(0,0,0,0.05); }
+.podium-1 .podium-stand { height: 70px; background: linear-gradient(180deg, #FFD700, #f39c12); }
+.podium-2 .podium-stand { height: 50px; background: linear-gradient(180deg, #ecf0f1, #bdc3c7); }
+.podium-3 .podium-stand { height: 35px; background: linear-gradient(180deg, #e67e22, #d35400); }
+
+.podium-rank { position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); font-size: 20px; font-weight: 900; color: rgba(255,255,255,0.8); }
+.podium-1 .podium-rank { font-size: 28px; }
+
+/* RANK LIST (Below Podium) */
+.rank-list-title { text-align: center; font-size: 12px; color: #6c5ce7; letter-spacing: 2px; font-weight: 800; margin: 20px 0 15px 0; display: flex; align-items: center; justify-content: center; gap: 10px; text-transform: uppercase; }
+.rank-list-title::before, .rank-list-title::after { content: ''; height: 1px; width: 50px; background: #cbd5e0; }
+.rank-list-title::after { transform: scaleX(-1); }
+
+.rank-item { display: flex; align-items: center; gap: 12px; background: #f0f3f8; border-radius: 16px; padding: 12px 15px; margin-bottom: 12px; box-shadow: 4px 4px 8px rgba(166, 175, 195, 0.3), -4px -4px 8px rgba(255, 255, 255, 0.9); }
+.rank-number { width: 35px; height: 35px; border-radius: 50%; background: #fff; display: flex; justify-content: center; align-items: center; font-size: 13px; font-weight: 800; color: #6c5ce7; flex-shrink: 0; box-shadow: inset 2px 2px 4px rgba(0,0,0,0.05); }
+.rank-avatar { width: 42px; height: 42px; border-radius: 50%; background: #e2e8f0; display: flex; justify-content: center; align-items: center; font-size: 16px; font-weight: 800; color: #6c5ce7; flex-shrink: 0; }
+.rank-info { flex: 1; min-width: 0; }
+.rank-info h4 { font-size: 13px; color: #2d3748; font-weight: 800; margin-bottom: 2px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.rank-info p { font-size: 10px; color: #718096; font-weight: 600; text-transform: uppercase; }
+.rank-amount { font-size: 14px; font-weight: 800; color: #2ecc71; white-space: nowrap; }
+
+/* Empty & Loading */
+.empty { text-align: center; padding: 50px 20px; background: #f0f3f8; border-radius: 20px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); }
+.empty i { font-size: 50px; display: block; margin-bottom: 15px; color: #a0aec0; }
+.empty h4 { font-size: 15px; color: #2d3748; margin-bottom: 8px; font-weight: 700; }
+.empty p { font-size: 12px; color: #718096; }
+.loading { text-align: center; padding: 50px; color: #6c5ce7; }
+.loading i { font-size: 40px; display: block; margin-bottom: 15px; animation: spin 1s linear infinite; }
+@keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+/* BOTTOM NAV */
+.bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #f0f3f8; border-top-left-radius: 25px; border-top-right-radius: 25px; display: flex; justify-content: space-around; align-items: center; padding: 12px 8px 14px 8px; z-index: 99999; box-shadow: 0 -5px 20px rgba(166, 175, 195, 0.3); }
+.nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; color: #a0aec0; font-size: 9px; font-weight: 600; cursor: pointer; gap: 4px; flex: 1; min-height: 50px; transition: 0.3s; }
+.nav-item i { font-size: 20px; margin-bottom: 2px; }
+.nav-item.active { color: #6c5ce7; }
+.nav-center { position: relative; top: -28px; width: 68px; height: 68px; min-width: 68px; border-radius: 50%; background: url('https://i.postimg.cc/qRd9z2w2/1789816528795.jpg') center/cover no-repeat; border: 4px solid #f0f3f8; cursor: pointer; z-index: 101; box-shadow: 0 8px 15px rgba(108, 92, 231, 0.4); }
+</style>
+</head>
+<body>
+
+    <div class="page-header">
+        <a href="dashboard.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+        <div class="page-title"><h2>Leaderboard</h2></div>
+    </div>
+
+    <div class="trophy-banner">
+        <span class="trophy-crown">👑</span>
+        <div class="trophy-title">TOP INVESTORS</div>
+        <div class="trophy-sub">✦ KING COBRA ✦</div>
+    </div>
+
+    <div class="podium" id="podiumWrap"></div>
+
+    <div class="rank-list-title">Other Investors</div>
+    <div id="rankList">
+        <div class="loading"><i class="fas fa-spinner"></i><p>Loading...</p></div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="window.location.href='dashboard.html'"><i class="fas fa-home"></i><p>Home</p></div>
+        <div class="nav-item" onclick="window.location.href='invest.html'"><i class="fas fa-chart-line"></i><p>Invest</p></div>
+        <div class="nav-center" onclick="window.location.href='dashboard.html'"></div>
+        <div class="nav-item" onclick="window.location.href='team.html'"><i class="fas fa-users"></i><p>Team</p></div>
+        <div class="nav-item" onclick="window.location.href='profile.html'"><i class="fas fa-user"></i><p>Profile</p></div>
+    </div>
+
+    <script type="module">
+        import { db, doc, collection, onSnapshot } from './firebase-config.js';
+
+        var currentUser = null;
+        var leaderboardData = [];
+
+        // FAKE USERS DATA (60 users)
+        var fakeUsers = [
+            {name:'Ali Khan', plan:'Serpent', amount:5000, minsAgo:2},
+            {name:'Fatima Bibi', plan:'Adder', amount:3000, minsAgo:8},
+            {name:'Hassan Ahmed', plan:'Taipan', amount:2600, minsAgo:15},
+            {name:'Ayesha Malik', plan:'Boa', amount:2000, minsAgo:25},
+            {name:'Bilal Sheikh', plan:'Krait', amount:1700, minsAgo:35},
+            {name:'Sana Tariq', plan:'Cobra', amount:1500, minsAgo:48},
+            {name:'Usman Ali', plan:'Viper', amount:1350, minsAgo:62},
+            {name:'Maryam Noor', plan:'Anaconda', amount:1200, minsAgo:85},
+            {name:'Ahmed Raza', plan:'Rattlesnake', amount:1000, minsAgo:110},
+            {name:'Zainab Khan', plan:'Python', amount:700, minsAgo:145},
+            {name:'Imran Hashmi', plan:'Black Mamba', amount:500, minsAgo:180},
+            {name:'Hira Shah', plan:'King Cobra', amount:280, minsAgo:220},
+            {name:'Kamran Akmal', plan:'Serpent', amount:5000, minsAgo:280},
+            {name:'Nadia Ali', plan:'Adder', amount:3000, minsAgo:350},
+            {name:'Faizan Ahmed', plan:'Taipan', amount:2600, minsAgo:420},
+            {name:'Rabia Khan', plan:'Boa', amount:2000, minsAgo:500},
+            {name:'Shahid Afridi', plan:'Krait', amount:1700, minsAgo:600},
+            {name:'Areeba Fatima', plan:'Cobra', amount:1500, minsAgo:720},
+            {name:'Waqar Younis', plan:'Viper', amount:1350, minsAgo:850},
+            {name:'Mahnoor Khan', plan:'Anaconda', amount:1200, minsAgo:1000},
+            {name:'Shoaib Malik', plan:'Rattlesnake', amount:1000, minsAgo:1200},
+            {name:'Sadia Khan', plan:'Python', amount:700, minsAgo:1450},
+            {name:'Rizwan Ahmed', plan:'Black Mamba', amount:500, minsAgo:1700},
+            {name:'Anum Shah', plan:'King Cobra', amount:280, minsAgo:2000},
+            {name:'Naveed Akhtar', plan:'Serpent', amount:5000, minsAgo:2400},
+            {name:'Iqra Aziz', plan:'Adder', amount:3000, minsAgo:2800},
+            {name:'Danish Taimoor', plan:'Taipan', amount:2600, minsAgo:3300},
+            {name:'Aiman Khan', plan:'Boa', amount:2000, minsAgo:3900},
+            {name:'Fahad Mustafa', plan:'Krait', amount:1700, minsAgo:4500},
+            {name:'Hina Dilpazeer', plan:'Cobra', amount:1500, minsAgo:5200},
+            {name:'Bilal Abbas', plan:'Viper', amount:1350, minsAgo:6000},
+            {name:'Sajal Aly', plan:'Anaconda', amount:1200, minsAgo:6900},
+            {name:'Yasir Hussain', plan:'Rattlesnake', amount:1000, minsAgo:7800},
+            {name:'Ayeza Khan', plan:'Python', amount:700, minsAgo:8900},
+            {name:'Imran Abbas', plan:'Black Mamba', amount:500, minsAgo:10000},
+            {name:'Mahira Khan', plan:'King Cobra', amount:280, minsAgo:11200},
+            {name:'Humayun Saeed', plan:'Serpent', amount:5000, minsAgo:12500},
+            {name:'Saba Qamar', plan:'Adder', amount:3000, minsAgo:14000},
+            {name:'Fawad Khan', plan:'Taipan', amount:2600, minsAgo:15500},
+            {name:'Sanam Baloch', plan:'Boa', amount:2000, minsAgo:17000},
+            {name:'Noman Ijaz', plan:'Krait', amount:1700, minsAgo:18600},
+            {name:'Mehwish Hayat', plan:'Cobra', amount:1500, minsAgo:20200},
+            {name:'Adnan Siddiqui', plan:'Viper', amount:1350, minsAgo:22000},
+            {name:'Urwa Hocane', plan:'Anaconda', amount:1200, minsAgo:24000},
+            {name:'Bilal Lashari', plan:'Rattlesnake', amount:1000, minsAgo:26000},
+            {name:'Mawra Hocane', plan:'Python', amount:700, minsAgo:28000},
+            {name:'Asim Raza', plan:'Black Mamba', amount:500, minsAgo:30000},
+            {name:'Nimra Khan', plan:'King Cobra', amount:280, minsAgo:32000},
+            {name:'Shaheer Sheikh', plan:'Serpent', amount:5000, minsAgo:34500},
+            {name:'Neelam Muneer', plan:'Adder', amount:3000, minsAgo:37000},
+            {name:'Ahsan Khan', plan:'Taipan', amount:2600, minsAgo:39500},
+            {name:'Ushna Shah', plan:'Boa', amount:2000, minsAgo:42000},
+            {name:'Osman Khalid', plan:'Krait', amount:1700, minsAgo:44500},
+            {name:'Sonya Hussyn', plan:'Cobra', amount:1500, minsAgo:47000},
+            {name:'Mikaal Zulfiqar', plan:'Viper', amount:1350, minsAgo:50000},
+            {name:'Sarah Khan', plan:'Anaconda', amount:1200, minsAgo:53000},
+            {name:'Feroze Khan', plan:'Rattlesnake', amount:1000, minsAgo:56000},
+            {name:'Alizeh Shah', plan:'Python', amount:700, minsAgo:59000},
+            {name:'Ahad Raza', plan:'Black Mamba', amount:500, minsAgo:62000},
+            {name:'Ramsha Khan', plan:'King Cobra', amount:280, minsAgo:65000}
+        ];
+
+        function getFakeUsersData(){
+            var now = new Date().getTime();
+            return fakeUsers.map(function(u, i){
+                return {
+                    email: 'fake_' + i + '@kingcobra.pro',
+                    name: u.name,
+                    topPlan: u.plan,
+                    topAmount: u.amount,
+                    createdAt: now - (u.minsAgo * 60 * 1000),
+                    isFake: true
+                };
+            });
+        }
+
+        function showBlockedScreen(){
+            document.body.innerHTML = '<div style="position:fixed;top:0;left:0;width:100%;height:100%;background:#f0f3f8;display:flex;justify-content:center;align-items:center;color:#e74c3c;font-size:24px;font-weight:800;text-align:center;padding:20px;z-index:999999;">YOUR ACCOUNT IS BLOCKED</div>';
+        }
+
+        function renderPodium(){
+            var wrap = document.getElementById('podiumWrap');
+            if(!wrap) return;
+
+            if(leaderboardData.length === 0){ wrap.innerHTML = ''; return; }
+
+            var top1 = leaderboardData[0] || null;
+            var top2 = leaderboardData[1] || null;
+            var top3 = leaderboardData[2] || null;
+
+            var html = '';
+            if(top2) html += buildPodiumItem(top2, 2); else html += '<div class="podium-item" style="opacity:0;"></div>';
+            if(top1) html += buildPodiumItem(top1, 1);
+            if(top3) html += buildPodiumItem(top3, 3); else html += '<div class="podium-item" style="opacity:0;"></div>';
+
+            wrap.innerHTML = html;
+        }
+
+        function buildPodiumItem(user, rank){
+            var medal = rank === 1 ? '🥇' : (rank === 2 ? '🥈' : '🥉');
+            var initial = (user.name || 'U').charAt(0).toUpperCase();
+
+            var html = '<div class="podium-item podium-' + rank + '">';
+            html += '<div class="podium-avatar-wrap">';
+            html += '<div class="podium-avatar">' + initial + '</div>';
+            html += '<span class="podium-medal">' + medal + '</span>';
+            html += '</div>';
+            html += '<div class="podium-name">' + (user.name || 'User') + '</div>';
+            html += '<div class="podium-plan">' + (user.topPlan || 'Plan') + '</div>';
+            html += '<div class="podium-amount">Rs. ' + (user.topAmount || 0).toLocaleString() + '</div>';
+            html += '<div class="podium-stand"><div class="podium-rank">#' + rank + '</div></div>';
+            html += '</div>';
+
+            return html;
+        }
+
+        function renderRankList(){
+            var el = document.getElementById('rankList');
+            if(!el) return;
+
+            var others = leaderboardData.slice(3);
+            if(others.length === 0){
+                el.innerHTML = '<div class="empty"><i class="fas fa-trophy"></i><h4>Only 3 Top Investors</h4><p>No other investors yet.</p></div>';
+                return;
+            }
+
+            var html = '';
+            others.forEach(function(user, index){
+                var rank = index + 4;
+                var initial = (user.name || 'U').charAt(0).toUpperCase();
+
+                html += '<div class="rank-item">';
+                html += '<div class="rank-number">' + rank + '</div>';
+                html += '<div class="rank-avatar">' + initial + '</div>';
+                html += '<div class="rank-info">';
+                html += '<h4>' + (user.name || 'User') + '</h4>';
+                html += '<p>' + (user.topPlan || 'Plan') + '</p>';
+                html += '</div>';
+                html += '<div class="rank-amount">Rs. ' + (user.topAmount || 0).toLocaleString() + '</div>';
+                html += '</div>';
+            });
+
+            el.innerHTML = html;
+        }
+
+        window.addEventListener('load', function(){
+            var cur = localStorage.getItem('kingcobra_current');
+            if(!cur){ window.location.href = 'index.html'; return; }
+            try{ currentUser = JSON.parse(cur); }catch(e){ window.location.href = 'index.html'; return; }
+            if(!currentUser.email){ window.location.href = 'index.html'; return; }
+
+            onSnapshot(doc(db, 'users', currentUser.email), function(snap){
+                if(!snap.exists()) return;
+                if(snap.data().status === 'blocked') showBlockedScreen();
+            });
+
+            onSnapshot(collection(db, 'requests'), function(snap){
+                var allRequests = [];
+                snap.forEach(function(d){
+                    var r = d.data();
+                    if(r.type === 'invest' && r.status === 'approved'){
+                        allRequests.push(r);
+                    }
+                });
+
+                var realUsersMap = {};
+                allRequests.forEach(function(r){
+                    var email = r.userEmail;
+                    if(!realUsersMap[email]){
+                        realUsersMap[email] = {
+                            email: email,
+                            name: r.userName || 'User',
+                            topAmount: r.amount || 0,
+                            topPlan: r.packageName || 'Package',
+                            createdAt: new Date(r.createdAt || 0).getTime(),
+                            isFake: false
+                        };
+                    } else {
+                        if((r.amount || 0) > realUsersMap[email].topAmount){
+                            realUsersMap[email].topAmount = r.amount || 0;
+                            realUsersMap[email].topPlan = r.packageName || 'Package';
+                        }
+                    }
+                });
+
+                var fakeUsersData = getFakeUsersData();
+                var combined = Object.values(realUsersMap).concat(fakeUsersData);
+                combined.sort(function(a,b){ return b.topAmount - a.topAmount; });
+
+                leaderboardData = combined;
+                renderPodium();
+                renderRankList();
+            }, function(err){
+                var fakeUsersData = getFakeUsersData();
+                fakeUsersData.sort(function(a,b){ return b.topAmount - a.topAmount; });
+                leaderboardData = fakeUsersData;
+                renderPodium();
+                renderRankList();
+            });
+        });
+    </script>
+</body>
+</html>

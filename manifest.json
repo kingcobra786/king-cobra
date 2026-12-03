@@ -1,0 +1,40 @@
+{
+  "name": "King Cobra - Investment App",
+  "short_name": "King Cobra",
+  "description": "King Cobra Investment & Earning App",
+  "start_url": "./dashboard.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f0f3f8",
+  "theme_color": "#6c5ce7",
+  "scope": "./",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "short_name": "Home",
+      "url": "./dashboard.html",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Invest",
+      "short_name": "Invest",
+      "url": "./invest.html",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

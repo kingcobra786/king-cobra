@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Digital Empire - Login</title>
+    
+    <!-- 🔥 WhatsApp & Facebook Link Preview Meta Tags 🔥 -->
+    <meta property="og:title" content="Join King Cobra Investment! 🐍" />
+    <meta property="og:description" content="Yahan aap daily earning kar sakte hain! Lucky Spin aur Rewards bhi milte hain." />
+    <meta property="og:image" content="https://i.postimg.cc/xdgXFkyW/file-00000000f9a08208927afa2c6efb1057.png" />
+    <meta property="og:type" content="website" />
+    
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Step 2 Wali CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cute Toast Container (Yahan messages aayenge) -->
+    <div id="toast-container" class="toast-container"></div>
+    
+    <!-- Background Glow Effects -->
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <!-- Main Card -->
+    <div class="main-container">
+        
+        <!-- Toggle Buttons -->
+        <div class="toggle-container" id="authToggle">
+            <button id="loginBtn" class="toggle-btn active">Login</button>
+            <button id="signupBtn" class="toggle-btn">Sign Up</button>
+        </div>
+
+        <!-- ================= LOGIN FORM ================= -->
+        <form id="loginForm" class="form-container">
+            <div class="icon-top"><i class="fa-solid fa-arrow-right-to-bracket"></i></div>
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Please login to your account</p>
+            
+            <div class="input-group">
+                <i class="fa-regular fa-envelope"></i>
+                <input type="email" id="loginEmail" placeholder="Email Address" required>
+            </div>
+            
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <i class="fa-regular fa-eye-slash toggle-password"></i>
+            </div>
+            
+            <div class="options">
+                <label><input type="checkbox"><span>Remember me</span></label>
+                <a href="#" id="forgotLink">Forgot Password?</a>
+            </div>
+            
+            <button type="submit" class="action-btn" id="loginSubmitBtn">Log In</button>
+            
+            <p class="bottom-text">Don't have an account? <a href="#" id="goToSignup">Sign Up</a></p>
+        </form>
+
+        <!-- ================= SIGNUP FORM ================= -->
+        <form id="signupForm" class="form-container hidden">
+            <div class="icon-top"><i class="fa-solid fa-user-plus"></i></div>
+            <h2>Create Account</h2>
+            <p class="subtitle">Sign up to get started</p>
+            
+            <div class="input-group">
+                <i class="fa-regular fa-user"></i>
+                <input type="text" id="signupName" placeholder="Full Name" required>
+            </div>
+            
+            <div class="input-group">
+                <i class="fa-regular fa-envelope"></i>
+                <input type="email" id="signupEmail" placeholder="Email Address" required>
+            </div>
+            
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="signupPassword" placeholder="Create Password" required>
+                <i class="fa-regular fa-eye-slash toggle-password"></i>
+            </div>
+            
+            <!-- ✅ YAHAN REFERRAL CODE READONLY KIYA GAYA HAI -->
+            <div class="input-group referral-group">
+                <i class="fa-solid fa-gift" style="color: #6c5ce7;"></i>
+                <input type="text" id="signupReferral" placeholder="Referral Code (Optional)" readonly style="background: #eef1f8; color: #6c5ce7; font-weight: 700; cursor: not-allowed;">
+            </div>
+            
+            <button type="submit" class="action-btn" id="signupSubmitBtn">Sign Up</button>
+            
+            <p class="bottom-text">Already have an account? <a href="#" id="goToLogin">Log In</a></p>
+        </form>
+
+        <!-- ================= FORGOT PASSWORD FORM ================= -->
+        <form id="forgotForm" class="form-container hidden">
+            <div class="icon-top"><i class="fa-solid fa-key"></i></div>
+            <h2>Reset Password</h2>
+            <p class="subtitle">Enter your email to receive a reset link</p>
+            
+            <div class="input-group">
+                <i class="fa-regular fa-envelope"></i>
+                <input type="email" id="forgotEmail" placeholder="Enter your Gmail" required>
+            </div>
+            
+            <button type="submit" class="action-btn" id="forgotSubmitBtn">Send Reset Link</button>
+            
+            <p class="bottom-text"><a href="#" id="backToLogin">Back to Login</a></p>
+        </form>
+    </div>
+
+    <!-- Step 3 Wali JS File (Logic yahan hai) -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>

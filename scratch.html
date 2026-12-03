@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Scratch & Win - King Cobra</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6c5ce7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="King Cobra">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+html, body { overscroll-behavior-y: none; }
+body { background: linear-gradient(rgba(230, 233, 239, 0.85), rgba(230, 233, 239, 0.95)), url('https://i.postimg.cc/wjMhFW5P/file-00000000ac7c8208af9529fec9dbbcf8.png') no-repeat center center fixed !important; background-size: cover !important; color: #2d3748; padding: 15px; padding-bottom: 110px; min-height: 100vh; user-select: none; -webkit-user-select: none; }
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn { from { transform: scale(0.4) rotate(-12deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+@keyframes prizeGlow { 0%, 100% { text-shadow: 0 0 30px rgba(46, 204, 113, 0.5); } 50% { text-shadow: 0 0 50px rgba(46, 204, 113, 0.8); } }
+@keyframes floatDecor { 0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; } 50% { transform: translateY(-8px) rotate(10deg); opacity: 0.6; } }
+
+/* HEADER */
+.header { display: flex; justify-content: space-between; align-items: center; background: #f0f3f8; padding: 15px 20px; border-radius: 20px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); margin-bottom: 20px; }
+.header-left { display: flex; align-items: center; gap: 12px; }
+.back-icon { width: 40px; height: 40px; border-radius: 12px; background: #f0f3f8; display: flex; justify-content: center; align-items: center; color: #6c5ce7; font-size: 18px; cursor: pointer; box-shadow: 3px 3px 6px rgba(166, 175, 195, 0.3), -3px -3px 6px rgba(255, 255, 255, 0.9); }
+.back-icon:active { box-shadow: inset 3px 3px 6px rgba(166, 175, 195, 0.3), inset -3px -3px 6px rgba(255, 255, 255, 0.9); }
+.page-title h3 { font-size: 16px; font-weight: 800; color: #2d3748; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
+.page-title h3 i { color: #FF69B4; }
+.page-title p { font-size: 10px; color: #718096; }
+.profile-icon { width: 40px; height: 40px; border-radius: 50%; background: url('https://i.postimg.cc/qRd9z2w2/1789816528795.jpg') center/cover no-repeat; border: 2px solid #6c5ce7; cursor: pointer; }
+
+/* HERO */
+.hero-banner { background: linear-gradient(135deg, rgba(255, 105, 180, 0.1), rgba(108, 92, 231, 0.1)); border: 2px solid rgba(255, 105, 180, 0.4); border-radius: 20px; padding: 20px; margin-bottom: 20px; text-align: center; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.2), -6px -6px 12px rgba(255, 255, 255, 0.9); position: relative; overflow: hidden; }
+.hero-content h1 { font-size: 20px; color: #2d3748; font-weight: 900; letter-spacing: 1px; margin-bottom: 6px; }
+.hero-content h1 span { color: #FF69B4; }
+.hero-content p { font-size: 11px; color: #718096; }
+.hero-icon { position: absolute; top: 15px; right: 15px; font-size: 50px; color: rgba(255, 105, 180, 0.15); }
+
+/* STATS GRID */
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.stat-card { background: #f0f3f8; border-radius: 18px; padding: 15px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; animation: fadeInUp 0.4s ease-out both; }
+.stat-icon { width: 45px; height: 45px; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 18px; margin-bottom: 8px; }
+.stat-label { font-size: 10px; color: #718096; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; font-weight: 700; }
+.stat-value { font-size: 18px; color: #2d3748; font-weight: 800; }
+
+.stat-card:nth-child(1) .stat-icon { color: #FF69B4; background: rgba(255, 105, 180, 0.15); }
+.stat-card:nth-child(2) .stat-icon { color: #FFD700; background: rgba(255, 215, 0, 0.15); }
+.stat-card:nth-child(3) .stat-icon { color: #2ecc71; background: rgba(46, 204, 113, 0.15); }
+.stat-card:nth-child(4) .stat-icon { color: #6c5ce7; background: rgba(108, 92, 231, 0.15); }
+
+/* SECTION TITLE */
+.section-title { text-align: center; font-size: 13px; font-weight: 800; color: #6c5ce7; letter-spacing: 2px; margin: 20px 0 15px 0; text-transform: uppercase; }
+
+/* SCRATCH CARD */
+.scratch-wrapper { display: flex; justify-content: center; margin-bottom: 20px; }
+.card-container { position: relative; width: 100%; max-width: 420px; border-radius: 26px; padding: 4px; background: linear-gradient(135deg, #FF69B4, #6c5ce7, #FFD700, #FF69B4); background-size: 300% 300%; animation: borderShift 4s ease infinite; box-shadow: 0 10px 30px rgba(108, 92, 231, 0.2); }
+@keyframes borderShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.card-inner { position: relative; width: 100%; aspect-ratio: 1.55; border-radius: 22px; overflow: hidden; background: #fff; }
+
+.card-top-info { position: absolute; top: 0; left: 0; right: 0; padding: 12px 14px; display: flex; justify-content: flex-start; z-index: 20; pointer-events: none; }
+.card-plan-badge { background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: #fff; font-size: 11px; font-weight: 800; padding: 8px 14px; border-radius: 10px; letter-spacing: 1px; box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4); display: flex; align-items: center; gap: 6px; }
+
+/* PRIZE LAYER (Under Canvas) */
+.prize-layer { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; background: radial-gradient(circle at 50% 50%, #f8f9fc, #e2e8f0); z-index: 1; padding-top: 30px; padding-bottom: 40px; }
+.prize-icon { font-size: 50px; color: #FFD700; filter: drop-shadow(0 0 15px rgba(255,215,0,0.5)); position: relative; z-index: 2; }
+.prize-amount { font-size: 55px; font-weight: 900; color: #2ecc71; text-shadow: 0 0 30px rgba(46, 204, 113, 0.5); position: relative; z-index: 2; line-height: 1; animation: prizeGlow 2s infinite; }
+.prize-label { font-size: 13px; color: #6c5ce7; font-weight: 900; letter-spacing: 3px; position: relative; z-index: 2; text-transform: uppercase; }
+
+.prize-decor { position: absolute; font-size: 30px; color: rgba(108, 92, 231, 0.15); }
+.prize-decor.d1 { top: 35%; left: 10%; animation: floatDecor 3s infinite; }
+.prize-decor.d2 { top: 35%; right: 10%; animation: floatDecor 3s infinite 0.5s; }
+.prize-decor.d3 { bottom: 25%; left: 15%; animation: floatDecor 3s infinite 1s; font-size: 24px; }
+.prize-decor.d4 { bottom: 25%; right: 15%; animation: floatDecor 3s infinite 1.5s; font-size: 24px; }
+
+#scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 10; cursor: crosshair; touch-action: none; border-radius: 22px; display: block; }
+.card-container.revealed #scratchCanvas { opacity: 0; transition: opacity 0.6s; pointer-events: none; }
+
+/* COOLDOWN OVERLAY */
+.cooldown-overlay { position: absolute; inset: 0; background: rgba(240, 243, 248, 0.95); backdrop-filter: blur(5px); z-index: 30; display: none; flex-direction: column; justify-content: center; align-items: center; gap: 14px; border-radius: 22px; padding: 20px; text-align: center; }
+.cooldown-overlay.show { display: flex; }
+.cooldown-overlay .co-icon { width: 80px; height: 80px; border-radius: 50%; background: #fff; border: 3px solid #e74c3c; display: flex; justify-content: center; align-items: center; font-size: 36px; color: #e74c3c; box-shadow: 0 10px 25px rgba(231, 76, 60, 0.2); animation: blink 2s infinite; }
+.cooldown-overlay .co-title { font-size: 18px; color: #e74c3c; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+.cooldown-overlay .co-timer { font-size: 34px; color: #2d3748; font-weight: 900; letter-spacing: 2px; padding: 12px 24px; background: #fff; border: 2px solid #6c5ce7; border-radius: 16px; box-shadow: 0 5px 15px rgba(108, 92, 231, 0.2); }
+.cooldown-overlay .co-msg { font-size: 12px; color: #718096; line-height: 1.5; max-width: 280px; }
+
+/* EMPTY & LOADING */
+.empty-state { text-align: center; padding: 40px 20px; background: #f0f3f8; border-radius: 20px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); width: 100%; }
+.empty-icon { width: 80px; height: 80px; margin: 0 auto 15px; border-radius: 50%; background: rgba(255, 105, 180, 0.1); display: flex; justify-content: center; align-items: center; font-size: 35px; color: #FF69B4; }
+.empty-state h3 { font-size: 15px; color: #2d3748; font-weight: 800; margin-bottom: 8px; }
+.empty-state p { font-size: 12px; color: #718096; margin-bottom: 15px; line-height: 1.6; }
+.cta-btn { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: #fff; padding: 10px 20px; border-radius: 12px; font-weight: 800; font-size: 12px; text-decoration: none; }
+.loading-box { text-align: center; padding: 40px 20px; width: 100%; }
+.loading-spinner { width: 45px; height: 45px; border: 4px solid rgba(108, 92, 231, 0.1); border-top-color: #6c5ce7; border-radius: 50%; animation: spin 0.9s linear infinite; margin: 0 auto 15px; }
+.loading-box p { font-size: 12px; color: #6c5ce7; font-weight: 700; letter-spacing: 1px; }
+
+/* WIN MODAL */
+.win-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 9999999; display: none; justify-content: center; align-items: center; padding: 20px; }
+.win-modal.show { display: flex; animation: fadeIn 0.3s; }
+.win-box { background: #f0f3f8; border: 3px solid #2ecc71; border-radius: 24px; padding: 30px 25px; text-align: center; max-width: 360px; width: 100%; box-shadow: 0 0 60px rgba(46, 204, 113, 0.4); position: relative; animation: popIn 0.5s cubic-bezier(0.68,-0.55,0.27,1.55); }
+.win-icon { width: 90px; height: 90px; border-radius: 50%; background: linear-gradient(135deg, #FFD700, #FFA500); display: flex; justify-content: center; align-items: center; color: #fff; font-size: 45px; margin: 0 auto 15px; box-shadow: 0 0 30px rgba(255,215,0,0.6); }
+.win-box h2 { font-size: 20px; color: #2ecc71; font-weight: 900; letter-spacing: 2px; margin-bottom: 8px; text-transform: uppercase; }
+.win-box .win-msg { font-size: 12px; color: #718096; }
+.win-box .amount { font-size: 42px; color: #2d3748; font-weight: 900; margin: 15px 0; }
+.win-box .plan-name { font-size: 11px; color: #6c5ce7; font-weight: 800; letter-spacing: 1px; margin-bottom: 20px; text-transform: uppercase; }
+.win-box button { background: linear-gradient(135deg, #FFD700, #FFA500); border: none; padding: 12px 35px; border-radius: 12px; color: #fff; font-weight: 800; font-size: 13px; cursor: pointer; letter-spacing: 1px; box-shadow: 0 6px 20px rgba(255,215,0,0.4); }
+
+/* BOTTOM NAV */
+.bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #f0f3f8; border-top-left-radius: 25px; border-top-right-radius: 25px; display: flex; justify-content: space-around; align-items: center; padding: 12px 8px 14px 8px; z-index: 99999; box-shadow: 0 -5px 20px rgba(166, 175, 195, 0.3); }
+.nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; color: #a0aec0; font-size: 9px; font-weight: 600; cursor: pointer; gap: 4px; flex: 1; min-height: 50px; }
+.nav-item i { font-size: 20px; }
+.nav-item.active { color: #6c5ce7; }
+.nav-center { position: relative; top: -28px; width: 68px; height: 68px; min-width: 68px; border-radius: 50%; background: url('https://i.postimg.cc/qRd9z2w2/1789816528795.jpg') center/cover no-repeat; border: 4px solid #f0f3f8; cursor: pointer; z-index: 101; box-shadow: 0 8px 15px rgba(108, 92, 231, 0.4); }
+
+/* TOAST & CONFETTI */
+.toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(150px); background: linear-gradient(135deg, #FFD700, #FFA500); color: #000; padding: 14px 24px; border-radius: 50px; font-weight: 800; font-size: 12.5px; z-index: 999999; transition: all 0.3s; opacity: 0; pointer-events: none; }
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+.toast.error { background: linear-gradient(135deg, #e74c3c, #c0392b); color: #fff; }
+.confetti { position: fixed; width: 10px; height: 10px; top: -10px; z-index: 99999998; pointer-events: none; border-radius: 2px; animation: confettiFall 3s linear forwards; }
+@keyframes confettiFall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(105vh) rotate(720deg); opacity: 0; } }
+.sparkle { position: absolute; width: 8px; height: 8px; background: #FFD700; border-radius: 50%; pointer-events: none; box-shadow: 0 0 10px #FFD700; animation: sparkleFloat 2s ease-out forwards; z-index: 15; }
+@keyframes sparkleFloat { 0% { transform: translate(0,0) scale(1); opacity: 1; } 100% { transform: translate(var(--tx,20px),-50px) scale(0); opacity: 0; } }
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast">Action!</div>
+
+<!-- HEADER -->
+<div class="header">
+<div class="header-left">
+<div class="back-icon" onclick="window.location.href='dashboard.html'"><i class="fas fa-arrow-left"></i></div>
+<div class="page-title">
+<h3><i class="fas fa-hand-sparkles"></i> SCRATCH & WIN</h3>
+<p>Slide to scratch • Win rewards</p>
+</div>
+</div>
+<div class="header-right">
+<div class="profile-icon" onclick="window.location.href='profile.html'"></div>
+</div>
+</div>
+
+<!-- HERO -->
+<div class="hero-banner">
+<i class="fas fa-ticket hero-icon"></i>
+<div class="hero-content">
+<h1>SCRATCH <span>& WIN</span></h1>
+<p>Finger slide karo • Paise kamao • 24 hours baad dobara</p>
+</div>
+</div>
+
+<!-- STATS -->
+<div class="stats-grid">
+<div class="stat-card">
+<div class="stat-icon"><i class="fas fa-ticket"></i></div>
+<div class="stat-label">Status</div>
+<div class="stat-value" id="statStatus">--</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-icon"><i class="fas fa-crown"></i></div>
+<div class="stat-label">Plan</div>
+<div class="stat-value" id="statPlan">--</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-icon"><i class="fas fa-coins"></i></div>
+<div class="stat-label">Total Won</div>
+<div class="stat-value" id="statWon">Rs. 0</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-icon"><i class="fas fa-gift"></i></div>
+<div class="stat-label">Reward Range</div>
+<div class="stat-value" id="statRange">Hidden</div>
+</div>
+</div>
+
+<!-- SCRATCH AREA -->
+<div class="section-title">Your Scratch Card</div>
+<div class="scratch-wrapper" id="scratchWrapper">
+<div class="loading-box">
+<div class="loading-spinner"></div>
+<p>LOADING...</p>
+</div>
+</div>
+
+<!-- WIN MODAL -->
+<div class="win-modal" id="winModal">
+<div class="win-box">
+<div class="win-icon"><i class="fas fa-trophy"></i></div>
+<h2>YOU WON!</h2>
+<div class="win-msg">Congratulations!</div>
+<div class="amount" id="winAmount">Rs. 0</div>
+<div class="plan-name" id="winPlanName">PLAN NAME</div>
+<button onclick="closeWinModal()"><i class="fas fa-check"></i> GREAT!</button>
+</div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+<div class="nav-item" onclick="window.location.href='dashboard.html'"><i class="fas fa-home"></i><p>Home</p></div>
+<div class="nav-item" onclick="window.location.href='invest.html'"><i class="fas fa-chart-line"></i><p>Invest</p></div>
+<div class="nav-center" onclick="window.location.href='dashboard.html'"></div>
+<div class="nav-item" onclick="window.location.href='team.html'"><i class="fas fa-users"></i><p>Team</p></div>
+<div class="nav-item" onclick="window.location.href='profile.html'"><i class="fas fa-user"></i><p>Profile</p></div>
+</div><script type="module">
+import { 
+  db, doc, collection, query, where, onSnapshot, getDocs, getDoc, addDoc, updateDoc 
+} from './firebase-config.js';
+
+var currentUser = null;
+var userDocId = null;
+var userData = null;
+var userPlans = [];
+var userScratchData = {};
+var totalWon = 0;
+var selectedPlan = null;
+var currentReward = 0;
+
+var COOLDOWN_HOURS = 24;
+
+/* ============================================================
+   PLAN NUMBER → REWARD RANGE (PLAN 06 SE START)
+   ============================================================ */
+var PLAN_REWARDS = {
+  '06': { min: 5, max: 8 },    // Viper
+  '07': { min: 8, max: 12 },   // Cobra
+  '08': { min: 12, max: 15 },  // Krait
+  '09': { min: 15, max: 18 },  // Boa
+  '10': { min: 18, max: 22 },  // Taipan
+  '11': { min: 22, max: 25 },  // Adder
+  '12': { min: 25, max: 30 }   // Serpent
+};
+
+var PLAN_NUMBERS = {
+  'King Cobra': '01', 'Black Mamba': '02', 'Python': '03', 'Rattlesnake': '04',
+  'Anaconda': '05', 'Viper': '06', 'Cobra': '07', 'Krait': '08',
+  'Boa': '09', 'Taipan': '10', 'Adder': '11', 'Serpent': '12'
+};
+
+function showToast(msg, type){
+  var t = document.getElementById('toast');
+  if(!t){ alert(msg); return; }
+  t.className = 'toast';
+  if(type) t.classList.add(type);
+  t.innerText = msg;
+  t.classList.add('show');
+  if(window.tt) clearTimeout(window.tt);
+  window.tt = setTimeout(function(){ t.classList.remove('show'); }, 2800);
+}
+
+function fmt(n){
+  n = Number(n) || 0;
+  return n.toLocaleString('en-US');
+}
+
+function animateValue(el, start, end, duration){
+  if(!el) return;
+  var startTime = null;
+  var isCurrency = el.innerText.indexOf('Rs.') !== -1;
+  duration = duration || 800;
+
+  function step(timestamp){
+    if(!startTime) startTime = timestamp;
+    var progress = Math.min((timestamp - startTime) / duration, 1);
+    var currentValue = Math.floor(progress * (end - start) + start);
+    el.innerText = isCurrency ? 'Rs. ' + currentValue.toLocaleString() : currentValue.toLocaleString();
+    if(progress < 1){
+      window.requestAnimationFrame(step);
+    } else {
+      el.innerText = isCurrency ? 'Rs. ' + end.toLocaleString() : end.toLocaleString();
+    }
+  }
+  window.requestAnimationFrame(step);
+}
+
+function showConfetti(){
+  var colors = ['#FFD700','#e74c3c','#6c5ce7','#2ecc71','#0984e3','#FF69B4','#FFA500'];
+  for(var i = 0; i < 60; i++){
+    var c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDelay = Math.random() * 0.6 + 's';
+    c.style.animationDuration = (2 + Math.random() * 1) + 's';
+    document.body.appendChild(c);
+    setTimeout(function(el){ return function(){ el.remove(); }; }(c), 4000);
+  }
+}
+
+function showSparkles(cardEl){
+  var rect = cardEl.getBoundingClientRect();
+  for(var i = 0; i < 18; i++){
+    var s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = (rect.left + Math.random() * rect.width) + 'px';
+    s.style.top = (rect.top + Math.random() * rect.height) + 'px';
+    s.style.setProperty('--tx', (Math.random() * 80 - 40) + 'px');
+    document.body.appendChild(s);
+    setTimeout(function(el){ return function(){ el.remove(); }; }(s), 2000);
+  }
+}
+
+function formatTimeRemaining(expiresAt){
+  try{
+    var now = new Date();
+    var exp = new Date(expiresAt);
+    var diff = exp - now;
+    if(diff <= 0) return null;
+    var hours = Math.floor(diff / (1000 * 60 * 60));
+    var mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    var secs = Math.floor((diff % (1000 * 60)) / 1000);
+    if(hours > 0) return hours + 'h ' + mins + 'm';
+    if(mins > 0) return mins + 'm ' + secs + 's';
+    return secs + 's';
+  }catch(e){ return null; }
+}
+
+function getRandomReward(planNum){
+  var range = PLAN_REWARDS[planNum];
+  if(!range) return 5;
+  return Math.floor(Math.random() * (range.max - range.min + 1)) + range.min;
+}
+
+/* ============================================================
+   RENDER SCRATCH CARD
+   ============================================================ */
+function renderScratchCard(){
+  var el = document.getElementById('scratchWrapper');
+  if(!el) return;
+
+  // Eligible Plans: 6 se 12
+  var eligiblePlans = userPlans.filter(function(p){
+    var num = PLAN_NUMBERS[p.planName] || '00';
+    return PLAN_REWARDS[num] !== undefined;
+  });
+
+  if(eligiblePlans.length === 0){
+    el.innerHTML = '<div class="empty-state">' +
+      '<div class="empty-icon"><i class="fas fa-ticket"></i></div>' +
+      '<h3>NO ELIGIBLE PLAN</h3>' +
+      '<p>Scratch card unlock karne ke liye aapko <b style="color:#e74c3c;">Plan 6 (Viper)</b> se le kar <b style="color:#e74c3c;">Plan 12 (Serpent)</b> tak koi plan active karna hoga.</p>' +
+      '<a href="invest.html" class="cta-btn"><i class="fas fa-rocket"></i> INVEST NOW</a>' +
+      '</div>';
+    document.getElementById('statStatus').innerText = '--';
+    document.getElementById('statPlan').innerText = '--';
+    document.getElementById('statRange').innerText = '--';
+    return;
+  }
+
+  // Highest Plan select karo
+  eligiblePlans.sort(function(a, b){
+    return parseInt(PLAN_NUMBERS[b.planName] || '0') - parseInt(PLAN_NUMBERS[a.planName] || '0');
+  });
+
+  var bestPlan = eligiblePlans[0];
+  selectedPlan = bestPlan;
+
+  var planNum = PLAN_NUMBERS[bestPlan.planName] || '00';
+  
+  // Update stats
+  document.getElementById('statPlan').innerText = '#' + planNum;
+  document.getElementById('statRange').innerText = 'Hidden';
+
+  // Check cooldown
+  var key = bestPlan.id + '_scratch';
+  var expiry = userScratchData[key];
+  var cooldownTime = expiry ? formatTimeRemaining(expiry) : null;
+  var isCooldown = cooldownTime !== null;
+
+  if(isCooldown){
+    document.getElementById('statStatus').innerText = 'LOCKED';
+  } else {
+    document.getElementById('statStatus').innerText = 'READY';
+  }
+
+  currentReward = getRandomReward(planNum);
+
+  // Build HTML
+  var html = '';
+  html += '<div class="card-container" id="cardContainer">';
+  html += '<div class="card-inner">';
+
+  html += '<div class="card-top-info">';
+  html += '<div class="card-plan-badge"><i class="fas fa-crown"></i> ' + bestPlan.planName + '</div>';
+  html += '</div>';
+
+  html += '<div class="prize-layer">';
+  html += '<i class="fas fa-coins prize-icon"></i>';
+  html += '<div class="prize-amount">Rs.' + currentReward + '</div>';
+  html += '<div class="prize-label">You Won!</div>';
+  html += '<i class="fas fa-star prize-decor d1"></i>';
+  html += '<i class="fas fa-gem prize-decor d2"></i>';
+  html += '<i class="fas fa-crown prize-decor d3"></i>';
+  html += '<i class="fas fa-trophy prize-decor d4"></i>';
+  html += '</div>';
+
+  html += '<canvas id="scratchCanvas"></canvas>';
+
+  html += '<div class="cooldown-overlay ' + (isCooldown ? 'show' : '') + '" id="cooldownOverlay">';
+  html += '<div class="co-icon"><i class="fas fa-clock"></i></div>';
+  html += '<div class="co-title">Card Locked</div>';
+  html += '<div class="co-timer" id="cooldownTimer">' + (cooldownTime || '00:00') + '</div>';
+  html += '<div class="co-msg">Ye card 24 ghante baad dobara scratch kar sakte hain.</div>';
+  html += '</div>';
+
+  html += '</div>';
+  html += '</div>';
+
+  el.innerHTML = html;
+
+  setTimeout(function(){
+    initCanvasScratch(isCooldown);
+  }, 150);
+}
+
+/* ============================================================
+   INIT CANVAS SCRATCH
+   ============================================================ */
+function initCanvasScratch(isCooldown){
+  var canvas = document.getElementById('scratchCanvas');
+  var container = document.getElementById('cardContainer');
+  if(!canvas || !container) return;
+
+  requestAnimationFrame(function(){
+    var rect = container.getBoundingClientRect();
+    var width = Math.floor(rect.width);
+    var height = Math.floor(rect.height);
+
+    if(width === 0 || height === 0){
+      setTimeout(function(){ initCanvasScratch(isCooldown); }, 200);
+      return;
+    }
+
+    canvas.width = width;
+    canvas.height = height;
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+
+    var ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.globalCompositeOperation = 'source-over';
+
+    // Silver Gradient
+    var grad = ctx.createLinearGradient(0, 0, width, height);
+    grad.addColorStop(0, '#d1d5db'); // Light gray
+    grad.addColorStop(0.3, '#f3f4f6');
+    grad.addColorStop(0.5, '#9ca3af'); // Mid gray
+    grad.addColorStop(0.7, '#e5e7eb');
+    grad.addColorStop(1, '#6b7280'); // Dark gray
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    // Texture
+    for(var i = 0; i < 3000; i++){
+      var x = Math.random() * width;
+      var y = Math.random() * height;
+      ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.1)';
+      ctx.fillRect(x, y, 2, 2);
+    }
+
+    // Text
+    ctx.fillStyle = 'rgba(255,105,180,0.9)';
+    ctx.font = 'bold 60px Poppins, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('✨', width / 2, height / 2 - 55);
+
+    ctx.fillStyle = 'rgba(45,55,72,0.9)';
+    ctx.font = 'bold 26px Poppins, sans-serif';
+    ctx.fillText('SCRATCH & WIN', width / 2, height / 2 + 5);
+
+    ctx.fillStyle = 'rgba(113,128,150,0.9)';
+    ctx.font = 'bold 13px Poppins, sans-serif';
+    ctx.fillText('FINGER SLIDE TO REVEAL', width / 2, height / 2 + 40);
+
+    ctx.globalCompositeOperation = 'destination-out';
+
+    var isDrawing = false;
+    var lastX = null;
+    var lastY = null;
+    var revealed = false;
+
+    if(isCooldown){
+      return;
+    }
+
+    function getPos(e){
+      var rect = canvas.getBoundingClientRect();
+      var clientX, clientY;
+
+      if(e.touches && e.touches.length > 0){
+        clientX = e.touches[0].clientX;
+        clientY = e.touches[0].clientY;
+      } else if(e.changedTouches && e.changedTouches.length > 0){
+        clientX = e.changedTouches[0].clientX;
+        clientY = e.changedTouches[0].clientY;
+      } else {
+        clientX = e.clientX;
+        clientY = e.clientY;
+      }
+
+      var scaleX = canvas.width / rect.width;
+      var scaleY = canvas.height / rect.height;
+
+      return {
+        x: (clientX - rect.left) * scaleX,
+        y: (clientY - rect.top) * scaleY
+      };
+    }
+
+    function drawDot(x, y, size){
+      ctx.beginPath();
+      ctx.arc(x, y, size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawLine(x1, y1, x2, y2, size){
+      var dist = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+      var steps = Math.max(1, Math.ceil(dist / 3));
+      for(var i = 0; i <= steps; i++){
+        var t = i / steps;
+        var x = x1 + (x2 - x1) * t;
+        var y = y1 + (y2 - y1) * t;
+        drawDot(x, y, size);
+      }
+    }
+
+    function checkScratchPercentage(){
+      if(revealed) return;
+      try{
+        var imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        var pixels = imageData.data;
+        var transparent = 0;
+        var totalSampled = 0;
+
+        for(var i = 3; i < pixels.length; i += 160){
+          totalSampled++;
+          if(pixels[i] === 0) transparent++;
+        }
+
+        var pct = (transparent / totalSampled) * 100;
+        if(pct >= 45){
+          revealCard();
+        }
+      }catch(e){}
+    }
+
+    function startDraw(e){
+      if(revealed) return;
+      e.preventDefault();
+      isDrawing = true;
+      var pos = getPos(e);
+      lastX = pos.x;
+      lastY = pos.y;
+      drawDot(pos.x, pos.y, Math.max(28, canvas.width * 0.06));
+    }
+
+    function moveDraw(e){
+      if(!isDrawing || revealed) return;
+      e.preventDefault();
+      var pos = getPos(e);
+      var brushSize = Math.max(28, canvas.width * 0.06);
+
+      if(lastX !== null && lastY !== null){
+        drawLine(lastX, lastY, pos.x, pos.y, brushSize);
+      } else {
+        drawDot(pos.x, pos.y, brushSize);
+      }
+      lastX = pos.x;
+      lastY = pos.y;
+      checkScratchPercentage();
+    }
+
+    function endDraw(e){
+      if(revealed) return;
+      isDrawing = false;
+      lastX = null;
+      lastY = null;
+      checkScratchPercentage();
+    }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', moveDraw);
+    canvas.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('mouseleave', endDraw);
+
+    canvas.addEventListener('touchstart', startDraw, {passive: false});
+    canvas.addEventListener('touchmove', moveDraw, {passive: false});
+    canvas.addEventListener('touchend', endDraw, {passive: false});
+    canvas.addEventListener('touchcancel', endDraw, {passive: false});
+  });
+}
+
+function revealCard(){
+  var container = document.getElementById('cardContainer');
+  if(!container) return;
+  if(container.classList.contains('revealed')) return;
+
+  container.classList.add('revealed');
+  showSparkles(container);
+
+  setTimeout(function(){
+    claimScratchReward();
+  }, 500);
+}
+
+/* ============================================================
+   CLAIM REWARD & FIREBASE
+   ============================================================ */
+async function claimScratchReward(){
+  if(!selectedPlan || !currentReward) return;
+  if(!currentUser || !userDocId) return;
+
+  try{
+    var now = new Date();
+    var expiry = new Date(now.getTime() + (COOLDOWN_HOURS * 60 * 60 * 1000));
+    var key = selectedPlan.id + '_scratch';
+
+    var newScratchData = Object.assign({}, userScratchData);
+    newScratchData[key] = expiry.toISOString();
+
+    var currentBal = Number(userData.balance) || 0;
+    var newBal = currentBal + currentReward;
+
+    await updateDoc(doc(db, 'users', userDocId), {
+      balance: newBal,
+      scratchData: newScratchData,
+      lastScratchAt: now.toISOString()
+    });
+
+    try{
+      await addDoc(collection(db, 'scratchHistory'), {
+        userEmail: currentUser.email,
+        userDocId: userDocId,
+        investmentId: selectedPlan.id,
+        planName: selectedPlan.planName,
+        amount: currentReward,
+        createdAt: now.toISOString()
+      });
+    }catch(e){}
+
+    userData.balance = newBal;
+    userData.scratchData = newScratchData;
+    userScratchData = newScratchData;
+    totalWon += currentReward;
+
+    if(currentUser){
+      currentUser.balance = newBal;
+      currentUser.scratchData = newScratchData;
+      localStorage.setItem('kingcobra_current', JSON.stringify(currentUser));
+    }
+
+    animateValue(document.getElementById('statWon'), 0, totalWon, 800);
+    document.getElementById('statStatus').innerText = 'LOCKED';
+
+    document.getElementById('winAmount').innerText = 'Rs. ' + fmt(currentReward);
+    document.getElementById('winPlanName').innerText = selectedPlan.planName + ' • PLAN #' + (PLAN_NUMBERS[selectedPlan.planName] || '00');
+    document.getElementById('winModal').classList.add('show');
+    showConfetti();
+    showToast('🎉 Rs.' + fmt(currentReward) + ' added!', 'success');
+
+    setTimeout(function(){
+      renderScratchCard();
+    }, 2000);
+
+  }catch(err){
+    console.error('Claim error:', err);
+    showToast('❌ Failed to claim', 'error');
+  }
+}
+
+window.closeWinModal = function(){
+  document.getElementById('winModal').classList.remove('show');
+  renderScratchCard();
+};
+
+/* ============================================================
+   LOAD DATA & INIT
+   ============================================================ */
+function loadUserPlans(){
+  var investQ = query(
+    collection(db, 'investments'),
+    where('userEmail', '==', currentUser.email)
+  );
+
+  onSnapshot(investQ, function(snap){
+    userPlans = [];
+    snap.forEach(function(d){
+      var inv = d.data();
+      inv.id = d.id;
+      if(inv.status === 'active' || inv.status === 'completed' || !inv.status){
+        userPlans.push(inv);
+      }
+    });
+    renderScratchCard();
+  }, function(err){
+    console.log('Plans error:', err);
+  });
+}
+
+function loadScratchHistory(){
+  var q = query(collection(db, 'scratchHistory'), where('userEmail', '==', currentUser.email));
+  onSnapshot(q, function(snap){
+    var total = 0;
+    snap.forEach(function(d){
+      total += Number(d.data().amount) || 0;
+    });
+    totalWon = total;
+    animateValue(document.getElementById('statWon'), 0, totalWon, 1000);
+  }, function(err){
+    console.log('History error:', err);
+  });
+}
+
+function startCooldownTimer(){
+  setInterval(function(){
+    var timerEl = document.getElementById('cooldownTimer');
+    if(!timerEl || !selectedPlan) return;
+
+    var key = selectedPlan.id + '_scratch';
+    var expiry = userScratchData[key];
+    if(!expiry) return;
+
+    var timeLeft = formatTimeRemaining(expiry);
+    if(timeLeft){
+      timerEl.innerText = timeLeft;
+    } else {
+      renderScratchCard();
+    }
+  }, 1000);
+}
+
+async function findUserDocument(email){
+  var cleanEmail = (email || '').toLowerCase().trim();
+  if(!cleanEmail) throw new Error('Email empty');
+
+  try{
+    var q = query(collection(db, 'users'), where('email', '==', cleanEmail));
+    var snap1 = await getDocs(q);
+    if(!snap1.empty){
+      var d1 = snap1.docs[0];
+      return { id: d1.id, data: d1.data() };
+    }
+  }catch(e){}
+
+  try{
+    var allSnap = await getDocs(collection(db, 'users'));
+    var found = null;
+    allSnap.forEach(function(d){
+      var u = d.data();
+      if(u.email && u.email.toLowerCase().trim() === cleanEmail){
+        found = { id: d.id, data: u };
+      }
+    });
+    if(found) return found;
+  }catch(e){}
+
+  throw new Error('User data nahi mila!');
+}
+
+function showBlockedScreen(){
+  document.body.innerHTML = '<div style="position:fixed;top:0;left:0;width:100%;height:100%;background:#f0f3f8;z-index:9999999;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px;text-align:center;font-family:Poppins,sans-serif;">' +
+    '<div style="width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,#e74c3c,#c0392b);display:flex;justify-content:center;align-items:center;font-size:70px;color:#fff;margin-bottom:35px;box-shadow:0 10px 30px rgba(231,76,60,0.4);">' +
+    '<i class="fas fa-ban"></i></div>' +
+    '<h1 style="font-size:28px;font-weight:800;color:#e74c3c;letter-spacing:3px;">ACCOUNT BLOCKED</h1>' +
+    '</div>';
+}
+
+window.addEventListener('load', async function(){
+  var cur = localStorage.getItem('kingcobra_current');
+  if(!cur){ window.location.href = 'index.html'; return; }
+
+  try{ currentUser = JSON.parse(cur); }catch(e){ window.location.href = 'index.html'; return; }
+  if(!currentUser.email){ window.location.href = 'index.html'; return; }
+
+  try{
+    var result = await findUserDocument(currentUser.email);
+    userDocId = result.id;
+    userData = result.data;
+
+    if(userData.scratchData){
+      userScratchData = userData.scratchData;
+    }
+
+    onSnapshot(doc(db, 'users', userDocId), function(snap){
+      if(!snap.exists()) return;
+      var u = snap.data();
+      userData = u;
+
+      if(u.blocked === true){
+        showBlockedScreen();
+        return;
+      }
+
+      if(u.scratchData){
+        userScratchData = u.scratchData;
+      }
+
+      currentUser = Object.assign({}, currentUser, u);
+      localStorage.setItem('kingcobra_current', JSON.stringify(currentUser));
+    });
+
+    loadUserPlans();
+    loadScratchHistory();
+    startCooldownTimer();
+
+  }catch(err){
+    console.error('Init error:', err);
+    showToast('Error: ' + err.message, 'error');
+  }
+});
+
+console.log('Scratch Page Loaded — Plan 6 Start Applied');
+</script>
+
+<!-- PWA SCRIPT -->
+<script src="install-pwa.js"></script>
+
+</body>
+</html>

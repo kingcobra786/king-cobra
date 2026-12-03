@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>King Cobra - Team</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+html, body { overscroll-behavior-y: none; }
+body { background: linear-gradient(rgba(230, 233, 239, 0.85), rgba(230, 233, 239, 0.95)), url('https://i.postimg.cc/wjMhFW5P/file-00000000ac7c8208af9529fec9dbbcf8.png') no-repeat center center fixed !important; background-size: cover !important; color: #2d3748; padding: 15px; padding-bottom: 100px; min-height: 100vh; }
+
+/* HEADER */
+.header { display: flex; justify-content: space-between; align-items: center; background: #f0f3f8; padding: 15px 20px; border-radius: 20px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); margin-bottom: 20px; }
+.header-left { display: flex; align-items: center; gap: 15px; }
+.back-icon { width: 40px; height: 40px; border-radius: 12px; background: #f0f3f8; display: flex; justify-content: center; align-items: center; color: #6c5ce7; font-size: 18px; cursor: pointer; box-shadow: 3px 3px 6px rgba(166, 175, 195, 0.3), -3px -3px 6px rgba(255, 255, 255, 0.9); }
+.page-title h3 { font-size: 16px; font-weight: 800; color: #2d3748; text-transform: uppercase; letter-spacing: 1px; }
+.page-title p { font-size: 10px; color: #718096; }
+.profile-icon { width: 42px; height: 42px; border-radius: 50%; background: url('https://i.postimg.cc/qRd9z2w2/1789816528795.jpg') center/cover no-repeat; border: 2px solid #fff; box-shadow: 0 4px 8px rgba(0,0,0,0.1); cursor: pointer; }
+
+/* HERO BANNER */
+.hero-banner { background: linear-gradient(135deg, rgba(42,26,0,0.05), rgba(26,13,0,0.15)), url('https://i.postimg.cc/gkS5WC6q/1789821267359.jpg') center/cover no-repeat; border: 2px solid #fff; border-radius: 20px; padding: 20px; margin-bottom: 20px; min-height: 120px; display: flex; flex-direction: column; justify-content: center; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); position: relative; overflow: hidden; }
+.hero-content h1 { font-size: 20px; color: #fff; font-weight: 800; margin-bottom: 5px; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
+.hero-content h1 span { color: #FFD700; }
+.hero-content p { font-size: 12px; color: #eee; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+
+/* REFERRAL SHARE */
+.referral-share { background: #f0f3f8; border-radius: 20px; padding: 18px; margin-bottom: 20px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); }
+.referral-share h4 { font-size: 12px; color: #4a5568; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.ref-link-row { display: flex; gap: 10px; align-items: center; background: #f0f3f8; border-radius: 12px; padding: 10px 15px; margin-bottom: 12px; box-shadow: inset 3px 3px 6px rgba(166, 175, 195, 0.4), inset -3px -3px 6px rgba(255, 255, 255, 0.9); }
+.ref-link-row small { flex: 1; font-size: 10px; color: #6c5ce7; font-weight: 700; word-break: break-all; line-height: 1.4; }
+.ref-link-row button { background: linear-gradient(135deg, #6c5ce7, #a29bfe); border: none; padding: 8px 12px; border-radius: 8px; color: #fff; cursor: pointer; }
+
+/* Share Buttons Extended */
+.share-btns-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.share-btn-team { flex: 1; min-width: 45%; padding: 11px 8px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; border: none; display: flex; justify-content: center; align-items: center; gap: 8px; color: #fff; background: #25D366; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); }
+.share-btn-team:active { transform: scale(0.98); }
+.btn-telegram { background: #229ED9; box-shadow: 0 4px 10px rgba(34,158,217,0.3); }
+.btn-instagram { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); box-shadow: 0 4px 10px rgba(220,39,67,0.3); }
+.btn-facebook { background: #1877F2; box-shadow: 0 4px 10px rgba(24,119,242,0.3); }
+
+/* Referral Preview Image */
+.ref-preview { display: flex; align-items: center; gap: 12px; background: #f0f3f8; border-radius: 14px; padding: 10px; margin-bottom: 12px; box-shadow: inset 3px 3px 6px rgba(166,175,195,0.4), inset -3px -3px 6px rgba(255,255,255,0.9); }
+.ref-preview img { width: 60px; height: 60px; border-radius: 10px; object-fit: cover; flex-shrink: 0; border: 2px solid #fff; box-shadow: 0 3px 8px rgba(0,0,0,0.15); }
+.ref-preview .rp-text h5 { font-size: 12px; color: #2d3748; font-weight: 800; margin-bottom: 2px; }
+.ref-preview .rp-text p { font-size: 10px; color: #718096; line-height: 1.3; }
+.ref-preview .rp-text span { color: #6c5ce7; font-weight: 800; }
+
+/* SUMMARY GRID */
+.summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.summary-card { background: #f0f3f8; border-radius: 16px; padding: 15px; display: flex; align-items: center; gap: 10px; box-shadow: 4px 4px 8px rgba(166, 175, 195, 0.3), -4px -4px 8px rgba(255, 255, 255, 0.9); }
+.summary-card .sc-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 18px; background: #fff; color: #6c5ce7; flex-shrink: 0; }
+.summary-card p { font-size: 10px; color: #718096; font-weight: 600; }
+.summary-card h3 { font-size: 16px; color: #2d3748; font-weight: 800; }
+
+/* TABS */
+.team-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+.team-tab { flex: 1; padding: 12px 5px; border-radius: 12px; text-align: center; font-size: 12px; font-weight: 700; cursor: pointer; color: #718096; background: #f0f3f8; box-shadow: 4px 4px 8px rgba(166, 175, 195, 0.3), -4px -4px 8px rgba(255, 255, 255, 0.9); transition: 0.3s; }
+.team-tab.active { background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: #fff; box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4); transform: scale(1.02); }
+
+/* TEAM MEMBER LIST */
+.team-member { background: #f0f3f8; border-radius: 16px; padding: 15px; margin-bottom: 12px; display: flex; align-items: center; gap: 12px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); }
+.tm-avatar { width: 45px; height: 45px; border-radius: 50%; background: linear-gradient(135deg, #6c5ce7, #a29bfe); display: flex; justify-content: center; align-items: center; color: #fff; font-weight: 800; font-size: 18px; flex-shrink: 0; }
+.tm-info { flex: 1; min-width: 0; }
+.tm-info h4 { font-size: 14px; color: #2d3748; font-weight: 700; margin-bottom: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-info p { font-size: 11px; color: #718096; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-info .tm-plan { display: inline-block; margin-top: 4px; font-size: 9px; color: #2ecc71; font-weight: 700; background: rgba(46, 204, 113, 0.1); padding: 2px 6px; border-radius: 4px; }
+.tm-badge { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+.tm-level-badge { font-size: 9px; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: #e2e8f0; color: #4a5568; }
+.tm-status { font-size: 9px; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
+.tm-status.active { background: rgba(46, 204, 113, 0.15); color: #2ecc71; }
+.tm-status.none { background: rgba(243, 156, 18, 0.15); color: #f39c12; }
+
+/* BONUS ITEMS */
+.bonus-item { background: #f0f3f8; border-radius: 16px; padding: 15px; margin-bottom: 12px; display: flex; align-items: center; gap: 12px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); }
+.bonus-avatar { width: 45px; height: 45px; border-radius: 50%; background: linear-gradient(135deg, #f39c12, #e67e22); display: flex; justify-content: center; align-items: center; color: #fff; font-weight: 800; font-size: 18px; flex-shrink: 0; }
+.bonus-content { flex: 1; }
+.bonus-content h4 { font-size: 14px; color: #2d3748; font-weight: 700; }
+.bonus-content p { font-size: 11px; color: #718096; }
+.bonus-amount h5 { font-size: 15px; color: #2ecc71; font-weight: 800; }
+
+/* EMPTY & LOADING */
+.empty-team { text-align: center; padding: 40px 20px; background: #f0f3f8; border-radius: 20px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); }
+.empty-team i { font-size: 50px; color: #a0aec0; margin-bottom: 15px; display: block; }
+.empty-team h3 { font-size: 16px; color: #2d3748; font-weight: 800; margin-bottom: 5px; }
+.empty-team p { font-size: 12px; color: #718096; margin-bottom: 15px; }
+.empty-team button { background: linear-gradient(135deg, #6c5ce7, #a29bfe); border: none; padding: 12px 25px; border-radius: 12px; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4); }
+
+.loading-box { text-align: center; padding: 40px; }
+.loading-spinner { width: 40px; height: 40px; border: 4px solid #e2e8f0; border-top-color: #6c5ce7; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 15px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* BOTTOM NAV */
+.bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #f0f3f8; border-top-left-radius: 25px; border-top-right-radius: 25px; display: flex; justify-content: space-around; align-items: center; padding: 12px 8px 14px 8px; z-index: 99999; box-shadow: 0 -5px 20px rgba(166, 175, 195, 0.3); }
+.nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; color: #a0aec0; font-size: 9px; font-weight: 600; cursor: pointer; gap: 4px; flex: 1; min-height: 50px; transition: 0.3s; }
+.nav-item i { font-size: 20px; margin-bottom: 2px; }
+.nav-item.active { color: #6c5ce7; }
+.nav-center { position: relative; top: -28px; width: 68px; height: 68px; min-width: 68px; border-radius: 50%; background: url('https://i.postimg.cc/qRd9z2w2/1789816528795.jpg') center/cover no-repeat; border: 4px solid #f0f3f8; cursor: pointer; z-index: 101; box-shadow: 0 8px 15px rgba(108, 92, 231, 0.4); }
+
+/* TOAST */
+.toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(150px); background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: #fff; padding: 14px 26px; border-radius: 50px; font-weight: 700; font-size: 13px; z-index: 999999; transition: all 0.35s; opacity: 0; pointer-events: none; max-width: 90%; text-align: center; box-shadow: 0 10px 20px rgba(108, 92, 231, 0.3); }
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+
+    <div id="toast" class="toast">Action!</div>
+
+    <div class="header">
+        <div class="header-left">
+            <div class="back-icon" onclick="window.location.href='dashboard.html'"><i class="fas fa-arrow-left"></i></div>
+            <div class="page-title">
+                <h3>My Team</h3>
+                <p>Track your referrals</p>
+            </div>
+        </div>
+        <div class="profile-icon" onclick="window.location.href='profile.html'"></div>
+    </div>
+
+    <div class="hero-banner">
+        <div class="hero-content">
+            <h1>YOUR <span>TEAM</span></h1>
+            <p>Invite friends and earn big bonuses!</p>
+        </div>
+    </div>
+
+    <div class="referral-share">
+        <h4><i class="fas fa-share-alt"></i> SHARE YOUR LINK</h4>
+
+        <!-- Preview Image (Left side small thumbnail) -->
+        <div class="ref-preview">
+            <img src="https://i.postimg.cc/xdgXFkyW/file-00000000f9a08208927afa2c6efb1057.png" alt="King Cobra">
+            <div class="rp-text">
+                <h5>🐍 Join King Cobra</h5>
+                <p>Best Plans & Daily High Returns!<br>Tap <span>Share</span> to invite friends.</p>
+            </div>
+        </div>
+
+        <!-- Copy Link Row -->
+        <div class="ref-link-row">
+            <small id="refLinkText">Loading...</small>
+            <button onclick="copyRefLink()"><i class="fas fa-copy"></i></button>
+        </div>
+
+        <!-- Share Buttons -->
+        <div class="share-btns-row">
+            <button class="share-btn-team" onclick="shareWhatsApp()">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </button>
+            <button class="share-btn-team btn-telegram" onclick="shareTelegram()">
+                <i class="fab fa-telegram"></i> Telegram
+            </button>
+            <button class="share-btn-team btn-instagram" onclick="shareInstagram()">
+                <i class="fab fa-instagram"></i> Instagram
+            </button>
+            <button class="share-btn-team btn-facebook" onclick="shareFacebook()">
+                <i class="fab fa-facebook"></i> Facebook
+            </button>
+        </div>
+    </div>
+
+    <div class="summary-grid">
+        <div class="summary-card">
+            <div class="sc-icon"><i class="fas fa-users"></i></div>
+            <div><p>TOTAL TEAM</p><h3 id="sumTotal">0</h3></div>
+        </div>
+        <div class="summary-card">
+            <div class="sc-icon"><i class="fas fa-user-check"></i></div>
+            <div><p>LEVEL 1</p><h3 id="sumLevel1">0</h3></div>
+        </div>
+        <div class="summary-card">
+            <div class="sc-icon"><i class="fas fa-user-friends"></i></div>
+            <div><p>LEVEL 2</p><h3 id="sumLevel2">0</h3></div>
+        </div>
+        <div class="summary-card">
+            <div class="sc-icon"><i class="fas fa-coins"></i></div>
+            <div><p>TOTAL BONUS</p><h3 id="sumBonus">Rs.0</h3></div>
+        </div>
+    </div>
+
+    <div class="team-tabs">
+        <div class="team-tab active" id="tabLevel1" onclick="switchTeamTab('level1')">Level 1</div>
+        <div class="team-tab" id="tabLevel2" onclick="switchTeamTab('level2')">Level 2</div>
+        <div class="team-tab" id="tabBonus" onclick="switchTeamTab('bonus')">Bonus</div>
+    </div>
+
+    <div id="teamList">
+        <div class="loading-box"><div class="loading-spinner"></div><p>Loading Team...</p></div>
+    </div>
+
+    <div id="bonusList" style="display:none;">
+        <div id="bonusHistoryBox">
+            <div class="loading-box"><div class="loading-spinner"></div><p>Loading Bonus...</p></div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="window.location.href='dashboard.html'"><i class="fas fa-home"></i><p>Home</p></div>
+        <div class="nav-item" onclick="window.location.href='invest.html'"><i class="fas fa-chart-line"></i><p>Invest</p></div>
+        <div class="nav-center" onclick="window.location.href='dashboard.html'"></div>
+        <div class="nav-item active" onclick="window.location.href='team.html'"><i class="fas fa-users"></i><p>Team</p></div>
+        <div class="nav-item" onclick="window.location.href='profile.html'"><i class="fas fa-user"></i><p>Profile</p></div>
+    </div><script type="module">
+    import { db, doc, collection, query, where, onSnapshot, getDocs, getDoc, auth } from './firebase-config.js';
+
+    var currentUser = null;
+    var teamLevel1 = [];
+    var teamLevel2 = [];
+    var bonusHistory = [];
+    var currentTab = 'level1';
+
+    function showToast(msg) {
+        var t = document.getElementById('toast');
+        t.innerText = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    // 🔗 Full referral link
+    function getFullRefLink() {
+        if(!currentUser || !currentUser.email) return '';
+        var myEmail = currentUser.email.trim().toLowerCase();
+        var baseUrl = window.location.origin; 
+        return baseUrl + '/index.html?ref=' + encodeURIComponent(myEmail);
+    }
+
+    // 💬 Professional Share Message (No fake bonus)
+    function getShareMessage() {
+        var link = getFullRefLink();
+        return "🚀 *King Cobra Premium Invite!* 🚀\n\n" +
+               "💰 *Best Investment Plans & Daily High Returns!*\n\n" +
+               "📈 Apna account banayein aur aaj hi profitable investment shuru karein.\n" +
+               "⚡ Fast withdrawal aur 100% secure platform.\n\n" +
+               "👇 *Jaldi karein, link par click karein:*\n" +
+               link;
+    }
+
+    // 📋 Copy Link
+    window.copyRefLink = function() {
+        var link = getFullRefLink();
+        if(!link) return showToast('⏳ Please wait...');
+        
+        if(navigator.clipboard) {
+            navigator.clipboard.writeText(link);
+            showToast('✅ Referral Link Copied!');
+        } else {
+            var textarea = document.createElement('textarea');
+            textarea.value = link;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('✅ Referral Link Copied!');
+        }
+    };
+    
+    // 🟢 WhatsApp Share
+    window.shareWhatsApp = function() {
+        if(!getFullRefLink()) return showToast('⏳ Please wait...');
+        window.open('https://wa.me/?text=' + encodeURIComponent(getShareMessage()), '_blank');
+    };
+
+    // 🔵 Telegram Share
+    window.shareTelegram = function() {
+        if(!getFullRefLink()) return showToast('⏳ Please wait...');
+        var link = getFullRefLink();
+        window.open('https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(getShareMessage()), '_blank');
+    };
+
+    // 🟣 Instagram Share (Copies text & opens app)
+    window.shareInstagram = function() {
+        var link = getFullRefLink();
+        if(!link) return showToast('⏳ Please wait...');
+        
+        var msg = getShareMessage();
+        if(navigator.clipboard) {
+            navigator.clipboard.writeText(msg);
+        } else {
+            var ta = document.createElement('textarea');
+            ta.value = msg;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+        }
+        showToast('✅ Link Copied! Instagram par paste karein');
+        
+        setTimeout(function() {
+            window.location.href = 'instagram://app';
+            setTimeout(function() {
+                window.location.href = 'https://www.instagram.com/';
+            }, 1500);
+        }, 600);
+    };
+
+    // 🔷 Facebook Share
+    window.shareFacebook = function() {
+        if(!getFullRefLink()) return showToast('⏳ Please wait...');
+        var link = getFullRefLink();
+        window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link), '_blank');
+    };
+
+    // Tabs Switcher
+    window.switchTeamTab = function(tab) {
+        currentTab = tab;
+        document.getElementById('tabLevel1').classList.toggle('active', tab === 'level1');
+        document.getElementById('tabLevel2').classList.toggle('active', tab === 'level2');
+        document.getElementById('tabBonus').classList.toggle('active', tab === 'bonus');
+
+        if(tab === 'bonus') {
+            document.getElementById('teamList').style.display = 'none';
+            document.getElementById('bonusList').style.display = 'block';
+            renderBonusList();
+        } else {
+            document.getElementById('teamList').style.display = 'block';
+            document.getElementById('bonusList').style.display = 'none';
+            renderTeamList(tab);
+        }
+    };
+
+    // Render Team List
+    function renderTeamList(level) {
+        var el = document.getElementById('teamList');
+        var list = level === 'level1' ? teamLevel1 : teamLevel2;
+
+        if(list.length === 0) {
+            el.innerHTML = '<div class="empty-team"><i class="fas fa-users"></i><h3>No Team Members</h3><p>Invite friends to build your team.</p></div>';
+            return;
+        }
+
+        var html = '';
+        list.forEach(function(m) {
+            var initial = (m.name || 'U').charAt(0).toUpperCase();
+            var statusClass = m.hasDeposit ? 'active' : 'none';
+            var statusText = m.hasDeposit ? 'ACTIVE' : 'PENDING';
+
+            html += '<div class="team-member">';
+            html += '<div class="tm-avatar">' + initial + '</div>';
+            html += '<div class="tm-info">';
+            html += '<h4>' + (m.name || 'User') + '</h4>';
+            html += '<p>' + (m.email || 'N/A') + '</p>';
+            if(m.planName) html += '<span class="tm-plan">' + m.planName + '</span>';
+            html += '</div>';
+            html += '<div class="tm-badge">';
+            html += '<span class="tm-level-badge">' + (level === 'level1' ? 'L1' : 'L2') + '</span>';
+            html += '<span class="tm-status ' + statusClass + '">' + statusText + '</span>';
+            html += '</div>';
+            html += '</div>';
+        });
+        el.innerHTML = html;
+    }
+
+    // Render Bonus List
+    function renderBonusList() {
+        var el = document.getElementById('bonusHistoryBox');
+        if(bonusHistory.length === 0) {
+            el.innerHTML = '<div class="empty-team"><i class="fas fa-gift"></i><h3>No Bonus Yet</h3><p>Invite friends to earn bonuses.</p></div>';
+            return;
+        }
+
+        var html = '';
+        var sortedBonus = bonusHistory.slice().sort((a,b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+        
+        sortedBonus.forEach(function(h) {
+            var initial = (h.fromUserName || 'U').charAt(0).toUpperCase();
+            html += '<div class="bonus-item">';
+            html += '<div class="bonus-avatar">' + initial + '</div>';
+            html += '<div class="bonus-content">';
+            html += '<h4>' + (h.fromUserName || 'User') + '</h4>';
+            html += '<p>' + (h.planName || 'Plan') + ' • Level ' + (h.level || 1) + '</p>';
+            html += '</div>';
+            html += '<div class="bonus-amount"><h5>+Rs.' + (h.amount || 0) + '</h5></div>';
+            html += '</div>';
+        });
+        el.innerHTML = html;
+    }
+
+    // Load Team Data from Firebase
+    function loadTeamData() {
+        var myEmail = (currentUser.email || '').toLowerCase().trim();
+
+        onSnapshot(collection(db, 'users'), function(usersSnap) {
+            var allUsers = {};
+            usersSnap.forEach(function(d) {
+                var u = d.data();
+                if(u.email) allUsers[u.email.toLowerCase().trim()] = u;
+            });
+
+            onSnapshot(collection(db, 'investments'), function(investSnap) {
+                var userHasDeposit = {};
+                var userPlanName = {};
+
+                investSnap.forEach(function(invDoc) {
+                    var inv = invDoc.data();
+                    var invEmail = (inv.userEmail || '').toLowerCase().trim();
+                    if(inv.status === 'active' || inv.status === 'completed') {
+                        userHasDeposit[invEmail] = true;
+                        userPlanName[invEmail] = inv.planName || '';
+                    }
+                });
+
+                var level1 = [], level2 = [], level1Emails = {};
+
+                Object.values(allUsers).forEach(function(u) {
+                    var refBy = (u.referredBy || '').toLowerCase().trim();
+                    var uEmail = (u.email || '').toLowerCase().trim();
+                    if(refBy === myEmail && uEmail !== myEmail) {
+                        level1.push({
+                            name: u.name || u.username || 'User',
+                            email: u.email || '',
+                            hasDeposit: !!userHasDeposit[uEmail],
+                            planName: userPlanName[uEmail] || ''
+                        });
+                        level1Emails[uEmail] = true;
+                    }
+                });
+
+                Object.values(allUsers).forEach(function(u) {
+                    var refBy = (u.referredBy || '').toLowerCase().trim();
+                    var uEmail = (u.email || '').toLowerCase().trim();
+                    if(level1Emails[refBy] && !level1Emails[uEmail] && uEmail !== myEmail) {
+                        level2.push({
+                            name: u.name || u.username || 'User',
+                            email: u.email || '',
+                            hasDeposit: !!userHasDeposit[uEmail],
+                            planName: userPlanName[uEmail] || ''
+                        });
+                    }
+                });
+
+                teamLevel1 = level1;
+                teamLevel2 = level2;
+
+                document.getElementById('sumTotal').innerText = (level1.length + level2.length);
+                document.getElementById('sumLevel1').innerText = level1.length;
+                document.getElementById('sumLevel2').innerText = level2.length;
+
+                if(currentTab === 'level1') renderTeamList('level1');
+                else if(currentTab === 'level2') renderTeamList('level2');
+                else renderBonusList();
+
+                loadBonusHistory();
+            });
+        });
+    }
+
+    // Load Bonus History
+    function loadBonusHistory() {
+        if(!currentUser || !currentUser.email) return;
+        var myEmail = currentUser.email.toLowerCase().trim();
+
+        var bonusQuery = query(
+            collection(db, 'referral_bonuses'),
+            where('toUserEmail', '==', myEmail)
+        );
+
+        onSnapshot(bonusQuery, function(snap) {
+            bonusHistory = [];
+            var totalBonus = 0;
+            snap.forEach(function(d) {
+                var b = d.data();
+                bonusHistory.push(b);
+                totalBonus += (b.amount || 0);
+            });
+            document.getElementById('sumBonus').innerText = 'Rs.' + totalBonus;
+            if(currentTab === 'bonus') renderBonusList();
+        }, function(err) {
+            console.log('Bonus load skipped:', err.message);
+        });
+    }
+
+    // Init Page
+    function initPage() {
+        if(auth && auth.onAuthStateChanged) {
+            auth.onAuthStateChanged(function(user) {
+                if(user) {
+                    currentUser = user;
+                    document.getElementById('refLinkText').innerText = getFullRefLink();
+                    loadTeamData();
+                } else {
+                    var storedEmail = localStorage.getItem('userEmail');
+                    if(storedEmail) {
+                        currentUser = { email: storedEmail };
+                        document.getElementById('refLinkText').innerText = getFullRefLink();
+                        loadTeamData();
+                    } else {
+                        window.location.href = 'login.html';
+                    }
+                }
+            });
+        } else {
+            var storedEmail = localStorage.getItem('userEmail');
+            if(storedEmail) {
+                currentUser = { email: storedEmail };
+                document.getElementById('refLinkText').innerText = getFullRefLink();
+                loadTeamData();
+            }
+        }
+    }
+
+    initPage();
+</script>

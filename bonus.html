@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Bonus - King Cobra</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6c5ce7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="King Cobra">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+html, body { overscroll-behavior-y: none; }
+body { background: linear-gradient(rgba(230, 233, 239, 0.85), rgba(230, 233, 239, 0.95)), url('https://i.postimg.cc/wjMhFW5P/file-00000000ac7c8208af9529fec9dbbcf8.png') no-repeat center center fixed !important; background-size: cover !important; color: #2d3748; padding: 15px; padding-bottom: 110px; min-height: 100vh; }
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* HEADER */
+.header { display: flex; justify-content: space-between; align-items: center; background: #f0f3f8; padding: 15px 20px; border-radius: 20px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); margin-bottom: 20px; }
+.header-left { display: flex; align-items: center; gap: 12px; }
+.back-icon { width: 40px; height: 40px; border-radius: 12px; background: #f0f3f8; display: flex; justify-content: center; align-items: center; color: #6c5ce7; font-size: 18px; cursor: pointer; box-shadow: 3px 3px 6px rgba(166, 175, 195, 0.3), -3px -3px 6px rgba(255, 255, 255, 0.9); }
+.back-icon:active { box-shadow: inset 3px 3px 6px rgba(166, 175, 195, 0.3), inset -3px -3px 6px rgba(255, 255, 255, 0.9); }
+.page-title h3 { font-size: 16px; font-weight: 800; color: #2d3748; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
+.page-title p { font-size: 10px; color: #718096; }
+.profile-icon { width: 40px; height: 40px; border-radius: 50%; background: url('https://i.postimg.cc/qRd9z2w2/1789816528795.jpg') center/cover no-repeat; border: 2px solid #6c5ce7; cursor: pointer; }
+
+/* TOTAL BALANCE CARD (Top) */
+.total-balance-card { background: linear-gradient(135deg, rgba(20,10,30,0.4), rgba(15,5,25,0.6)), url('https://i.postimg.cc/63ngHVJg/1789820854635.jpg') center/cover no-repeat; border: 2px solid #FFA500; border-radius: 24px; padding: 20px; margin-bottom: 20px; box-shadow: 0 10px 25px rgba(255,165,0,0.3); color: #fff; position: relative; overflow: hidden; }
+.balance-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; position: relative; z-index: 2; }
+.balance-label { font-size: 11px; color: #FFA500; letter-spacing: 2px; font-weight: 700; margin-bottom: 5px; }
+.balance-amount { font-size: 32px; font-weight: 800; color: #FFD700; text-shadow: 0 0 20px rgba(255,215,0,0.6); }
+.balance-icon { width: 50px; height: 50px; border-radius: 15px; background: linear-gradient(135deg, #FFA500, #FF6B00); display: flex; justify-content: center; align-items: center; font-size: 24px; color: #000; box-shadow: 0 0 20px rgba(255,165,0,0.6); }
+.balance-status { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; position: relative; z-index: 2; }
+.status-dot { width: 8px; height: 8px; background: #2ecc71; border-radius: 50%; box-shadow: 0 0 10px #2ecc71; }
+
+/* STATS GRID */
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+.stat-card { background: #f0f3f8; border-radius: 18px; padding: 15px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; animation: fadeInUp 0.4s ease-out both; }
+.stat-icon { width: 45px; height: 45px; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 18px; margin-bottom: 8px; }
+.stat-label { font-size: 10px; color: #718096; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; font-weight: 700; }
+.stat-value { font-size: 18px; color: #2d3748; font-weight: 800; }
+.stat-sub { font-size: 9px; color: #a0aec0; margin-top: 3px; }
+
+.stat-card:nth-child(1) .stat-icon { color: #FFD700; background: rgba(255, 215, 0, 0.15); }
+.stat-card:nth-child(2) .stat-icon { color: #2ecc71; background: rgba(46, 204, 113, 0.15); }
+.stat-card:nth-child(3) .stat-icon { color: #6c5ce7; background: rgba(108, 92, 231, 0.15); }
+.stat-card:nth-child(4) .stat-icon { color: #e74c3c; background: rgba(231, 76, 60, 0.15); }
+
+/* SECTION TITLE */
+.section-title { text-align: center; font-size: 13px; font-weight: 800; color: #6c5ce7; letter-spacing: 2px; margin: 25px 0 15px 0; text-transform: uppercase; }
+
+/* LEVELS */
+.levels-container { display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px; }
+.level-card { background: #f0f3f8; border-radius: 20px; padding: 20px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); position: relative; border: 2px solid transparent; }
+.level-card.completed { border-color: #2ecc71; }
+.level-card.claimed { opacity: 0.7; }
+
+.level-header { display: flex; align-items: center; gap: 14px; margin-bottom: 15px; }
+.level-badge { width: 55px; height: 55px; border-radius: 15px; display: flex; justify-content: center; align-items: center; font-size: 24px; flex-shrink: 0; color: #fff; }
+.level-card.bronze .level-badge { background: linear-gradient(135deg, #cd7f32, #8b4513); }
+.level-card.silver .level-badge { background: linear-gradient(135deg, #bdc3c7, #95a5a6); }
+.level-card.gold-lvl .level-badge { background: linear-gradient(135deg, #f1c40f, #f39c12); }
+.level-card.platinum .level-badge { background: linear-gradient(135deg, #bdc3c7, #ecf0f1); color: #333; }
+.level-card.diamond .level-badge { background: linear-gradient(135deg, #00cec9, #0984e3); }
+
+.level-info { flex: 1; }
+.level-name { font-size: 15px; font-weight: 800; color: #2d3748; margin-bottom: 4px; }
+.level-req { font-size: 11px; color: #718096; }
+
+.reward-badge { position: absolute; top: 20px; right: 20px; background: rgba(255, 215, 0, 0.15); color: #d4af37; font-weight: 800; font-size: 12px; padding: 5px 10px; border-radius: 8px; }
+.reward-badge.claimed-badge { background: rgba(46, 204, 113, 0.15); color: #2ecc71; }
+
+.level-progress-wrap { margin-bottom: 15px; }
+.level-progress-head { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 11px; font-weight: 700; color: #718096; }
+.level-progress-value { color: #2d3748; font-weight: 800; }
+.level-progress-track { width: 100%; height: 10px; background: rgba(166, 175, 195, 0.3); border-radius: 10px; overflow: hidden; box-shadow: inset 2px 2px 4px rgba(166, 175, 195, 0.4); }
+.level-progress-fill { height: 100%; background: linear-gradient(90deg, #6c5ce7, #a29bfe); border-radius: 10px; transition: width 0.8s ease; }
+.level-card.completed .level-progress-fill { background: linear-gradient(90deg, #2ecc71, #27ae60); }
+
+.claim-btn { width: 100%; background: linear-gradient(135deg, #FFA500, #FF6B00); border: none; padding: 14px; border-radius: 12px; color: #fff; font-weight: 800; font-size: 13px; letter-spacing: 1px; cursor: pointer; box-shadow: 0 6px 15px rgba(255, 165, 0, 0.4); display: flex; justify-content: center; align-items: center; gap: 8px; }
+.claim-btn:active { transform: scale(0.96); }
+.claimed-label { text-align: center; padding: 12px; background: rgba(46, 204, 113, 0.1); border: 1.5px solid rgba(46, 204, 113, 0.4); border-radius: 12px; color: #2ecc71; font-weight: 800; font-size: 12px; }
+.locked-info { text-align: center; padding: 12px; background: rgba(166, 175, 195, 0.1); border: 1.5px dashed rgba(166, 175, 195, 0.5); border-radius: 12px; color: #718096; font-size: 11px; font-weight: 600; }
+
+/* HISTORY */
+.history-list { display: flex; flex-direction: column; gap: 10px; }
+.history-item { background: #f0f3f8; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; box-shadow: 4px 4px 8px rgba(166, 175, 195, 0.3), -4px -4px 8px rgba(255, 255, 255, 0.9); }
+.history-avatar { width: 45px; height: 45px; border-radius: 50%; background: linear-gradient(135deg, #6c5ce7, #a29bfe); display: flex; justify-content: center; align-items: center; color: #fff; font-weight: 900; font-size: 16px; flex-shrink: 0; }
+.history-item.claimed-item .history-avatar { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+.history-content { flex: 1; min-width: 0; }
+.history-content h4 { font-size: 13px; color: #2d3748; font-weight: 800; margin-bottom: 3px; }
+.history-content .meta { font-size: 10px; color: #718096; display: flex; align-items: center; gap: 4px; }
+.plan-tag { display: inline-block; background: rgba(108, 92, 231, 0.1); color: #6c5ce7; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; margin-top: 5px; }
+.plan-tag.level-gold { background: rgba(241, 196, 15, 0.15); color: #d4af37; }
+.history-amount { text-align: right; }
+.history-amount .amt { font-size: 16px; font-weight: 900; color: #2ecc71; }
+.history-amount .time { font-size: 9px; color: #718096; }
+
+/* EMPTY & LOADING */
+.empty-state { text-align: center; padding: 40px 20px; background: #f0f3f8; border-radius: 20px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); }
+.empty-icon { width: 80px; height: 80px; margin: 0 auto 15px; border-radius: 50%; background: rgba(108, 92, 231, 0.1); display: flex; justify-content: center; align-items: center; font-size: 35px; color: #6c5ce7; }
+.empty-state h3 { font-size: 15px; color: #2d3748; font-weight: 800; margin-bottom: 8px; }
+.empty-state p { font-size: 12px; color: #718096; margin-bottom: 15px; }
+.cta-btn { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: #fff; padding: 10px 20px; border-radius: 12px; font-weight: 800; font-size: 12px; text-decoration: none; }
+.loading-box { text-align: center; padding: 40px 20px; }
+.loading-spinner { width: 45px; height: 45px; border: 4px solid rgba(108, 92, 231, 0.1); border-top-color: #6c5ce7; border-radius: 50%; animation: spin 0.9s linear infinite; margin: 0 auto 15px; }
+.loading-box p { font-size: 12px; color: #6c5ce7; font-weight: 700; letter-spacing: 1px; }
+
+/* MODAL */
+.success-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 9999999; display: none; justify-content: center; align-items: center; padding: 20px; }
+.success-modal.show { display: flex; animation: fadeIn 0.3s; }
+.success-box { background: #f0f3f8; border: 3px solid #FFD700; border-radius: 24px; padding: 30px 25px; text-align: center; max-width: 350px; width: 100%; box-shadow: 0 0 60px rgba(255,215,0,0.6); animation: popIn 0.4s cubic-bezier(0.68,-0.55,0.27,1.55); }
+.success-icon { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #FFD700, #FFA500); display: flex; justify-content: center; align-items: center; color: #fff; font-size: 35px; margin: 0 auto 15px; box-shadow: 0 0 25px rgba(255,215,0,0.6); }
+.success-box h2 { font-size: 18px; color: #2d3748; font-weight: 900; letter-spacing: 1px; margin-bottom: 6px; }
+.success-msg { font-size: 12px; color: #718096; }
+.success-box .amount { font-size: 38px; color: #2ecc71; font-weight: 900; margin: 15px 0; }
+.success-box .level-reached { font-size: 11px; color: #6c5ce7; font-weight: 800; margin-bottom: 15px; }
+.success-box button { background: linear-gradient(135deg, #FFD700, #FFA500); border: none; padding: 12px 30px; border-radius: 12px; color: #fff; font-weight: 800; font-size: 13px; cursor: pointer; }
+
+/* BOTTOM NAV */
+.bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #f0f3f8; border-top-left-radius: 25px; border-top-right-radius: 25px; display: flex; justify-content: space-around; align-items: center; padding: 12px 8px 14px 8px; z-index: 99999; box-shadow: 0 -5px 20px rgba(166, 175, 195, 0.3); }
+.nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; color: #a0aec0; font-size: 9px; font-weight: 600; cursor: pointer; gap: 4px; flex: 1; min-height: 50px; }
+.nav-item i { font-size: 20px; }
+.nav-item.active { color: #6c5ce7; }
+.nav-center { position: relative; top: -28px; width: 68px; height: 68px; min-width: 68px; border-radius: 50%; background: url('https://i.postimg.cc/qRd9z2w2/1789816528795.jpg') center/cover no-repeat; border: 4px solid #f0f3f8; cursor: pointer; z-index: 101; box-shadow: 0 8px 15px rgba(108, 92, 231, 0.4); }
+
+/* TOAST & CONFETTI */
+.toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(150px); background: linear-gradient(135deg, #FFD700, #FFA500); color: #000; padding: 14px 24px; border-radius: 50px; font-weight: 800; font-size: 12.5px; z-index: 999999; transition: all 0.3s; opacity: 0; pointer-events: none; }
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+.toast.error { background: linear-gradient(135deg, #e74c3c, #c0392b); color: #fff; }
+.confetti { position: fixed; width: 10px; height: 10px; top: -10px; z-index: 99999998; pointer-events: none; border-radius: 2px; animation: confettiFall 3s linear forwards; }
+@keyframes confettiFall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(105vh) rotate(720deg); opacity: 0; } }
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast">Action!</div>
+
+<!-- HEADER -->
+<div class="header">
+<div class="header-left">
+<div class="back-icon" onclick="window.location.href='dashboard.html'"><i class="fas fa-arrow-left"></i></div>
+<div class="page-title">
+<h3><i class="fas fa-gift"></i> BONUS HUB</h3>
+<p>Track all your bonuses</p>
+</div>
+</div>
+<div class="header-right">
+<div class="profile-icon" onclick="window.location.href='profile.html'"></div>
+</div>
+</div>
+
+<!-- TOTAL BALANCE CARD (Oper Show Hoga) -->
+<div class="total-balance-card">
+<div class="balance-top">
+<div>
+<p class="balance-label">TOTAL BALANCE</p>
+<h2 class="balance-amount" id="totalBalanceDisplay">Rs. 0.00</h2>
+</div>
+<div class="balance-icon"><i class="fas fa-wallet"></i></div>
+</div>
+<div class="balance-status"><span class="status-dot"></span> Account Active</div>
+</div>
+
+<!-- STATS -->
+<div class="stats-grid">
+<div class="stat-card">
+<div class="stat-icon"><i class="fas fa-coins"></i></div>
+<div class="stat-label">Total Bonus</div>
+<div class="stat-value" id="statTotal">Rs. 0</div>
+<div class="stat-sub">All time earnings</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+<div class="stat-label">Claimed</div>
+<div class="stat-value" id="statClaimed">Rs. 0</div>
+<div class="stat-sub">Paid out</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-icon"><i class="fas fa-users"></i></div>
+<div class="stat-label">Active Team</div>
+<div class="stat-value" id="statTeam">0</div>
+<div class="stat-sub">With purchase</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-icon"><i class="fas fa-hourglass-half"></i></div>
+<div class="stat-label">Pending</div>
+<div class="stat-value" id="statPending">Rs. 0</div>
+<div class="stat-sub">Ready to claim</div>
+</div>
+</div>
+
+<!-- BONUS LEVELS -->
+<div class="section-title">Claim Your Bonus</div>
+<div class="levels-container" id="levelsContainer">
+<div class="loading-box">
+<div class="loading-spinner"></div>
+<p>LOADING LEVELS...</p>
+</div>
+</div>
+
+<!-- BONUS HISTORY -->
+<div class="section-title">Bonus History</div>
+<div class="history-list" id="bonusHistoryList">
+<div class="loading-box">
+<div class="loading-spinner"></div>
+<p>LOADING HISTORY...</p>
+</div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="success-modal" id="successModal">
+<div class="success-box">
+<div class="success-icon"><i class="fas fa-trophy"></i></div>
+<h2>CONGRATULATIONS!</h2>
+<div class="success-msg">Aap ne bonus claim kar liya!</div>
+<div class="amount" id="successAmount">Rs. 0</div>
+<div class="level-reached" id="successLevel">BRONZE LEVEL</div>
+<button onclick="closeSuccessModal()"><i class="fas fa-check"></i> GREAT!</button>
+</div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+<div class="nav-item" onclick="window.location.href='dashboard.html'"><i class="fas fa-home"></i><p>Home</p></div>
+<div class="nav-item" onclick="window.location.href='invest.html'"><i class="fas fa-chart-line"></i><p>Invest</p></div>
+<div class="nav-center" onclick="window.location.href='dashboard.html'"></div>
+<div class="nav-item" onclick="window.location.href='team.html'"><i class="fas fa-users"></i><p>Team</p></div>
+<div class="nav-item" onclick="window.location.href='profile.html'"><i class="fas fa-user"></i><p>Profile</p></div>
+</div><script type="module">
+import { 
+  db, doc, collection, query, where, onSnapshot, getDocs, getDoc, addDoc, updateDoc 
+} from './firebase-config.js';
+
+var currentUser = null;
+var userDocId = null;
+var userData = null;
+var allBonuses = [];
+var claimedLevels = {};
+var activeTeamCount = 0;
+var claimedTotal = 0;
+var pendingTotal = 0;
+
+var LEVELS = [
+  { id: 'bronze', name: 'BRONZE', emoji: '🥉', icon: 'fa-medal', req: 6, amount: 70, color: 'bronze' },
+  { id: 'silver', name: 'SILVER', emoji: '🥈', icon: 'fa-award', req: 15, amount: 250, color: 'silver' },
+  { id: 'gold', name: 'GOLD', emoji: '🥇', icon: 'fa-crown', req: 30, amount: 600, color: 'gold-lvl' },
+  { id: 'platinum', name: 'PLATINUM', emoji: '💎', icon: 'fa-star', req: 50, amount: 1000, color: 'platinum' },
+  { id: 'diamond', name: 'DIAMOND', emoji: '👑', icon: 'fa-gem', req: 51, amount: 3000, color: 'diamond' }
+];
+
+function showToast(msg, type){
+  var t = document.getElementById('toast');
+  if(!t){ alert(msg); return; }
+  t.className = 'toast';
+  if(type) t.classList.add(type);
+  t.innerText = msg;
+  t.classList.add('show');
+  if(window.tt) clearTimeout(window.tt);
+  window.tt = setTimeout(function(){ t.classList.remove('show'); }, 2800);
+}
+
+function fmt(n){
+  n = Number(n) || 0;
+  return n.toLocaleString('en-US');
+}
+
+function animateValue(el, start, end, duration){
+  if(!el) return;
+  var startTime = null;
+  var isCurrency = el.innerText.indexOf('Rs.') !== -1;
+  duration = duration || 800;
+
+  function step(timestamp){
+    if(!startTime) startTime = timestamp;
+    var progress = Math.min((timestamp - startTime) / duration, 1);
+    var currentValue = Math.floor(progress * (end - start) + start);
+    el.innerText = isCurrency ? 'Rs. ' + currentValue.toLocaleString() : currentValue.toLocaleString();
+    if(progress < 1){
+      window.requestAnimationFrame(step);
+    } else {
+      el.innerText = isCurrency ? 'Rs. ' + end.toLocaleString() : end.toLocaleString();
+    }
+  }
+  window.requestAnimationFrame(step);
+}
+
+function showConfetti(){
+  var colors = ['#FFD700','#e74c3c','#6c5ce7','#2ecc71','#0984e3','#FFA500'];
+  for(var i = 0; i < 40; i++){
+    var c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDelay = Math.random() * 0.6 + 's';
+    document.body.appendChild(c);
+    setTimeout(function(el){ return function(){ el.remove(); }; }(c), 4000);
+  }
+}
+
+function getTimeAgo(iso){
+  if(!iso) return 'Just now';
+  try{
+    var diff = Math.floor((new Date() - new Date(iso)) / 1000);
+    if(diff < 60) return 'Just now';
+    if(diff < 3600) return Math.floor(diff / 60) + ' min ago';
+    if(diff < 86400) return Math.floor(diff / 3600) + ' hr ago';
+    if(diff < 172800) return 'Yesterday';
+    return new Date(iso).toLocaleDateString('en-GB', {day: '2-digit', month: 'short'});
+  }catch(e){ return 'Just now'; }
+}
+
+function renderLevels(){
+  var el = document.getElementById('levelsContainer');
+  if(!el) return;
+
+  var html = '';
+  var pendingCount = 0;
+
+  LEVELS.forEach(function(lvl){
+    var isCompleted = activeTeamCount >= lvl.req;
+    var isClaimed = claimedLevels[lvl.id] === true;
+    var progress = Math.min(activeTeamCount, lvl.req);
+    var pct = Math.min(100, (progress / lvl.req) * 100);
+
+    if(isCompleted && !isClaimed){
+      pendingCount += lvl.amount;
+    }
+
+    var cardClasses = 'level-card ' + lvl.color;
+    if(isCompleted) cardClasses += ' completed';
+    if(isClaimed) cardClasses += ' claimed';
+
+    html += '<div class="' + cardClasses + '">';
+
+    if(isClaimed){
+      html += '<div class="reward-badge claimed-badge">✓ CLAIMED</div>';
+    } else {
+      html += '<div class="reward-badge">Rs.' + fmt(lvl.amount) + '</div>';
+    }
+
+    html += '<div class="level-header">';
+    html += '<div class="level-badge"><i class="fas ' + lvl.icon + '"></i></div>';
+    html += '<div class="level-info">';
+    html += '<div class="level-name">' + lvl.emoji + ' ' + lvl.name + '</div>';
+    html += '<div class="level-req">Requires: ' + lvl.req + ' Active Team Members</div>';
+    html += '</div>';
+    html += '</div>';
+
+    html += '<div class="level-progress-wrap">';
+    html += '<div class="level-progress-head">';
+    html += '<span class="level-progress-label">Your Progress</span>';
+    html += '<span class="level-progress-value">' + progress + ' / ' + lvl.req + '</span>';
+    html += '</div>';
+    html += '<div class="level-progress-track">';
+    html += '<div class="level-progress-fill" style="width:' + pct + '%"></div>';
+    html += '</div>';
+    html += '</div>';
+
+    if(isClaimed){
+      html += '<div class="claimed-label"><i class="fas fa-check-circle"></i> BONUS CLAIMED</div>';
+    } else if(isCompleted){
+      html += '<button class="claim-btn" onclick="claimBonus(\'' + lvl.id + '\', ' + lvl.amount + ')">';
+      html += '<i class="fas fa-gift"></i> CLAIM RS.' + fmt(lvl.amount);
+      html += '</button>';
+    } else {
+      var remaining = lvl.req - activeTeamCount;
+      html += '<div class="locked-info">';
+      html += '<i class="fas fa-lock"></i> ' + remaining + ' more active members needed';
+      html += '</div>';
+    }
+
+    html += '</div>';
+  });
+
+  el.innerHTML = html;
+  pendingTotal = pendingCount;
+}
+
+function updateStats(){
+  var totalReferralBonus = 0;
+  allBonuses.forEach(function(b){
+    if(b.type !== 'claim' && b.source !== 'claim'){
+      totalReferralBonus += Number(b.amount) || 0;
+    }
+  });
+
+  animateValue(document.getElementById('statTotal'), 0, totalReferralBonus + claimedTotal, 800);
+  animateValue(document.getElementById('statClaimed'), 0, claimedTotal, 700);
+  animateValue(document.getElementById('statTeam'), 0, activeTeamCount, 600);
+  animateValue(document.getElementById('statPending'), 0, pendingTotal, 700);
+}
+
+function renderBonusHistory(){
+  var el = document.getElementById('bonusHistoryList');
+  if(!el) return;
+
+  if(allBonuses.length === 0){
+    el.innerHTML = '<div class="empty-state">' +
+      '<div class="empty-icon"><i class="fas fa-gift"></i></div>' +
+      '<h3>NO BONUS YET</h3>' +
+      '<p>Abhi tak koi bonus nahi mila.<br>Apne friends ko invite karein aur team banayein!</p>' +
+      '<a href="team.html" class="cta-btn"><i class="fas fa-share-alt"></i> INVITE FRIENDS</a>' +
+      '</div>';
+    return;
+  }
+
+  var sorted = allBonuses.slice().sort(function(a, b){
+    return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
+  });
+
+  var html = '';
+  sorted.forEach(function(b){
+    var amount = Number(b.amount) || 0;
+    var isClaimItem = b.type === 'claim' || b.source === 'claim';
+    var name = b.fromUserName || b.fromUser || 'Team Member';
+    var initial = isClaimItem ? '🎁' : name.charAt(0).toUpperCase();
+    var planName = b.planName || 'Plan';
+    var level = b.level || 1;
+    var levelClass = 'level-bronze';
+    var levelText = 'LEVEL 1';
+
+    if(isClaimItem){
+      levelClass = 'level-gold';
+      levelText = 'LEVEL BONUS';
+    } else if(level === 2){
+      levelClass = 'level-silver';
+      levelText = 'LEVEL 2';
+    }
+
+    var itemClass = isClaimItem ? 'claimed-item' : '';
+
+    html += '<div class="history-item ' + itemClass + '">';
+    html += '<div class="history-avatar">' + initial + '</div>';
+    html += '<div class="history-content">';
+    html += '<h4>' + (isClaimItem ? 'Level Bonus Claimed' : name) + '</h4>';
+    html += '<div class="meta"><i class="fas fa-clock"></i> ' + getTimeAgo(b.createdAt) + '</div>';
+    html += '<span class="plan-tag ' + levelClass + '">' + (isClaimItem ? 'LEVEL BONUS' : planName + ' • ' + levelText) + '</span>';
+    html += '</div>';
+    html += '<div class="history-amount">';
+    html += '<div class="amt">+Rs.' + amount + '</div>';
+    html += '<div class="time">' + (isClaimItem ? 'Claimed' : 'Bonus') + '</div>';
+    html += '</div>';
+    html += '</div>';
+  });
+
+  el.innerHTML = html;
+}
+
+window.claimBonus = async function(levelId, amount){
+  if(!currentUser || !userDocId){
+    showToast('❌ User data not loaded', 'error');
+    return;
+  }
+
+  if(claimedLevels[levelId]){
+    showToast('⚠️ Ye bonus already claim ho chuka hai', 'error');
+    return;
+  }
+
+  var lvl = LEVELS.find(function(l){ return l.id === levelId; });
+  if(!lvl) return;
+  if(activeTeamCount < lvl.req){
+    showToast('⚠️ Aap ne target poora nahi kiya', 'error');
+    return;
+  }
+
+  try{
+    showToast('⏳ Claiming bonus...', 'success');
+
+    var now = new Date();
+    var currentBal = Number(userData.balance) || 0;
+    var newBal = currentBal + amount;
+
+    await updateDoc(doc(db, 'users', userDocId), {
+      balance: newBal,
+      lastBonusClaimAt: now.toISOString()
+    });
+
+    var newClaimedLevels = Object.assign({}, claimedLevels);
+    newClaimedLevels[levelId] = true;
+
+    await updateDoc(doc(db, 'users', userDocId), {
+      claimedLevels: newClaimedLevels
+    });
+
+    await addDoc(collection(db, 'referralBonuses'), {
+      toUserEmail: currentUser.email,
+      fromUserName: 'LEVEL BONUS',
+      fromUser: 'LEVEL BONUS',
+      planName: lvl.name + ' Level',
+      amount: amount,
+      level: 'bonus',
+      type: 'claim',
+      source: 'claim',
+      levelId: levelId,
+      createdAt: now.toISOString()
+    });
+
+    try{
+      await addDoc(collection(db, 'notifications'), {
+        userEmail: currentUser.email,
+        type: 'bonus_claim',
+        title: 'Bonus Claimed!',
+        message: lvl.name + ' level bonus of Rs.' + fmt(amount) + ' has been added to your balance.',
+        amount: amount,
+        createdAt: now.toISOString(),
+        read: false
+      });
+    }catch(e){}
+
+    userData.balance = newBal;
+    userData.claimedLevels = newClaimedLevels;
+    claimedLevels = newClaimedLevels;
+    claimedTotal += amount;
+
+    if(currentUser){
+      currentUser.balance = newBal;
+      currentUser.claimedLevels = newClaimedLevels;
+      localStorage.setItem('kingcobra_current', JSON.stringify(currentUser));
+    }
+
+    document.getElementById('totalBalanceDisplay').innerText = 'Rs. ' + newBal.toFixed(2);
+
+    renderLevels();
+    updateStats();
+
+    document.getElementById('successAmount').innerText = 'Rs. ' + fmt(amount);
+    document.getElementById('successLevel').innerText = lvl.emoji + ' ' + lvl.name + ' LEVEL';
+    document.getElementById('successModal').classList.add('show');
+    showConfetti();
+
+  }catch(err){
+    console.error('Claim error:', err);
+    showToast('❌ Claim failed', 'error');
+  }
+};
+
+window.closeSuccessModal = function(){
+  document.getElementById('successModal').classList.remove('show');
+};
+
+/* ============================================================
+   🔥 STRICT ACTIVE TEAM COUNT LOGIC (Naya Fix)
+   ============================================================ */
+function loadBonuses(){
+  var myEmail = (currentUser.email || '').trim().toLowerCase();
+
+  // 1. Load Referral Bonuses (History)
+  var bonusQ = query(
+    collection(db, 'referralBonuses'),
+    where('toUserEmail', '==', myEmail)
+  );
+
+  onSnapshot(bonusQ, function(snap){
+    allBonuses = [];
+    var totalClaimed = 0;
+
+    snap.forEach(function(d){
+      var b = d.data();
+      b.id = d.id;
+      allBonuses.push(b);
+
+      if(b.type === 'claim' || b.source === 'claim'){
+        totalClaimed += Number(b.amount) || 0;
+      }
+    });
+
+    claimedTotal = totalClaimed;
+    renderBonusHistory();
+    updateStats();
+  }, function(err){
+    console.log('Bonus load error:', err);
+  });
+
+  // 2. Strict Active Team Count Check
+  onSnapshot(collection(db, 'users'), function(usersSnap){
+    var allUsers = {};
+    usersSnap.forEach(function(d){
+      var u = d.data();
+      u._docId = d.id;
+      if(u.email){
+        allUsers[u.email.toLowerCase().trim()] = u;
+      }
+    });
+
+    onSnapshot(collection(db, 'investments'), function(investSnap){
+      var usersWithActivePlan = {};
+
+      // Check karo ke kis user ne deposit karke plan ACTIVE kiya hai
+      investSnap.forEach(function(invDoc){
+        var inv = invDoc.data();
+        var invEmail = (inv.userEmail || '').toLowerCase().trim();
+        var status = (inv.status || '').toLowerCase();
+        var amount = Number(inv.amount) || 0;
+
+        // Condition: Status 'active' ya 'completed' hona chahiye AUR amount > 0 ho
+        if((status === 'active' || status === 'completed') && amount > 0){
+          usersWithActivePlan[invEmail] = true;
+        }
+      });
+
+      var count = 0;
+      Object.values(allUsers).forEach(function(u){
+        var refBy = (u.referral || '').toLowerCase().trim();
+        var uEmail = (u.email || '').toLowerCase().trim();
+
+        // Agar user mere referral se hai AUR usne active plan liya hai
+        if(refBy === myEmail && usersWithActivePlan[uEmail]){
+          count++;
+        }
+      });
+
+      activeTeamCount = count;
+      renderLevels();
+      updateStats();
+    }, function(err){
+      console.log('Investments error:', err);
+    });
+  }, function(err){
+    console.log('Users error:', err);
+  });
+}
+
+/* ============================================================
+   FIND USER & INIT
+   ============================================================ */
+async function findUserDocument(email){
+  var cleanEmail = (email || '').toLowerCase().trim();
+  if(!cleanEmail) throw new Error('Email empty');
+
+  try{
+    var q = query(collection(db, 'users'), where('email', '==', cleanEmail));
+    var snap1 = await getDocs(q);
+    if(!snap1.empty){
+      var d1 = snap1.docs[0];
+      return { id: d1.id, data: d1.data() };
+    }
+  }catch(e){}
+
+  try{
+    var allSnap = await getDocs(collection(db, 'users'));
+    var found = null;
+    allSnap.forEach(function(d){
+      var u = d.data();
+      if(u.email && u.email.toLowerCase().trim() === cleanEmail){
+        found = { id: d.id, data: u };
+      }
+    });
+    if(found) return found;
+  }catch(e){}
+
+  throw new Error('User data nahi mila!');
+}
+
+function showBlockedScreen(){
+  document.body.innerHTML = '<div style="position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(160deg,#1a0000 0%,#0a0000 60%,#000 100%);z-index:9999999;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px;text-align:center;font-family:Poppins,sans-serif;">' +
+    '<div style="width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,#FF1744,#8B0000);display:flex;justify-content:center;align-items:center;font-size:70px;color:#fff;margin-bottom:35px;">' +
+    '<i class="fas fa-ban"></i></div>' +
+    '<h1 style="font-size:28px;font-weight:800;color:#FF1744;letter-spacing:3px;">ACCOUNT BLOCKED</h1>' +
+    '<p style="font-size:13px;color:#aaa;margin-top:15px;">Aap ka account temporary block hai.</p>' +
+    '</div>';
+}
+
+window.addEventListener('load', async function(){
+  var cur = localStorage.getItem('kingcobra_current');
+  if(!cur){ window.location.href = 'index.html'; return; }
+
+  try{ currentUser = JSON.parse(cur); }catch(e){ window.location.href = 'index.html'; return; }
+  if(!currentUser.email){ window.location.href = 'index.html'; return; }
+
+  try{
+    var result = await findUserDocument(currentUser.email);
+    userDocId = result.id;
+    userData = result.data;
+
+    if(userData.claimedLevels){
+      claimedLevels = userData.claimedLevels;
+    }
+
+    var initialBal = Number(userData.balance) || 0;
+    document.getElementById('totalBalanceDisplay').innerText = 'Rs. ' + initialBal.toFixed(2);
+
+    onSnapshot(doc(db, 'users', userDocId), function(snap){
+      if(!snap.exists()) return;
+      var u = snap.data();
+      userData = u;
+
+      if(u.blocked === true){
+        showBlockedScreen();
+        return;
+      }
+
+      if(u.claimedLevels){
+        claimedLevels = u.claimedLevels;
+      }
+
+      var currentBal = Number(u.balance) || 0;
+      document.getElementById('totalBalanceDisplay').innerText = 'Rs. ' + currentBal.toFixed(2);
+
+      currentUser = Object.assign({}, currentUser, u);
+      localStorage.setItem('kingcobra_current', JSON.stringify(currentUser));
+    });
+
+    loadBonuses();
+
+  }catch(err){
+    console.error('Init error:', err);
+    showToast('Error: ' + err.message, 'error');
+  }
+});
+
+console.log('Bonus Page Loaded — Strict Active Team Logic Applied');
+</script>
+
+<!-- PWA SCRIPT -->
+<script src="install-pwa.js"></script>
+
+</body>
+</html>

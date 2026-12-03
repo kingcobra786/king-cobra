@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>King Cobra - Invest</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- CSS Yahan Step 2 Mein Aayega -->
+</head>
+<body>
+
+    <!-- CUTE TOAST MESSAGE -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i> 
+        <span id="toastMsg">Action!</span>
+    </div>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-left">
+            <div class="back-icon" onclick="window.location.href='dashboard.html'"><i class="fas fa-arrow-left"></i></div>
+            <div class="page-title">
+                <h3>Invest</h3>
+                <p>Choose your plan</p>
+            </div>
+        </div>
+        <div class="profile-icon" onclick="window.location.href='profile.html'"></div>
+    </div>
+
+    <!-- BALANCE CARD -->
+    <div class="balance-mini">
+        <div>
+            <div class="balance-mini-label">YOUR BALANCE</div>
+            <div class="balance-mini-amount" id="userBalance">Rs. 0.00</div>
+        </div>
+        <div class="balance-mini-icon"><i class="fas fa-wallet"></i></div>
+    </div>
+
+    <!-- PLANS CONTAINER -->
+    <div class="section-title">Investment Plans</div>
+    <div id="plansContainer">
+        <!-- Plans JS se yahan load honge -->
+        <div class="loading-box">
+            <div class="loading-spinner"></div>
+            <p>Loading Plans...</p>
+        </div>
+    </div>
+
+    <!-- CONFIRM MODAL (POPUP) -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal-box">
+            <div class="modal-title">Confirm Investment</div>
+            <div class="modal-subtitle" id="modalPlanName">Plan Name</div>
+            <div class="modal-row"><span>Investment</span><span id="modalAmount">Rs. 0</span></div>
+            <div class="modal-row green"><span>Daily Profit</span><span id="modalDaily">Rs. 0</span></div>
+            <div class="modal-row"><span>Duration</span><span id="modalDuration">0 Days</span></div>
+            <div class="modal-row green"><span>Total Profit</span><span id="modalTotal">Rs. 0</span></div>
+            <div class="modal-row"><span>Your Balance</span><span id="modalBalance">Rs. 0.00</span></div>
+            <div class="modal-btns">
+                <button class="modal-btn btn-cancel" onclick="closeConfirmModal()">Cancel</button>
+                <button class="modal-btn btn-confirm" id="confirmBtn" onclick="confirmInvestment()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="window.location.href='dashboard.html'"><i class="fas fa-home"></i><p>Home</p></div>
+        <div class="nav-item active" onclick="window.location.href='invest.html'"><i class="fas fa-chart-line"></i><p>Invest</p></div>
+        <div class="nav-center" onclick="window.location.href='dashboard.html'"></div>
+        <div class="nav-item" onclick="window.location.href='team.html'"><i class="fas fa-users"></i><p>Team</p></div>
+        <div class="nav-item" onclick="window.location.href='profile.html'"><i class="fas fa-user"></i><p>Profile</p></div>
+    </div><style>
+/* FAST & SMOOTH OPTIMIZATIONS */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+html, body { overscroll-behavior-y: none; scroll-behavior: smooth; }
+
+/* BACKGROUND */
+body { 
+    background: linear-gradient(rgba(230, 233, 239, 0.85), rgba(230, 233, 239, 0.95)), url('https://i.postimg.cc/wjMhFW5P/file-00000000ac7c8208af9529fec9dbbcf8.png') no-repeat center center fixed !important; 
+    background-size: cover !important; 
+    color: #2d3748; 
+    padding: 15px; 
+    padding-bottom: 100px; 
+    min-height: 100vh; 
+    -webkit-font-smoothing: antialiased;
+}
+
+/* HEADER */
+.header { display: flex; justify-content: space-between; align-items: center; background: #f0f3f8; padding: 15px 20px; border-radius: 20px; box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.3), -6px -6px 12px rgba(255, 255, 255, 0.9); margin-bottom: 20px; }
+.header-left { display: flex; align-items: center; gap: 15px; }
+.back-icon { width: 40px; height: 40px; border-radius: 12px; background: #f0f3f8; display: flex; justify-content: center; align-items: center; color: #6c5ce7; font-size: 18px; cursor: pointer; box-shadow: 3px 3px 6px rgba(166, 175, 195, 0.3), -3px -3px 6px rgba(255, 255, 255, 0.9); transition: 0.1s; }
+.back-icon:active { transform: scale(0.9); box-shadow: inset 2px 2px 4px rgba(166, 175, 195, 0.4); }
+.page-title h3 { font-size: 16px; font-weight: 800; color: #2d3748; text-transform: uppercase; letter-spacing: 1px; }
+.page-title p { font-size: 10px; color: #718096; }
+.profile-icon { width: 42px; height: 42px; border-radius: 50%; background: url('https://i.postimg.cc/qRd9z2w2/1789816528795.jpg') center/cover no-repeat; border: 2px solid #fff; box-shadow: 0 4px 8px rgba(0,0,0,0.1); cursor: pointer; }
+
+/* BALANCE */
+.balance-mini { background: #f0f3f8; border-radius: 16px; padding: 15px 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 4px 4px 8px rgba(166, 175, 195, 0.3), -4px -4px 8px rgba(255, 255, 255, 0.9); }
+.balance-mini-label { font-size: 10px; color: #718096; font-weight: 600; margin-bottom: 2px; }
+.balance-mini-amount { font-size: 20px; color: #6c5ce7; font-weight: 800; }
+.balance-mini-icon { width: 40px; height: 40px; border-radius: 12px; background: #fff; display: flex; justify-content: center; align-items: center; color: #6c5ce7; font-size: 18px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+
+.section-title { text-align: center; font-size: 13px; font-weight: 800; color: #6c5ce7; letter-spacing: 2px; margin: 20px 0 15px 0; text-transform: uppercase; }
+
+/* ================= PLAN CARD (CLEAR IMAGE NO BLUR) ================= */
+.plan-card { 
+    position: relative; 
+    border-radius: 20px; 
+    margin-bottom: 18px; 
+    overflow: hidden; 
+    box-shadow: 6px 6px 12px rgba(166, 175, 195, 0.4), -6px -6px 12px rgba(255, 255, 255, 0.9); 
+    border: 2px solid #fff; 
+    background: #fff;
+    transform: translateZ(0); /* Hardware acceleration */
+}
+
+.plan-card.discounted { border-color: #f39c12; }
+.plan-card.purchased-plan { border-color: #2ecc71; }
+
+/* IMAGE AB TAG KE ZARIYE LAGI HAI (No Blur) */
+.plan-bg-img {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+/* Light overlay taake text parhne mein asani ho */
+.plan-overlay { 
+    position: absolute; 
+    top: 0; left: 0; 
+    width: 100%; height: 100%; 
+    background: linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.85) 100%);
+    z-index: 2; 
+}
+
+.plan-content { position: relative; z-index: 3; padding: 18px; }
+
+/* BADGES */
+.plan-discount-badge { position: absolute; top: 10px; right: 10px; background: linear-gradient(135deg, #e74c3c, #c0392b); color: #fff; font-size: 12px; font-weight: 900; padding: 8px 12px; border-radius: 10px; letter-spacing: 1px; box-shadow: 0 5px 15px rgba(231, 76, 60, 0.5); z-index: 5; border: 2px solid #fff; }
+.plan-timer-badge { position: absolute; top: 50px; right: 10px; background: #2d3748; color: #fff; font-size: 9px; font-weight: 700; padding: 5px 10px; border-radius: 8px; z-index: 5; display: flex; align-items: center; gap: 5px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+.plan-timer-badge i { color: #f39c12; }
+
+.plan-purchased-badge { position: absolute; top: 10px; right: 10px; background: #2ecc71; color: #fff; font-size: 10px; font-weight: 800; padding: 6px 12px; border-radius: 20px; z-index: 6; box-shadow: 0 4px 10px rgba(46, 204, 113, 0.4); display: flex; align-items: center; gap: 5px; }
+
+/* PLAN TOP (Logo + Name) */
+.plan-top { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+.plan-logo { width: 55px; height: 55px; border-radius: 50%; background-size: cover; background-position: center; border: 2px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.2); flex-shrink: 0; }
+.plan-badge { background: rgba(255,255,255,0.9); color: #718096; font-size: 13px; font-weight: 800; padding: 5px 10px; border-radius: 8px; }
+.plan-name-top { font-size: 16px; font-weight: 900; color: #2d3748; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* STATS BOXES */
+.plan-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+.plan-stat { background: #ffffff; border-radius: 10px; padding: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+.plan-stat p { font-size: 9px; color: #718096; font-weight: 700; margin-bottom: 3px; }
+.plan-stat h4 { font-size: 14px; color: #2d3748; font-weight: 800; }
+.plan-stat.green h4 { color: #2ecc71; }
+.plan-stat.orange h4 { color: #f39c12; }
+.plan-stat.purple h4 { color: #6c5ce7; }
+.plan-stat .old-price { font-size: 10px; color: #aaa; text-decoration: line-through; margin-right: 4px; }
+.plan-stat .new-price { color: #2ecc71 !important; font-weight: 900; }
+
+/* BUTTONS */
+.invest-btn { width: 100%; background: linear-gradient(135deg, #6c5ce7, #a29bfe); border: none; padding: 14px; border-radius: 12px; color: #fff; font-weight: 800; font-size: 13px; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; box-shadow: 0 5px 15px rgba(108, 92, 231, 0.3); transition: 0.1s; }
+.invest-btn:active { transform: scale(0.96); box-shadow: 0 2px 5px rgba(108, 92, 231, 0.4); }
+.invest-btn.purchased { background: #ffffff; color: #2ecc71; border: 2px solid #2ecc71; box-shadow: none; pointer-events: none; }
+
+/* MODAL (POPUP) */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(3px); z-index: 99999; display: none; justify-content: center; align-items: center; padding: 20px; }
+.modal-overlay.show { display: flex; }
+.modal-box { background: #f0f3f8; border-radius: 22px; padding: 24px 20px; max-width: 400px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.2); transform: translateY(20px); opacity: 0; transition: 0.2s ease-out; }
+.modal-overlay.show .modal-box { transform: translateY(0); opacity: 1; }
+.modal-title { text-align: center; font-size: 17px; color: #2d3748; font-weight: 800; margin-bottom: 5px; text-transform: uppercase; }
+.modal-subtitle { text-align: center; font-size: 12px; color: #6c5ce7; font-weight: 700; margin-bottom: 20px; }
+.modal-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px dashed rgba(166, 175, 195, 0.3); font-size: 13px; }
+.modal-row:last-of-type { border-bottom: none; }
+.modal-row span:first-child { color: #718096; }
+.modal-row span:last-child { color: #2d3748; font-weight: 800; }
+.modal-row.green span:last-child { color: #2ecc71; }
+.modal-btns { display: flex; gap: 12px; margin-top: 22px; }
+.modal-btn { flex: 1; padding: 14px; border-radius: 12px; font-weight: 800; font-size: 12px; cursor: pointer; border: none; text-transform: uppercase; transition: 0.1s; display: flex; justify-content: center; align-items: center; gap: 8px; }
+.modal-btn:active { transform: scale(0.96); }
+.btn-cancel { background: #e2e8f0; color: #4a5568; }
+.btn-confirm { background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: #fff; }
+.btn-confirm:disabled { opacity: 0.7; cursor: not-allowed; }
+
+/* PROCESSING SPINNER */
+.spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; }
+.loading-box { text-align: center; padding: 50px; }
+.loading-spinner { width: 40px; height: 40px; border: 4px solid #e2e8f0; border-top-color: #6c5ce7; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 15px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* BOTTOM NAV */
+.bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #f0f3f8; border-top-left-radius: 25px; border-top-right-radius: 25px; display: flex; justify-content: space-around; align-items: center; padding: 12px 8px 14px 8px; z-index: 99999; box-shadow: 0 -5px 20px rgba(166, 175, 195, 0.3); }
+.nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; color: #a0aec0; font-size: 9px; font-weight: 600; cursor: pointer; gap: 4px; flex: 1; min-height: 50px; transition: 0.2s; }
+.nav-item i { font-size: 20px; margin-bottom: 2px; }
+.nav-item.active { color: #6c5ce7; }
+.nav-center { position: relative; top: -28px; width: 68px; height: 68px; min-width: 68px; border-radius: 50%; background: url('https://i.postimg.cc/qRd9z2w2/1789816528795.jpg') center/cover no-repeat; border: 4px solid #f0f3f8; cursor: pointer; z-index: 101; box-shadow: 0 8px 15px rgba(108, 92, 231, 0.4); }
+
+/* CUTE TOAST */
+.toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(100px); background: #ffffff; color: #2d3748; padding: 15px 25px; border-radius: 50px; font-weight: 700; font-size: 13px; z-index: 999999; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); opacity: 0; pointer-events: none; max-width: 90%; text-align: center; box-shadow: 0 15px 35px rgba(108, 92, 231, 0.3); display: flex; align-items: center; gap: 10px; border-left: 5px solid #2ecc71; }
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+.toast i { font-size: 20px; color: #2ecc71; }
+</style>
+</head>    <script type="module">
+        import { db, doc, collection, query, where, onSnapshot, getDocs, getDoc, setDoc, addDoc } from './firebase-config.js';
+
+        var currentUser = null;
+        var userDocId = null;
+        var userData = null;
+        var selectedPlan = null;
+        var isProcessing = false;
+        var activeDiscounts = [];
+        var userInvestments = {};
+        var timerInterval = null;
+
+        // AAPKI ASLI IMAGES
+        var PLANS = [
+            {name:'King Cobra', num:'01', amount:320, daily:20, duration:70, img:'https://i.postimg.cc/63ngHVJg/1789820854635.jpg'},
+            {name:'Black Mamba', num:'02', amount:520, daily:30, duration:70, img:'https://i.postimg.cc/wB2Q908f/1789816386652.jpg'},
+            {name:'Python', num:'03', amount:820, daily:45, duration:70, img:'https://i.postimg.cc/BbrxmzHK/1789816550487.jpg'},
+            {name:'Rattlesnake', num:'04', amount:1200, daily:55, duration:70, img:'https://i.postimg.cc/KjBkWZnM/1789841059750.jpg'},
+            {name:'Anaconda', num:'05', amount:1600, daily:90, duration:70, img:'https://i.postimg.cc/fycyK8NR/1789900868800.jpg'},
+            {name:'Viper', num:'06', amount:1800, daily:130, duration:70, img:'https://i.postimg.cc/NjfF68PG/1789900916195.jpg'},
+            {name:'Cobra', num:'07', amount:2100, daily:200, duration:70, img:'https://i.postimg.cc/66rpFbkr/1789900974147.jpg'},
+            {name:'Krait', num:'08', amount:2700, daily:320, duration:70, img:'https://i.postimg.cc/KznmS4s6/1789901029897.jpg'},
+            {name:'Boa', num:'09', amount:3200, daily:360, duration:70, img:'https://i.postimg.cc/CMswcB8f/1789901069809.jpg'},
+            {name:'Taipan', num:'10', amount:3900, daily:400, duration:70, img:'https://i.postimg.cc/g2Qpx3C1/1789901117380.jpg'},
+            {name:'Adder', num:'11', amount:4500, daily:480, duration:70, img:'https://i.postimg.cc/Y2Rw6ccg/1789901175947.jpg'},
+            {name:'Serpent', num:'12', amount:6000, daily:540, duration:70, img:'https://i.postimg.cc/YSY5jZfX/1789901223674.jpg'}
+        ];
+
+        function showToast(msg, isError = false) {
+            var t = document.getElementById('toast');
+            var tMsg = document.getElementById('toastMsg');
+            tMsg.innerText = msg;
+            
+            if(isError){
+                t.style.borderLeftColor = '#e74c3c';
+                t.querySelector('i').style.color = '#e74c3c';
+                t.querySelector('i').className = 'fas fa-circle-exclamation';
+            } else {
+                t.style.borderLeftColor = '#2ecc71';
+                t.querySelector('i').style.color = '#2ecc71';
+                t.querySelector('i').className = 'fas fa-check-circle';
+            }
+            
+            t.classList.add('show');
+            if(window.tt) clearTimeout(window.tt);
+            window.tt = setTimeout(() => t.classList.remove('show'), 3500);
+        }
+
+        function fmt(n) { return (Number(n) || 0).toLocaleString('en-US'); }
+
+        function formatTimeRemaining(expiryDate) {
+            const now = new Date();
+            const diff = expiryDate - now;
+            if (diff <= 0) return "EXPIRED";
+            const h = Math.floor(diff / 3600000);
+            const m = Math.floor((diff % 3600000) / 60000);
+            const s = Math.floor((diff % 60000) / 1000);
+            if (h > 0) return `${h}h ${m}m left`;
+            if (m > 0) return `${m}m ${s}s left`;
+            return `${s}s left`;
+        }
+
+        function findDiscountForPlan(planName) {
+            var now = Date.now();
+            for(var i = 0; i < activeDiscounts.length; i++) {
+                var d = activeDiscounts[i];
+                if(d.planName === planName && (!d.expiresAt || new Date(d.expiresAt).getTime() > now)) {
+                    return d;
+                }
+            }
+            return null;
+        }
+
+        function renderPlans() {
+            var el = document.getElementById('plansContainer');
+            var html = '';
+
+            PLANS.forEach(function(p) {
+                var discount = findDiscountForPlan(p.name);
+                var isDiscounted = !!discount;
+                var isPurchased = !!userInvestments[p.name];
+                
+                var finalPrice = p.amount;
+                var discountBadge = '';
+                var timerText = '';
+
+                if (isDiscounted) {
+                    if (discount.type === 'percent') {
+                        finalPrice = Math.round(p.amount * (100 - discount.value) / 100);
+                        discountBadge = discount.value + '% OFF';
+                    } else {
+                        finalPrice = p.amount - discount.value;
+                        discountBadge = 'Rs.' + discount.value + ' OFF';
+                    }
+                    timerText = formatTimeRemaining(new Date(discount.expiresAt));
+                }
+
+                var cardClasses = 'plan-card';
+                if (isPurchased) cardClasses += ' purchased-plan';
+                else if (isDiscounted) cardClasses += ' discounted';
+
+                html += `<div class="${cardClasses}">
+                    <!-- IMG TAG use kiya hai taake blur na ho -->
+                    <img src="${p.img}" class="plan-bg-img" alt="${p.name}">
+                    
+                    <div class="plan-overlay"></div>
+                    
+                    <div class="plan-content">
+                        ${isPurchased ? '<div class="plan-purchased-badge"><i class="fas fa-check-circle"></i> PURCHASED</div>' : ''}
+                        
+                        ${(isDiscounted && !isPurchased) ? `
+                            <div class="plan-discount-badge">${discountBadge}</div>
+                            ${timerText && timerText !== "EXPIRED" ? `<div class="plan-timer-badge" data-expiry="${discount.expiresAt}"><i class="fas fa-clock"></i> <span>${timerText}</span></div>` : ''}
+                        ` : ''}
+
+                        <div class="plan-top">
+                            <div class="plan-logo" style="background-image:url(${p.img})"></div>
+                            <div class="plan-badge">${p.num}</div>
+                            <div class="plan-name-top">${p.name}</div>
+                        </div>
+
+                        <div class="plan-stats">
+                            <div class="plan-stat"><p>INVEST</p><h4>${(isDiscounted && !isPurchased) ? `<span class="old-price">Rs.${fmt(p.amount)}</span><span class="new-price">Rs.${fmt(finalPrice)}</span>` : `Rs.${fmt(p.amount)}`}</h4></div>
+                            <div class="plan-stat green"><p>DAILY</p><h4>Rs.${fmt(p.daily)}</h4></div>
+                            <div class="plan-stat orange"><p>DURATION</p><h4>${p.duration} Days</h4></div>
+                            <div class="plan-stat purple"><p>TOTAL</p><h4>Rs.${fmt(p.daily * p.duration)}</h4></div>
+                        </div>
+
+                        ${isPurchased 
+                            ? `<button class="invest-btn purchased"><i class="fas fa-check"></i> Already Purchased</button>` 
+                            : `<button class="invest-btn" onclick="openConfirm('${p.name}')">Invest Rs. ${fmt(finalPrice)} Now <i class="fas fa-arrow-right"></i></button>`
+                        }
+                    </div>
+                </div>`;
+            });
+
+            el.innerHTML = html;
+            startTimer();
+        }
+
+        function startTimer() {
+            if(timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                const timerElements = document.querySelectorAll('.plan-timer-badge');
+                if (timerElements.length === 0) return;
+
+                timerElements.forEach(el => {
+                    const expiry = el.getAttribute('data-expiry');
+                    if(expiry) {
+                        const timeString = formatTimeRemaining(new Date(expiry));
+                        const span = el.querySelector('span');
+                        if(span) span.innerText = timeString;
+                        if(timeString === "EXPIRED") el.style.display = 'none';
+                    }
+                });
+            }, 1000);
+        }
+
+        function loadDiscounts() {
+            onSnapshot(collection(db, 'discounts'), (snap) => {
+                activeDiscounts = [];
+                var now = Date.now();
+                snap.forEach((d) => {
+                    var data = d.data();
+                    data.id = d.id;
+                    if(data.expiresAt && new Date(data.expiresAt).getTime() > now) {
+                        activeDiscounts.push(data);
+                    }
+                });
+                renderPlans();
+            });
+        }
+
+        window.openConfirm = function(planName) {
+            if (userInvestments[planName]) { showToast('Plan already purchased!', true); return; }
+            var plan = PLANS.find(p => p.name === planName);
+            if (!plan || !userData) return;
+
+            var discount = findDiscountForPlan(planName);
+            var finalPrice = plan.amount;
+            if (discount) {
+                if (discount.type === 'percent') finalPrice = Math.round(plan.amount * (100 - discount.value) / 100);
+                else finalPrice = plan.amount - discount.value;
+            }
+
+            if (Number(userData.balance) < finalPrice) {
+                showToast('Insufficient balance!', true);
+                return;
+            }
+
+            selectedPlan = plan;
+            selectedPlan._finalPrice = finalPrice;
+
+            document.getElementById('modalPlanName').innerText = plan.name;
+            document.getElementById('modalAmount').innerText = 'Rs. ' + fmt(finalPrice);
+            document.getElementById('modalDaily').innerText = 'Rs. ' + fmt(plan.daily);
+            document.getElementById('modalDuration').innerText = plan.duration + ' Days';
+            document.getElementById('modalTotal').innerText = 'Rs. ' + fmt(plan.daily * plan.duration);
+            document.getElementById('modalBalance').innerText = 'Rs. ' + fmt(userData.balance);
+
+            document.getElementById('confirmModal').classList.add('show');
+        };
+
+        window.closeConfirmModal = function() {
+            document.getElementById('confirmModal').classList.remove('show');
+            selectedPlan = null;
+            var btn = document.getElementById('confirmBtn');
+            btn.innerHTML = 'Confirm';
+            btn.disabled = false;
+            isProcessing = false;
+        };
+
+        window.confirmInvestment = async function() {
+            if (isProcessing || !selectedPlan || !userData) return;
+            isProcessing = true;
+            
+            var btn = document.getElementById('confirmBtn');
+            btn.innerHTML = '<span class="spinner"></span> Processing...';
+            btn.disabled = true;
+
+            try {
+                var plan = selectedPlan;
+                var actualAmount = plan._finalPrice;
+                var newBalance = Number(userData.balance) - actualAmount;
+                var now = new Date();
+
+                await Promise.all([
+                    addDoc(collection(db, 'investments'), {
+                        userEmail: userData.email,
+                        planName: plan.name,
+                        amount: actualAmount,
+                        dailyEarning: plan.daily,
+                        duration: plan.duration,
+                        target: plan.daily * plan.duration,
+                        earned: 0,
+                        status: 'active',
+                        createdAt: now.toISOString()
+                    }),
+                    setDoc(doc(db, 'users', userDocId), { ...userData, balance: newBalance }, { merge: true })
+                ]);
+
+                userData.balance = newBalance;
+                userInvestments[plan.name] = true;
+                
+                closeConfirmModal();
+                showToast('🎉 Mubarak ho! ' + plan.name + ' activate ho gaya hai.', false);
+
+            } catch (e) {
+                showToast('Error: ' + e.message, true);
+                isProcessing = false;
+                btn.innerHTML = 'Confirm';
+                btn.disabled = false;
+            }
+        };
+
+        function loadUserInvestments() {
+            if (!currentUser) return;
+            var q = query(collection(db, 'investments'), where('userEmail', '==', currentUser.email));
+            onSnapshot(q, (snap) => {
+                userInvestments = {};
+                snap.forEach(d => {
+                    var inv = d.data();
+                    if (inv.status === 'active' || inv.status === 'completed' || !inv.status) {
+                        userInvestments[inv.planName] = true;
+                    }
+                });
+                renderPlans();
+            });
+        }
+
+        window.addEventListener('load', async function() {
+            var cur = localStorage.getItem('kingcobra_current');
+            if (!cur) { window.location.href = 'index.html'; return; }
+            currentUser = JSON.parse(cur);
+
+            var q = query(collection(db, 'users'), where('email', '==', currentUser.email.toLowerCase().trim()));
+            var snap = await getDocs(q);
+
+            if (!snap.empty) {
+                userDocId = snap.docs[0].id;
+                userData = snap.docs[0].data();
+                document.getElementById('userBalance').innerText = 'Rs. ' + fmt(userData.balance);
+                
+                loadDiscounts();
+                loadUserInvestments();
+
+                onSnapshot(doc(db, 'users', userDocId), (doc) => {
+                    userData = doc.data();
+                    document.getElementById('userBalance').innerText = 'Rs. ' + fmt(userData.balance);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
